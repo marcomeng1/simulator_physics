@@ -12,7 +12,7 @@ import numpy as np
 
 from simbench.readback import BodyReadback, JointReadback, ModelReadback, quat_to_mat
 
-_INITIALIZED = False
+_PRECISION: str | None = None
 JOINT_TYPES = {
     gs.JOINT_TYPE.REVOLUTE: "hinge",
     gs.JOINT_TYPE.PRISMATIC: "slide",
@@ -21,11 +21,24 @@ JOINT_TYPES = {
 }
 
 
+def ensure_init(precision: str = "64") -> None:
+    """One ``gs.init`` per process; destroy and re-init when precision must change.
+
+    Rigid scenes use float64; FEM/cloth hybrids use float32. ``run-plan`` mixes them
+    in one process, so switching solvers needs ``gs.destroy()`` first (1.4.7 raises
+    on a second ``gs.init`` otherwise).
+    """
+    global _PRECISION
+    if gs._initialized and _PRECISION == precision:
+        return
+    if gs._initialized:
+        gs.destroy()
+    gs.init(backend=gs.gpu, precision=precision, logging_level="warning", seed=0)
+    _PRECISION = precision
+
+
 def _init() -> None:
-    global _INITIALIZED
-    if not _INITIALIZED:
-        gs.init(backend=gs.gpu, precision="64", logging_level="warning", seed=0)
-        _INITIALIZED = True
+    ensure_init("64")
 
 
 def _np(x) -> np.ndarray:

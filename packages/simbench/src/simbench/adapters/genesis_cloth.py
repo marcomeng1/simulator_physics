@@ -25,9 +25,8 @@ def _rigid_mjcf(scene) -> Path:
 
 def _init():
     import genesis as gs
-    if not getattr(gs, "_simbench_inited", False):
-        gs.init(backend=gs.gpu, precision="32", logging_level="warning")
-        gs._simbench_inited = True
+    from simbench.adapters.genesis_rigid import ensure_init
+    ensure_init("32")
     return gs
 
 

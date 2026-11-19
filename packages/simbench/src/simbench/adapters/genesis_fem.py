@@ -5,7 +5,7 @@ Modes (``fem_mode``):
   bore  A2: rigid peg + FEM polymer bore sleeve fixed in world
 
 Attachment for A1 (see scripts/probes/insertion_fem_spike.py):
-  FEMOptions(use_implicit_solver=True, enable_vertex_constraints=True)
+  FEMOptions(use_implicit_solver=True)  # vertex pins via set_vertex_constraints
   + LegacyCouplerOptions(rigid_fem=True)
   + hard set_vertex_constraints(mount, link=hand)
 
@@ -20,19 +20,14 @@ from pathlib import Path
 import genesis as gs
 import numpy as np
 
-from simbench.adapters.genesis_rigid import apply_mjcf_dof_properties
+from simbench.adapters.genesis_rigid import apply_mjcf_dof_properties, ensure_init
 from simbench.readback import quat_to_mat
 from simbench.scenes.insertion import BORE_ORIGIN, PEG_LENGTH, PEG_MOUNT, PEG_R, peg_mount
 from simbench.scenes.soft_insertion import BORE_WALL, bore_sleeve_mesh
 
-_INITIALIZED = False
-
 
 def _init() -> None:
-    global _INITIALIZED
-    if not _INITIALIZED:
-        gs.init(backend=gs.gpu, precision="32", logging_level="warning", seed=0)
-        _INITIALIZED = True
+    ensure_init("32")
 
 
 def _np(x) -> np.ndarray:
@@ -86,8 +81,26 @@ def _patch_mjcf(path, *, disable_peg: bool, disable_bore: bool) -> Path:
 
 
 def _fem_verts(entity) -> np.ndarray:
-    arr = _np(entity.get_state().pos)
+    """Current FEM vertex positions (Genesis 1.4.7: get_verts_pos, was get_state().pos)."""
+    arr = _np(entity.get_verts_pos())
     return arr[0] if arr.ndim == 3 else arr
+
+
+def _fem_vertex_forces(entity) -> np.ndarray | None:
+    """Per-vertex forces from the implicit FEM energy scratch, shape (n_vertices, 3)."""
+    solver = getattr(entity, "_solver", None) or getattr(entity, "solver", None)
+    if solver is None:
+        return None
+    energy = getattr(getattr(solver, "fem_state", None), "vertices_energy", None)
+    if energy is None or not hasattr(energy, "force"):
+        return None
+    force = energy.force
+    if hasattr(force, "to_torch"):
+        force = force.to_torch()
+    arr = _np(force)
+    if arr.ndim == 3:  # (verts, envs, 3) → first env
+        arr = arr[:, 0]
+    return arr
 
 
 class Sim:
@@ -124,7 +137,10 @@ class Sim:
             rigid_options=gs.options.RigidOptions(dt=scene.dt),
             fem_options=gs.options.FEMOptions(
                 dt=scene.dt, damping=fem_damping,
-                use_implicit_solver=True, enable_vertex_constraints=True,
+                use_implicit_solver=True,
+                # 1.4.7 dropped enable_vertex_constraints; pins use set_vertex_constraints.
+                # Peg mount ≈ n_mount; bore pins ~half the sleeve verts (≫ 64 default).
+                max_vertex_constraints=max(2048, n_mount),
                 n_newton_iterations=n_newton_iterations,
             ),
             coupler_options=gs.options.LegacyCouplerOptions(rigid_fem=True),
@@ -344,16 +360,16 @@ class Sim:
 
         fem = self.peg if self.fem_mode == "peg" else self.bore
         if fem is not None:
-            forces = fem._solver.get_forces()
+            # 1.4.7 removed FEMSolver.get_forces(); vertex forces live on the implicit
+            # energy scratch (see FEMVerticesEnergy.force).
+            forces = _fem_vertex_forces(fem)
             peg_force = np.zeros(3)
             peg_pos = _fem_verts(fem).mean(axis=0)
             if forces is not None:
-                f = _np(forces)
-                if f.ndim == 3:
-                    f = f[0]
+                f = forces
                 mask = np.ones(len(f), dtype=bool)
                 if self.mount:
-                    mask[self.mount] = False
+                    mask[np.asarray(self.mount, dtype=int)] = False
                 if mask.any():
                     peg_force = f[mask].sum(axis=0)
                     w = np.linalg.norm(f[mask], axis=1)

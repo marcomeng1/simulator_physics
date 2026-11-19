@@ -1514,14 +1514,14 @@
       "max_overlap_m": 0.00783881,
       "settled_at_s": 0.362,
       "impulse_first_40ms_Ns": 0.304284,
-      "max_momentum_residual_Ns": 2.99945e-13
+      "max_momentum_residual_Ns": 2.99944e-13
     },
     "base_metrics": {
       "peak_contact_force_N": 52.0389,
       "max_overlap_m": 0.00784397,
       "settled_at_s": 0.362,
       "impulse_first_40ms_Ns": 0.304298,
-      "max_momentum_residual_Ns": 2.98667e-14
+      "max_momentum_residual_Ns": 2.98653e-14
     }
   },
   "slide/dt2ms-gsdefault/genesis": {
@@ -1539,14 +1539,14 @@
       "peak_contact_force_N": 10.461,
       "max_com_z_m": 0.0211389,
       "settled_at_s": 0.304,
-      "max_momentum_residual_Ns": 5.98915e-13
+      "max_momentum_residual_Ns": 5.98901e-13
     },
     "base_metrics": {
       "travel_x_m": 0.126451,
       "peak_contact_force_N": 1.51772,
       "max_com_z_m": 0.02,
       "settled_at_s": 0.262,
-      "max_momentum_residual_Ns": 5.61583e-14
+      "max_momentum_residual_Ns": 5.62675e-14
     }
   }
 }

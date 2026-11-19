@@ -2,7 +2,7 @@
   "route": "genesis",
   "selected": "p0.5-d1-t4",
   "runner_up": "p0.5-d1.4-t4",
-  "margin_vs_runner_up": 0.00017726395982053944,
+  "margin_vs_runner_up": 0.00017726435028464493,
   "ranking": [
     "p0.5-d1-t4",
     "p0.5-d1.4-t4",
@@ -89,9 +89,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035946371639751076,
-        "max_hand_height_change_mm": 6.947544769775077,
-        "max_pad_push_N": 3.812391186197633
+        "mean_norm_sq_effort": 0.03594637201222942,
+        "max_hand_height_change_mm": 6.9475448215004505,
+        "max_pad_push_N": 3.812391129267564
       },
       {
         "status": "ok",
@@ -99,9 +99,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03597239310381061,
-        "max_hand_height_change_mm": 7.030899326290668,
-        "max_pad_push_N": 3.7932795356177533
+        "mean_norm_sq_effort": 0.03597239310077286,
+        "max_hand_height_change_mm": 7.030899076362202,
+        "max_pad_push_N": 3.7932794947660726
       },
       {
         "status": "ok",
@@ -109,9 +109,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03594607925531534,
-        "max_hand_height_change_mm": 6.953900465938467,
-        "max_pad_push_N": 3.808850956481372
+        "mean_norm_sq_effort": 0.03594607925348727,
+        "max_hand_height_change_mm": 6.9539001343966875,
+        "max_pad_push_N": 3.80885092954478
       }
     ],
     "p0.5-d0.7-t3": [
@@ -121,9 +121,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03519446222183727,
-        "max_hand_height_change_mm": 6.239502270192168,
-        "max_pad_push_N": 2.87144001582405
+        "mean_norm_sq_effort": 0.0351944622163096,
+        "max_hand_height_change_mm": 6.239502280391496,
+        "max_pad_push_N": 2.8714400300612684
       },
       {
         "status": "ok",
@@ -131,9 +131,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03521194612854813,
-        "max_hand_height_change_mm": 6.263773871827236,
-        "max_pad_push_N": 2.8598953077580247
+        "mean_norm_sq_effort": 0.03521194614431528,
+        "max_hand_height_change_mm": 6.263773913580878,
+        "max_pad_push_N": 2.8598857790543124
       },
       {
         "status": "ok",
@@ -141,9 +141,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035196914224797524,
-        "max_hand_height_change_mm": 6.272551945126159,
-        "max_pad_push_N": 2.869176153518924
+        "mean_norm_sq_effort": 0.03519691424255125,
+        "max_hand_height_change_mm": 6.272551854144839,
+        "max_pad_push_N": 2.8691761583021824
       }
     ],
     "p0.5-d0.7-t4": [
@@ -153,9 +153,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03469351265241128,
-        "max_hand_height_change_mm": 5.896884999713165,
-        "max_pad_push_N": 2.441961557397753
+        "mean_norm_sq_effort": 0.03469351269638371,
+        "max_hand_height_change_mm": 5.896885150968561,
+        "max_pad_push_N": 2.4419615576785905
       },
       {
         "status": "ok",
@@ -163,9 +163,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03470624817584661,
-        "max_hand_height_change_mm": 5.882990857954712,
-        "max_pad_push_N": 2.4350734600839163
+        "mean_norm_sq_effort": 0.03470624819390991,
+        "max_hand_height_change_mm": 5.882990915940523,
+        "max_pad_push_N": 2.435073458951917
       },
       {
         "status": "ok",
@@ -173,9 +173,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034692016035125846,
-        "max_hand_height_change_mm": 5.894063219662349,
-        "max_pad_push_N": 2.441029711677682
+        "mean_norm_sq_effort": 0.034692016061453314,
+        "max_hand_height_change_mm": 5.894063345760384,
+        "max_pad_push_N": 2.441029711965795
       }
     ],
     "p0.5-d1-t2": [
@@ -185,9 +185,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03592405470945534,
-        "max_hand_height_change_mm": 6.43671482175634,
-        "max_pad_push_N": 3.807669907911966
+        "mean_norm_sq_effort": 0.03592405471931053,
+        "max_hand_height_change_mm": 6.436714716487338,
+        "max_pad_push_N": 3.80766992089014
       },
       {
         "status": "ok",
@@ -195,9 +195,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03594840700768598,
-        "max_hand_height_change_mm": 6.497412255311974,
-        "max_pad_push_N": 3.7887404945479113
+        "mean_norm_sq_effort": 0.03594840700194117,
+        "max_hand_height_change_mm": 6.497412036625641,
+        "max_pad_push_N": 3.788751727178271
       },
       {
         "status": "ok",
@@ -205,9 +205,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035922221673038254,
-        "max_hand_height_change_mm": 6.419950143253694,
-        "max_pad_push_N": 3.8041224389815427
+        "mean_norm_sq_effort": 0.035922221672180905,
+        "max_hand_height_change_mm": 6.4199501217630655,
+        "max_pad_push_N": 3.8041224651877332
       }
     ],
     "p0.5-d1-t3": [
@@ -217,9 +217,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035169048551979255,
-        "max_hand_height_change_mm": 5.774285092865608,
-        "max_pad_push_N": 2.9584855762716855
+        "mean_norm_sq_effort": 0.03516904861578993,
+        "max_hand_height_change_mm": 5.774285856496836,
+        "max_pad_push_N": 2.958485554260057
       },
       {
         "status": "ok",
@@ -227,9 +227,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03519076602793646,
-        "max_hand_height_change_mm": 5.849781738368518,
-        "max_pad_push_N": 2.946311944823478
+        "mean_norm_sq_effort": 0.035190766012345095,
+        "max_hand_height_change_mm": 5.849781621912673,
+        "max_pad_push_N": 2.9463119106385562
       },
       {
         "status": "ok",
@@ -237,9 +237,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03517183933554334,
-        "max_hand_height_change_mm": 5.817138839690802,
-        "max_pad_push_N": 2.9560285594585705
+        "mean_norm_sq_effort": 0.035171839299831226,
+        "max_hand_height_change_mm": 5.817138191064178,
+        "max_pad_push_N": 2.956028538302182
       }
     ],
     "p0.5-d1-t4": [
@@ -249,9 +249,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03467185925534041,
-        "max_hand_height_change_mm": 5.476065384984185,
-        "max_pad_push_N": 2.525193327801962
+        "mean_norm_sq_effort": 0.03467185926219256,
+        "max_hand_height_change_mm": 5.476065361975632,
+        "max_pad_push_N": 2.525193344873577
       },
       {
         "status": "ok",
@@ -259,9 +259,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03468743824188138,
-        "max_hand_height_change_mm": 5.484083702848946,
-        "max_pad_push_N": 2.5170571084091975
+        "mean_norm_sq_effort": 0.03468743821260556,
+        "max_hand_height_change_mm": 5.484083496857556,
+        "max_pad_push_N": 2.5170570966005337
       },
       {
         "status": "ok",
@@ -269,9 +269,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034673516993004666,
-        "max_hand_height_change_mm": 5.496637513628319,
-        "max_pad_push_N": 2.524177221630959
+        "mean_norm_sq_effort": 0.03467351700940504,
+        "max_hand_height_change_mm": 5.496637502842322,
+        "max_pad_push_N": 2.5241772391114234
       }
     ],
     "p0.5-d1.4-t2": [
@@ -281,9 +281,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03591293035691579,
-        "max_hand_height_change_mm": 6.0589706926101465,
-        "max_pad_push_N": 3.891831711103152
+        "mean_norm_sq_effort": 0.03591293031679161,
+        "max_hand_height_change_mm": 6.058970312623951,
+        "max_pad_push_N": 3.891831710948903
       },
       {
         "status": "ok",
@@ -291,9 +291,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035934359175336654,
-        "max_hand_height_change_mm": 6.100809934227999,
-        "max_pad_push_N": 3.8722974109488053
+        "mean_norm_sq_effort": 0.0359343594609314,
+        "max_hand_height_change_mm": 6.100810626375186,
+        "max_pad_push_N": 3.8722862527185713
       },
       {
         "status": "ok",
@@ -301,9 +301,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03591141693078356,
-        "max_hand_height_change_mm": 6.046823131046167,
-        "max_pad_push_N": 3.888193845762139
+        "mean_norm_sq_effort": 0.035911416967415025,
+        "max_hand_height_change_mm": 6.046823517415922,
+        "max_pad_push_N": 3.888193859923342
       }
     ],
     "p0.5-d1.4-t3": [
@@ -313,9 +313,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03517584007845808,
-        "max_hand_height_change_mm": 5.664907776610592,
-        "max_pad_push_N": 2.959189311152797
+        "mean_norm_sq_effort": 0.03517584008131915,
+        "max_hand_height_change_mm": 5.664907881052686,
+        "max_pad_push_N": 2.9591894073310394
       },
       {
         "status": "ok",
@@ -323,9 +323,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03519318172263292,
-        "max_hand_height_change_mm": 5.685065025552563,
-        "max_pad_push_N": 2.949016922572594
+        "mean_norm_sq_effort": 0.0351931816786186,
+        "max_hand_height_change_mm": 5.685064377712393,
+        "max_pad_push_N": 2.9490168438259707
       },
       {
         "status": "ok",
@@ -333,9 +333,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035173236905330967,
-        "max_hand_height_change_mm": 5.636496090240542,
-        "max_pad_push_N": 2.961547687125004
+        "mean_norm_sq_effort": 0.035173190765827686,
+        "max_hand_height_change_mm": 5.636009053042526,
+        "max_pad_push_N": 2.954052721788491
       }
     ],
     "p0.5-d1.4-t4": [
@@ -345,9 +345,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034678292553403545,
-        "max_hand_height_change_mm": 5.368425286891173,
-        "max_pad_push_N": 2.590189308929742
+        "mean_norm_sq_effort": 0.034678292507170964,
+        "max_hand_height_change_mm": 5.368424740983258,
+        "max_pad_push_N": 2.5901893417522834
       },
       {
         "status": "ok",
@@ -355,9 +355,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034696372456013154,
-        "max_hand_height_change_mm": 5.410727183561753,
-        "max_pad_push_N": 2.581257807022467
+        "mean_norm_sq_effort": 0.0346963725377307,
+        "max_hand_height_change_mm": 5.410728066000569,
+        "max_pad_push_N": 2.5812578106409743
       },
       {
         "status": "ok",
@@ -365,9 +365,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03467659074945756,
-        "max_hand_height_change_mm": 5.353689847963958,
-        "max_pad_push_N": 2.589016313213593
+        "mean_norm_sq_effort": 0.03467659074856929,
+        "max_hand_height_change_mm": 5.3536897612932455,
+        "max_pad_push_N": 2.58901636662099
       }
     ],
     "p1-d0.7-t2": [
@@ -377,9 +377,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.036250428989980994,
-        "max_hand_height_change_mm": 5.172282289199178,
-        "max_pad_push_N": 3.8217148876313236
+        "mean_norm_sq_effort": 0.036250428786906694,
+        "max_hand_height_change_mm": 5.172282291948438,
+        "max_pad_push_N": 3.8217148953076663
       },
       {
         "status": "ok",
@@ -387,9 +387,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03627292774063621,
-        "max_hand_height_change_mm": 5.251082324768647,
-        "max_pad_push_N": 3.802603989857486
+        "mean_norm_sq_effort": 0.03627292780144297,
+        "max_hand_height_change_mm": 5.251082510336638,
+        "max_pad_push_N": 3.8026039949950445
       },
       {
         "status": "ok",
@@ -397,9 +397,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03625539675486369,
-        "max_hand_height_change_mm": 5.203688984415811,
-        "max_pad_push_N": 3.81814888720505
+        "mean_norm_sq_effort": 0.03625539659896902,
+        "max_hand_height_change_mm": 5.203688964730613,
+        "max_pad_push_N": 3.8181489400167137
       }
     ],
     "p1-d0.7-t3": [
@@ -409,9 +409,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03550028506193623,
-        "max_hand_height_change_mm": 4.734379318869955,
-        "max_pad_push_N": 2.893571860697973
+        "mean_norm_sq_effort": 0.035500285032343565,
+        "max_hand_height_change_mm": 4.7343793871932744,
+        "max_pad_push_N": 2.8935718785635807
       },
       {
         "status": "ok",
@@ -419,9 +419,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03550464011849191,
-        "max_hand_height_change_mm": 4.724672484041223,
-        "max_pad_push_N": 2.8819151761146804
+        "mean_norm_sq_effort": 0.03550464010799558,
+        "max_hand_height_change_mm": 4.724672452896747,
+        "max_pad_push_N": 2.8819150999518923
       },
       {
         "status": "ok",
@@ -429,9 +429,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03550047106418898,
-        "max_hand_height_change_mm": 4.739354434171561,
-        "max_pad_push_N": 2.8912241483578445
+        "mean_norm_sq_effort": 0.035500471140677115,
+        "max_hand_height_change_mm": 4.739354435961851,
+        "max_pad_push_N": 2.8912241992758587
       }
     ],
     "p1-d0.7-t4": [
@@ -441,9 +441,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035000155449212735,
-        "max_hand_height_change_mm": 4.510491157876564,
-        "max_pad_push_N": 2.471819723312273
+        "mean_norm_sq_effort": 0.03500015548458715,
+        "max_hand_height_change_mm": 4.510491169302716,
+        "max_pad_push_N": 2.4718197248001395
       },
       {
         "status": "ok",
@@ -451,9 +451,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.0350031876827869,
-        "max_hand_height_change_mm": 4.497314750499595,
-        "max_pad_push_N": 2.464514761976704
+        "mean_norm_sq_effort": 0.03500318776480133,
+        "max_hand_height_change_mm": 4.497315126560833,
+        "max_pad_push_N": 2.464514770076077
       },
       {
         "status": "ok",
@@ -461,9 +461,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03499957417068942,
-        "max_hand_height_change_mm": 4.506931592417968,
-        "max_pad_push_N": 2.470830818102637
+        "mean_norm_sq_effort": 0.034999574223275154,
+        "max_hand_height_change_mm": 4.506931436409969,
+        "max_pad_push_N": 2.4708308195804767
       }
     ],
     "p1-d1-t2": [
@@ -473,9 +473,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03618572417501611,
-        "max_hand_height_change_mm": 4.704566919603234,
-        "max_pad_push_N": 3.813198946875496
+        "mean_norm_sq_effort": 0.03618572431533764,
+        "max_hand_height_change_mm": 4.70456777649475,
+        "max_pad_push_N": 3.8131989424614354
       },
       {
         "status": "ok",
@@ -483,9 +483,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03620555397838254,
-        "max_hand_height_change_mm": 4.769948070452043,
-        "max_pad_push_N": 3.7942602316371032
+        "mean_norm_sq_effort": 0.03620555398604863,
+        "max_hand_height_change_mm": 4.769948160469759,
+        "max_pad_push_N": 3.7942602277535586
       },
       {
         "status": "ok",
@@ -493,9 +493,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.0361851018454936,
-        "max_hand_height_change_mm": 4.702134487909862,
-        "max_pad_push_N": 3.8096389588656026
+        "mean_norm_sq_effort": 0.03618510178177178,
+        "max_hand_height_change_mm": 4.702135692274761,
+        "max_pad_push_N": 3.809638958787953
       }
     ],
     "p1-d1-t3": [
@@ -505,9 +505,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03542419955968036,
-        "max_hand_height_change_mm": 4.233879926050871,
-        "max_pad_push_N": 2.9729067646237044
+        "mean_norm_sq_effort": 0.03542419950228349,
+        "max_hand_height_change_mm": 4.233879935891554,
+        "max_pad_push_N": 2.9729068098348086
       },
       {
         "status": "ok",
@@ -515,9 +515,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035436719899207506,
-        "max_hand_height_change_mm": 4.270073556480458,
-        "max_pad_push_N": 2.9606482426013043
+        "mean_norm_sq_effort": 0.03543671991187827,
+        "max_hand_height_change_mm": 4.27007359868986,
+        "max_pad_push_N": 2.960648190119037
       },
       {
         "status": "ok",
@@ -525,9 +525,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03543023869963324,
-        "max_hand_height_change_mm": 4.270493637381772,
-        "max_pad_push_N": 2.970407707675013
+        "mean_norm_sq_effort": 0.03543023869016072,
+        "max_hand_height_change_mm": 4.270493654264628,
+        "max_pad_push_N": 2.970407739687689
       }
     ],
     "p1-d1-t4": [
@@ -537,9 +537,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034938332978354324,
-        "max_hand_height_change_mm": 4.085269407249611,
-        "max_pad_push_N": 2.524443234916804
+        "mean_norm_sq_effort": 0.0349383328361438,
+        "max_hand_height_change_mm": 4.085267644535678,
+        "max_pad_push_N": 2.520969194735599
       },
       {
         "status": "ok",
@@ -547,9 +547,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034942438264093344,
-        "max_hand_height_change_mm": 4.076857398007617,
-        "max_pad_push_N": 2.5117560489942186
+        "mean_norm_sq_effort": 0.03494243826556026,
+        "max_hand_height_change_mm": 4.0768574021810835,
+        "max_pad_push_N": 2.511756039397075
       },
       {
         "status": "ok",
@@ -557,9 +557,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03493790966528791,
-        "max_hand_height_change_mm": 4.0834102744520955,
-        "max_pad_push_N": 2.5237151368234074
+        "mean_norm_sq_effort": 0.0349379102286175,
+        "max_hand_height_change_mm": 4.083411270721108,
+        "max_pad_push_N": 2.521678841829389
       }
     ],
     "p1-d1.4-t2": [
@@ -569,9 +569,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.0361507654779694,
-        "max_hand_height_change_mm": 4.406359343860341,
-        "max_pad_push_N": 3.8951386350162096
+        "mean_norm_sq_effort": 0.03615076551707998,
+        "max_hand_height_change_mm": 4.406359589258474,
+        "max_pad_push_N": 3.8951386324790174
       },
       {
         "status": "ok",
@@ -579,9 +579,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.036164612978249695,
-        "max_hand_height_change_mm": 4.436969292995127,
-        "max_pad_push_N": 3.8755871760914826
+        "mean_norm_sq_effort": 0.03616461290293751,
+        "max_hand_height_change_mm": 4.436968723254845,
+        "max_pad_push_N": 3.875587192246181
       },
       {
         "status": "ok",
@@ -589,9 +589,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.036147690778288694,
-        "max_hand_height_change_mm": 4.386971509004092,
-        "max_pad_push_N": 3.891494689272606
+        "mean_norm_sq_effort": 0.036147690831975846,
+        "max_hand_height_change_mm": 4.386971883011751,
+        "max_pad_push_N": 3.891494711928895
       }
     ],
     "p1-d1.4-t3": [
@@ -601,9 +601,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03540350638391445,
-        "max_hand_height_change_mm": 4.061243945482823,
-        "max_pad_push_N": 2.9759936103226172
+        "mean_norm_sq_effort": 0.03540350637558616,
+        "max_hand_height_change_mm": 4.061243911497453,
+        "max_pad_push_N": 2.9759936545270693
       },
       {
         "status": "ok",
@@ -611,9 +611,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03541334449948064,
-        "max_hand_height_change_mm": 4.084212441164498,
-        "max_pad_push_N": 2.9636046361218997
+        "mean_norm_sq_effort": 0.035413344499097436,
+        "max_hand_height_change_mm": 4.084212447625066,
+        "max_pad_push_N": 2.963604598737163
       },
       {
         "status": "ok",
@@ -621,9 +621,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035398828149496485,
-        "max_hand_height_change_mm": 4.031226134060373,
-        "max_pad_push_N": 2.976358288568549
+        "mean_norm_sq_effort": 0.03539883040282822,
+        "max_hand_height_change_mm": 4.03125312163928,
+        "max_pad_push_N": 2.972418347646386
       }
     ],
     "p1-d1.4-t4": [
@@ -633,9 +633,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03491187554245432,
-        "max_hand_height_change_mm": 3.89094604171665,
-        "max_pad_push_N": 2.6122045222702726
+        "mean_norm_sq_effort": 0.03491187555064878,
+        "max_hand_height_change_mm": 3.890946088549216,
+        "max_pad_push_N": 2.612204505079954
       },
       {
         "status": "ok",
@@ -643,9 +643,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034919119662744205,
-        "max_hand_height_change_mm": 3.9064370611377184,
-        "max_pad_push_N": 2.603136993334299
+        "mean_norm_sq_effort": 0.034919119672338836,
+        "max_hand_height_change_mm": 3.906437119781239,
+        "max_pad_push_N": 2.603136994633105
       },
       {
         "status": "ok",
@@ -653,9 +653,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034907621572905945,
-        "max_hand_height_change_mm": 3.859860284384675,
-        "max_pad_push_N": 2.6108388480597524
+        "mean_norm_sq_effort": 0.03490762185265834,
+        "max_hand_height_change_mm": 3.859862198870495,
+        "max_pad_push_N": 2.6108388309915025
       }
     ],
     "p2-d0.7-t2": [
@@ -665,9 +665,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.036529347544280825,
-        "max_hand_height_change_mm": 3.380802986357914,
-        "max_pad_push_N": 3.839969321366204
+        "mean_norm_sq_effort": 0.03652934815107576,
+        "max_hand_height_change_mm": 3.380802989760498,
+        "max_pad_push_N": 3.839969307593824
       },
       {
         "status": "ok",
@@ -675,9 +675,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03654370343668461,
-        "max_hand_height_change_mm": 3.4254305855310196,
-        "max_pad_push_N": 3.8208561069650404
+        "mean_norm_sq_effort": 0.03654371458273386,
+        "max_hand_height_change_mm": 3.4254305819975546,
+        "max_pad_push_N": 3.820844543943143
       },
       {
         "status": "ok",
@@ -685,9 +685,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03654112624927042,
-        "max_hand_height_change_mm": 3.413851406980445,
-        "max_pad_push_N": 3.836358394696723
+        "mean_norm_sq_effort": 0.03654112930138129,
+        "max_hand_height_change_mm": 3.4138515016094715,
+        "max_pad_push_N": 3.836358394856247
       }
     ],
     "p2-d0.7-t3": [
@@ -697,9 +697,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03578703190220447,
-        "max_hand_height_change_mm": 3.1687027721426233,
-        "max_pad_push_N": 2.9367024423070434
+        "mean_norm_sq_effort": 0.0357870656175817,
+        "max_hand_height_change_mm": 3.1687186767220683,
+        "max_pad_push_N": 2.9367023898910585
       },
       {
         "status": "ok",
@@ -707,9 +707,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03578521348720959,
-        "max_hand_height_change_mm": 3.1540758932074864,
-        "max_pad_push_N": 2.924820126427985
+        "mean_norm_sq_effort": 0.035785212526096,
+        "max_hand_height_change_mm": 3.154075904708148,
+        "max_pad_push_N": 2.924810308797628
       },
       {
         "status": "ok",
@@ -717,9 +717,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03578825947434721,
-        "max_hand_height_change_mm": 3.1619154319161153,
-        "max_pad_push_N": 2.9342145360407437
+        "mean_norm_sq_effort": 0.035788259123529044,
+        "max_hand_height_change_mm": 3.1619155286408547,
+        "max_pad_push_N": 2.9342145841424974
       }
     ],
     "p2-d0.7-t4": [
@@ -729,9 +729,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03530027721512562,
-        "max_hand_height_change_mm": 3.0753050232549817,
-        "max_pad_push_N": 2.513543187656466
+        "mean_norm_sq_effort": 0.035299862485758046,
+        "max_hand_height_change_mm": 3.075609254440989,
+        "max_pad_push_N": 2.5135432054764606
       },
       {
         "status": "ok",
@@ -739,9 +739,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035297247278480506,
-        "max_hand_height_change_mm": 3.0485674549233095,
-        "max_pad_push_N": 2.5058400429045657
+        "mean_norm_sq_effort": 0.035297284391766055,
+        "max_hand_height_change_mm": 3.0485848077249216,
+        "max_pad_push_N": 2.50584005638985
       },
       {
         "status": "ok",
@@ -749,9 +749,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03529721867745174,
-        "max_hand_height_change_mm": 3.0537094119005848,
-        "max_pad_push_N": 2.512531887831221
+        "mean_norm_sq_effort": 0.03529721850957791,
+        "max_hand_height_change_mm": 3.0537099634259937,
+        "max_pad_push_N": 2.5125319056861524
       }
     ],
     "p2-d1-t2": [
@@ -761,9 +761,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03641470211984324,
-        "max_hand_height_change_mm": 3.021235850471024,
-        "max_pad_push_N": 3.824390661488109
+        "mean_norm_sq_effort": 0.03641470197011982,
+        "max_hand_height_change_mm": 3.021236085833892,
+        "max_pad_push_N": 3.8243906660192293
       },
       {
         "status": "ok",
@@ -771,9 +771,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03643824824400865,
-        "max_hand_height_change_mm": 3.0808309890430623,
-        "max_pad_push_N": 3.8054299831867957
+        "mean_norm_sq_effort": 0.03643824819640592,
+        "max_hand_height_change_mm": 3.0808309375155023,
+        "max_pad_push_N": 3.805430003233705
       },
       {
         "status": "ok",
@@ -781,9 +781,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03642561908672748,
-        "max_hand_height_change_mm": 3.0581380482936766,
-        "max_pad_push_N": 3.8208085369871707
+        "mean_norm_sq_effort": 0.03642561891811284,
+        "max_hand_height_change_mm": 3.0581381613920406,
+        "max_pad_push_N": 3.8208085485422285
       }
     ],
     "p2-d1-t3": [
@@ -793,9 +793,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03567399313431067,
-        "max_hand_height_change_mm": 2.8160565939395337,
-        "max_pad_push_N": 2.9379892921890525
+        "mean_norm_sq_effort": 0.035673993916522324,
+        "max_hand_height_change_mm": 2.8160575258407428,
+        "max_pad_push_N": 2.9379893370705545
       },
       {
         "status": "ok",
@@ -803,9 +803,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03567372893910964,
-        "max_hand_height_change_mm": 2.807228440444773,
-        "max_pad_push_N": 2.919368769404624
+        "mean_norm_sq_effort": 0.03567372892960637,
+        "max_hand_height_change_mm": 2.8072284381573107,
+        "max_pad_push_N": 2.9193688169453056
       },
       {
         "status": "ok",
@@ -813,9 +813,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03567302914651891,
-        "max_hand_height_change_mm": 2.8134355596086404,
-        "max_pad_push_N": 2.9386021411009535
+        "mean_norm_sq_effort": 0.03567302915127182,
+        "max_hand_height_change_mm": 2.813435562275937,
+        "max_pad_push_N": 2.9386021867308907
       }
     ],
     "p2-d1-t4": [
@@ -825,9 +825,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03519289558323281,
-        "max_hand_height_change_mm": 2.7376652529328833,
-        "max_pad_push_N": 2.549149375735778
+        "mean_norm_sq_effort": 0.035192896712493156,
+        "max_hand_height_change_mm": 2.737672295506935,
+        "max_pad_push_N": 2.553826245788861
       },
       {
         "status": "ok",
@@ -835,9 +835,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03519235642373385,
-        "max_hand_height_change_mm": 2.7298938919115696,
-        "max_pad_push_N": 2.5406596789283533
+        "mean_norm_sq_effort": 0.03519235643918811,
+        "max_hand_height_change_mm": 2.7298938937469486,
+        "max_pad_push_N": 2.5406596635137557
       },
       {
         "status": "ok",
@@ -845,9 +845,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03519231287887972,
-        "max_hand_height_change_mm": 2.735056600629948,
-        "max_pad_push_N": 2.5498616397437237
+        "mean_norm_sq_effort": 0.035192314450058555,
+        "max_hand_height_change_mm": 2.7350560970694078,
+        "max_pad_push_N": 2.553157854464707
       }
     ],
     "p2-d1.4-t2": [
@@ -857,9 +857,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03633737828165086,
-        "max_hand_height_change_mm": 2.7646640412381656,
-        "max_pad_push_N": 3.902096425047722
+        "mean_norm_sq_effort": 0.03633737806796277,
+        "max_hand_height_change_mm": 2.7646633571286188,
+        "max_pad_push_N": 3.9020964714080004
       },
       {
         "status": "ok",
@@ -867,9 +867,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.036358058006822805,
-        "max_hand_height_change_mm": 2.8159814299962145,
-        "max_pad_push_N": 3.882520985271862
+        "mean_norm_sq_effort": 0.0363580583248947,
+        "max_hand_height_change_mm": 2.815982312271703,
+        "max_pad_push_N": 3.882520977497625
       },
       {
         "status": "ok",
@@ -877,9 +877,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03634011962233384,
-        "max_hand_height_change_mm": 2.7757941168467806,
-        "max_pad_push_N": 3.898441476519144
+        "mean_norm_sq_effort": 0.03634011958373018,
+        "max_hand_height_change_mm": 2.7757940597514796,
+        "max_pad_push_N": 3.898441541317284
       }
     ],
     "p2-d1.4-t3": [
@@ -889,9 +889,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03557969866581487,
-        "max_hand_height_change_mm": 2.5247236402360373,
-        "max_pad_push_N": 3.0013317180666417
+        "mean_norm_sq_effort": 0.03557969858733279,
+        "max_hand_height_change_mm": 2.524723641795859,
+        "max_pad_push_N": 3.0013316515530373
       },
       {
         "status": "ok",
@@ -899,9 +899,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03558613015264496,
-        "max_hand_height_change_mm": 2.532477676299938,
-        "max_pad_push_N": 2.9889006433770358
+        "mean_norm_sq_effort": 0.035586130152178236,
+        "max_hand_height_change_mm": 2.532477681236239,
+        "max_pad_push_N": 2.9889103113804487
       },
       {
         "status": "ok",
@@ -909,9 +909,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03558449288684561,
-        "max_hand_height_change_mm": 2.5379387855315185,
-        "max_pad_push_N": 2.9988063142193058
+        "mean_norm_sq_effort": 0.03558449288731425,
+        "max_hand_height_change_mm": 2.537938769730186,
+        "max_pad_push_N": 2.9988063394956477
       }
     ],
     "p2-d1.4-t4": [
@@ -921,9 +921,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035103916145985264,
-        "max_hand_height_change_mm": 2.458911625592683,
-        "max_pad_push_N": 2.6167045220276655
+        "mean_norm_sq_effort": 0.03510391754205577,
+        "max_hand_height_change_mm": 2.4589165309370777,
+        "max_pad_push_N": 2.616704521506629
       },
       {
         "status": "ok",
@@ -931,9 +931,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03510062224817528,
-        "max_hand_height_change_mm": 2.4459444192838493,
-        "max_pad_push_N": 2.6075095847933327
+        "mean_norm_sq_effort": 0.03510062223055839,
+        "max_hand_height_change_mm": 2.4459444157270696,
+        "max_pad_push_N": 2.607509568903249
       },
       {
         "status": "ok",
@@ -941,9 +941,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03509930108642587,
-        "max_hand_height_change_mm": 2.4502958709736595,
-        "max_pad_push_N": 2.615339801963086
+        "mean_norm_sq_effort": 0.03509930126052782,
+        "max_hand_height_change_mm": 2.450295873378555,
+        "max_pad_push_N": 2.615339801439596
       }
     ]
   },
@@ -955,9 +955,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03544776703697675,
-        "max_hand_height_change_mm": 4.3106861088458155,
-        "max_pad_push_N": 2.955533786600903
+        "mean_norm_sq_effort": 0.0354477670491457,
+        "max_hand_height_change_mm": 4.310686170995351,
+        "max_pad_push_N": 2.9555338323555382
       },
       {
         "status": "ok",
@@ -965,9 +965,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035450876344081374,
-        "max_hand_height_change_mm": 4.306445383574137,
-        "max_pad_push_N": 2.9506232172445817
+        "mean_norm_sq_effort": 0.03545087635427599,
+        "max_hand_height_change_mm": 4.306445459878599,
+        "max_pad_push_N": 2.9506232140558906
       },
       {
         "status": "ok",
@@ -975,9 +975,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035430399147566474,
-        "max_hand_height_change_mm": 4.269090047406679,
-        "max_pad_push_N": 2.9697315618544944
+        "mean_norm_sq_effort": 0.03543039914399806,
+        "max_hand_height_change_mm": 4.269090024484168,
+        "max_pad_push_N": 2.96973162892517
       },
       {
         "status": "ok",
@@ -985,29 +985,29 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03542675925880438,
-        "max_hand_height_change_mm": 4.232015520796565,
-        "max_pad_push_N": 2.9701740508815235
+        "mean_norm_sq_effort": 0.035426759265369284,
+        "max_hand_height_change_mm": 4.232015492135324,
+        "max_pad_push_N": 2.970174045607159
       },
       {
         "status": "ok",
         "variant": "dt1ms-tune-test-p1-d1-t3-w80-r-1-f+0",
         "all_passed": false,
         "passed_count": 0,
-        "min_progress_capped": 0.10502367524758757,
-        "mean_norm_sq_effort": 0.03752556470781482,
-        "max_hand_height_change_mm": 37.13027844934391,
-        "max_pad_push_N": 81.52188471897841
+        "min_progress_capped": 0.10373172819869757,
+        "mean_norm_sq_effort": 0.03752504691920524,
+        "max_hand_height_change_mm": 37.13027842140432,
+        "max_pad_push_N": 81.52830729374794
       },
       {
         "status": "ok",
         "variant": "dt1ms-tune-test-p1-d1-t3-w80-r+1-f+0",
         "all_passed": false,
         "passed_count": 0,
-        "min_progress_capped": 0.10368288480412721,
-        "mean_norm_sq_effort": 0.037533176579870355,
-        "max_hand_height_change_mm": 37.11323682321004,
-        "max_pad_push_N": 84.46876326534108
+        "min_progress_capped": 0.10368808157544561,
+        "mean_norm_sq_effort": 0.037533177446050184,
+        "max_hand_height_change_mm": 37.11323678971912,
+        "max_pad_push_N": 84.46875350494064
       }
     ],
     "p0.5-d1-t4": [
@@ -1017,9 +1017,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03469775075781908,
-        "max_hand_height_change_mm": 5.5249197637245455,
-        "max_pad_push_N": 2.5363688436326286
+        "mean_norm_sq_effort": 0.034697750776977045,
+        "max_hand_height_change_mm": 5.524919736386025,
+        "max_pad_push_N": 2.5363672367356553
       },
       {
         "status": "ok",
@@ -1027,9 +1027,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03470104406037552,
-        "max_hand_height_change_mm": 5.5191738432753965,
-        "max_pad_push_N": 2.5397519765855736
+        "mean_norm_sq_effort": 0.03470104407251084,
+        "max_hand_height_change_mm": 5.519173859401691,
+        "max_pad_push_N": 2.539751662879206
       },
       {
         "status": "ok",
@@ -1037,9 +1037,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03467430664855054,
-        "max_hand_height_change_mm": 5.495199946914845,
-        "max_pad_push_N": 2.523945957878268
+        "mean_norm_sq_effort": 0.034674306644761815,
+        "max_hand_height_change_mm": 5.495199978457404,
+        "max_pad_push_N": 2.5239459736591616
       },
       {
         "status": "ok",
@@ -1047,29 +1047,29 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.034680959407770905,
-        "max_hand_height_change_mm": 5.473430418608788,
-        "max_pad_push_N": 2.523984947941623
+        "mean_norm_sq_effort": 0.03468095944099313,
+        "max_hand_height_change_mm": 5.473430434386556,
+        "max_pad_push_N": 2.5239849826320286
       },
       {
         "status": "ok",
         "variant": "dt1ms-tune-test-p0.5-d1-t4-w80-r-1-f+0",
         "all_passed": false,
         "passed_count": 0,
-        "min_progress_capped": 0.10288055888067556,
-        "mean_norm_sq_effort": 0.03580488082942338,
-        "max_hand_height_change_mm": 37.69909767540458,
-        "max_pad_push_N": 59.937170254718865
+        "min_progress_capped": 0.10269619005966713,
+        "mean_norm_sq_effort": 0.035804859998466804,
+        "max_hand_height_change_mm": 37.699095440936695,
+        "max_pad_push_N": 59.937049711077805
       },
       {
         "status": "ok",
         "variant": "dt1ms-tune-test-p0.5-d1-t4-w80-r+1-f+0",
         "all_passed": false,
         "passed_count": 0,
-        "min_progress_capped": 0.10611162236903128,
-        "mean_norm_sq_effort": 0.03582229196403495,
-        "max_hand_height_change_mm": 37.75117856500036,
-        "max_pad_push_N": 59.53805507992429
+        "min_progress_capped": 0.1051372567966818,
+        "mean_norm_sq_effort": 0.03582226660472035,
+        "max_hand_height_change_mm": 37.75146871228643,
+        "max_pad_push_N": 59.53648477177484
       }
     ]
   },
@@ -1081,9 +1081,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03542419955968036,
-        "max_hand_height_change_mm": 4.233879926050871,
-        "max_pad_push_N": 2.9729067646237044
+        "mean_norm_sq_effort": 0.03542419950228349,
+        "max_hand_height_change_mm": 4.233879935891554,
+        "max_pad_push_N": 2.9729068098348086
       },
       {
         "status": "ok",
@@ -1091,9 +1091,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.035436719899207506,
-        "max_hand_height_change_mm": 4.270073556480458,
-        "max_pad_push_N": 2.9606482426013043
+        "mean_norm_sq_effort": 0.03543671991187827,
+        "max_hand_height_change_mm": 4.27007359868986,
+        "max_pad_push_N": 2.960648190119037
       },
       {
         "status": "ok",
@@ -1101,9 +1101,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03543023869963324,
-        "max_hand_height_change_mm": 4.270493637381772,
-        "max_pad_push_N": 2.970407707675013
+        "mean_norm_sq_effort": 0.03543023869016072,
+        "max_hand_height_change_mm": 4.270493654264628,
+        "max_pad_push_N": 2.970407739687689
       }
     ],
     "2": [
@@ -1113,9 +1113,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03618572417501611,
-        "max_hand_height_change_mm": 4.704566919603234,
-        "max_pad_push_N": 3.813198946875496
+        "mean_norm_sq_effort": 0.03618572431533764,
+        "max_hand_height_change_mm": 4.70456777649475,
+        "max_pad_push_N": 3.8131989424614354
       },
       {
         "status": "ok",
@@ -1123,9 +1123,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03620555397838254,
-        "max_hand_height_change_mm": 4.769948070452043,
-        "max_pad_push_N": 3.7942602316371032
+        "mean_norm_sq_effort": 0.03620555398604863,
+        "max_hand_height_change_mm": 4.769948160469759,
+        "max_pad_push_N": 3.7942602277535586
       },
       {
         "status": "ok",
@@ -1133,9 +1133,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.0361851018454936,
-        "max_hand_height_change_mm": 4.702134487909862,
-        "max_pad_push_N": 3.8096389588656026
+        "mean_norm_sq_effort": 0.03618510178177178,
+        "max_hand_height_change_mm": 4.702135692274761,
+        "max_pad_push_N": 3.809638958787953
       }
     ],
     "1.5": [
@@ -1145,9 +1145,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03674378828891619,
-        "max_hand_height_change_mm": 5.159542899925679,
-        "max_pad_push_N": 4.765238812590939
+        "mean_norm_sq_effort": 0.03674378839050771,
+        "max_hand_height_change_mm": 5.159543279078068,
+        "max_pad_push_N": 4.7652388175405545
       },
       {
         "status": "ok",
@@ -1155,9 +1155,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03676179537901933,
-        "max_hand_height_change_mm": 5.198349457642582,
-        "max_pad_push_N": 4.738740353951882
+        "mean_norm_sq_effort": 0.036761795400037,
+        "max_hand_height_change_mm": 5.1983495520566,
+        "max_pad_push_N": 4.7387268780410565
       },
       {
         "status": "ok",
@@ -1165,9 +1165,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.0367385848042715,
-        "max_hand_height_change_mm": 5.130077732750982,
-        "max_pad_push_N": 4.760431828532887
+        "mean_norm_sq_effort": 0.03673858489150526,
+        "max_hand_height_change_mm": 5.1300769836796904,
+        "max_pad_push_N": 4.7604318141999435
       }
     ],
     "1": [
@@ -1177,9 +1177,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.037464878412013715,
-        "max_hand_height_change_mm": 5.796977556214417,
-        "max_pad_push_N": 6.940425385225347
+        "mean_norm_sq_effort": 0.037475980369653036,
+        "max_hand_height_change_mm": 5.79697789142293,
+        "max_pad_push_N": 6.940425353553367
       },
       {
         "status": "ok",
@@ -1187,9 +1187,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.037516400652563044,
-        "max_hand_height_change_mm": 5.823731054443046,
-        "max_pad_push_N": 6.897103313777455
+        "mean_norm_sq_effort": 0.03751652096591437,
+        "max_hand_height_change_mm": 5.823728480472648,
+        "max_pad_push_N": 6.8971225658344855
       },
       {
         "status": "ok",
@@ -1197,9 +1197,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03748404635294313,
-        "max_hand_height_change_mm": 5.780589818923321,
-        "max_pad_push_N": 6.932574677045789
+        "mean_norm_sq_effort": 0.03748355687801953,
+        "max_hand_height_change_mm": 5.780589657658347,
+        "max_pad_push_N": 6.932574651731429
       }
     ],
     "0.75": [
@@ -1209,9 +1209,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03782816661546167,
-        "max_hand_height_change_mm": 6.179112229715303,
-        "max_pad_push_N": 9.119985808296972
+        "mean_norm_sq_effort": 0.03782700525734249,
+        "max_hand_height_change_mm": 6.179113819453019,
+        "max_pad_push_N": 9.119985781377968
       },
       {
         "status": "ok",
@@ -1219,9 +1219,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.037857042641022534,
-        "max_hand_height_change_mm": 6.2010573587126245,
-        "max_pad_push_N": 9.060728997670381
+        "mean_norm_sq_effort": 0.03785582329871866,
+        "max_hand_height_change_mm": 6.201053663901779,
+        "max_pad_push_N": 9.060728997669951
       },
       {
         "status": "ok",
@@ -1229,9 +1229,9 @@
         "all_passed": true,
         "passed_count": 3,
         "min_progress_capped": 1.0,
-        "mean_norm_sq_effort": 0.03783057548158895,
-        "max_hand_height_change_mm": 6.163222653170916,
-        "max_pad_push_N": 9.10922604552774
+        "mean_norm_sq_effort": 0.0378292621031931,
+        "max_hand_height_change_mm": 6.163222925462425,
+        "max_pad_push_N": 9.109226017569195
       }
     ]
   }

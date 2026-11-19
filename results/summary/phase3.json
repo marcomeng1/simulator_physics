@@ -13,6 +13,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 2.96692e-11,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.53877,
@@ -24,7 +25,25 @@
           "mean_hold_normal_force_per_finger_N": 3.18949,
           "peak_normal_force_per_finger_N": 3.18958,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_lift_cm": 7.53877,
+            "hold_lift_cm": 7.53628,
+            "hold_slip_mm": 0.0999308,
+            "final_lateral_mm": 3.68042,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          },
+          {
+            "status": "ok",
+            "max_lift_cm": 7.53877,
+            "hold_lift_cm": 7.53628,
+            "hold_slip_mm": 0.0999308,
+            "final_lateral_mm": 3.68042,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          }
+        ]
       },
       "mujoco4": {
         "status": "ok",
@@ -39,6 +58,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.53877,
@@ -50,7 +70,25 @@
           "mean_hold_normal_force_per_finger_N": 3.18949,
           "peak_normal_force_per_finger_N": 3.18958,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_lift_cm": 7.53877,
+            "hold_lift_cm": 7.53628,
+            "hold_slip_mm": 0.0999308,
+            "final_lateral_mm": 3.68042,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          },
+          {
+            "status": "ok",
+            "max_lift_cm": 7.53877,
+            "hold_lift_cm": 7.53628,
+            "hold_slip_mm": 0.0999308,
+            "final_lateral_mm": 3.68042,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          }
+        ]
       },
       "mjwarp4": {
         "status": "ok",
@@ -67,6 +105,7 @@
         "seed_spread_m": 1.0467750873997481e-07,
         "path_diff_vs_mujoco4_m": 8.12288e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.53813,
@@ -78,7 +117,25 @@
           "mean_hold_normal_force_per_finger_N": 3.18949,
           "peak_normal_force_per_finger_N": 3.18958,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_lift_cm": 7.53813,
+            "hold_lift_cm": 7.53564,
+            "hold_slip_mm": 0.0956666,
+            "final_lateral_mm": 3.68836,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          },
+          {
+            "status": "ok",
+            "max_lift_cm": 7.53813,
+            "hold_lift_cm": 7.53564,
+            "hold_slip_mm": 0.0956666,
+            "final_lateral_mm": 3.68836,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          }
+        ]
       },
       "newton": {
         "status": "ok",
@@ -95,6 +152,7 @@
         "seed_spread_m": 5.507687873137253e-08,
         "path_diff_vs_mujoco4_m": 8.12288e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.53805,
@@ -106,15 +164,33 @@
           "mean_hold_normal_force_per_finger_N": 3.18949,
           "peak_normal_force_per_finger_N": 3.18958,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_lift_cm": 7.53805,
+            "hold_lift_cm": 7.53557,
+            "hold_slip_mm": 0.0954492,
+            "final_lateral_mm": 3.6886,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          },
+          {
+            "status": "ok",
+            "max_lift_cm": 7.53805,
+            "hold_lift_cm": 7.53557,
+            "hold_slip_mm": 0.0954492,
+            "final_lateral_mm": 3.6886,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          }
+        ]
       },
       "genesis": {
         "status": "ok",
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -126,6 +202,7 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.55924,
@@ -137,7 +214,25 @@
           "mean_hold_normal_force_per_finger_N": 3.18949,
           "peak_normal_force_per_finger_N": 3.18958,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_lift_cm": 7.55924,
+            "hold_lift_cm": 7.55696,
+            "hold_slip_mm": 0.00100097,
+            "final_lateral_mm": 3.80229,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          },
+          {
+            "status": "ok",
+            "max_lift_cm": 7.55924,
+            "hold_lift_cm": 7.55696,
+            "hold_slip_mm": 0.00100097,
+            "final_lateral_mm": 3.80229,
+            "mean_hold_normal_force_per_finger_N": 3.18949
+          }
+        ]
       }
     },
     "dt1ms-offset8mm": {
@@ -152,6 +247,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.000693404,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.51242,
@@ -177,6 +273,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.51509,
@@ -204,6 +301,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.99632e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.51445,
@@ -231,6 +329,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 4.07981e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.51447,
@@ -249,8 +348,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -261,6 +360,7 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 3500,
           "max_lift_cm": 7.53813,
@@ -289,6 +389,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.12462e-10,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "hand_excursion_cm": 3.60178,
@@ -321,6 +422,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "hand_excursion_cm": 3.60178,
@@ -355,6 +457,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 2.44741e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "hand_excursion_cm": 3.60185,
@@ -389,6 +492,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.94067e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "hand_excursion_cm": 3.60183,
@@ -414,18 +518,19 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
           0
         ],
         "seed_spread_m": null,
-        "path_diff_vs_mujoco4_m": 2.45319e-15,
+        "path_diff_vs_mujoco4_m": 2.34465e-15,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "hand_excursion_cm": 3.60178,
@@ -460,6 +565,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 1.12068e-10,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "hand_excursion_cm": 3.59749,
@@ -478,7 +584,19 @@
             2.27816,
             6.86707e-18
           ]
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59749,
+            "max_arm_limit_violation_rad": 0.0
+          },
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59749,
+            "max_arm_limit_violation_rad": 0.0
+          }
+        ]
       },
       "mujoco4": {
         "status": "ok",
@@ -493,6 +611,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "hand_excursion_cm": 3.59749,
@@ -511,7 +630,19 @@
             2.27816,
             6.86707e-18
           ]
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59749,
+            "max_arm_limit_violation_rad": 0.0
+          },
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59749,
+            "max_arm_limit_violation_rad": 0.0
+          }
+        ]
       },
       "mjwarp4": {
         "status": "ok",
@@ -528,6 +659,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 4.49024e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "hand_excursion_cm": 3.59751,
@@ -546,7 +678,19 @@
             2.27816,
             6.86707e-18
           ]
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59751,
+            "max_arm_limit_violation_rad": 0.0
+          },
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59751,
+            "max_arm_limit_violation_rad": 0.0
+          }
+        ]
       },
       "newton": {
         "status": "ok",
@@ -563,6 +707,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 1.21459e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "hand_excursion_cm": 3.59747,
@@ -581,15 +726,27 @@
             2.27816,
             6.86707e-18
           ]
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59747,
+            "max_arm_limit_violation_rad": 0.0
+          },
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59747,
+            "max_arm_limit_violation_rad": 0.0
+          }
+        ]
       },
       "genesis": {
         "status": "ok",
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -597,10 +754,11 @@
           1
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 2.12108e-15,
+        "path_diff_vs_mujoco4_m": 2.11563e-15,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 500,
           "hand_excursion_cm": 3.59749,
@@ -619,7 +777,19 @@
             2.27816,
             6.86707e-18
           ]
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59749,
+            "max_arm_limit_violation_rad": 0.0
+          },
+          {
+            "status": "ok",
+            "hand_excursion_cm": 3.59749,
+            "max_arm_limit_violation_rad": 0.0
+          }
+        ]
       },
       "article:physx": {
         "status": "published",
@@ -740,6 +910,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.2922e-10,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 5000,
           "hand_excursion_cm": 19.2818,
@@ -773,6 +944,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 5000,
           "hand_excursion_cm": 19.2818,
@@ -808,6 +980,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.36414e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 5000,
           "hand_excursion_cm": 19.2818,
@@ -843,6 +1016,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.62369e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 5000,
           "hand_excursion_cm": 19.2818,
@@ -869,18 +1043,19 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
           0
         ],
         "seed_spread_m": null,
-        "path_diff_vs_mujoco4_m": 1.12299e-15,
+        "path_diff_vs_mujoco4_m": 1.17002e-15,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 5000,
           "hand_excursion_cm": 19.2818,
@@ -916,6 +1091,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 1.28995e-10,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2500,
           "hand_excursion_cm": 19.2777,
@@ -935,7 +1111,19 @@
             0.00726873
           ],
           "max_tracking_error_deg": 0.00715814
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.00715814,
+            "hand_excursion_cm": 19.2777
+          },
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.00715814,
+            "hand_excursion_cm": 19.2777
+          }
+        ]
       },
       "mujoco4": {
         "status": "ok",
@@ -950,6 +1138,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2500,
           "hand_excursion_cm": 19.2777,
@@ -969,7 +1158,19 @@
             0.00726873
           ],
           "max_tracking_error_deg": 0.00715815
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.00715815,
+            "hand_excursion_cm": 19.2777
+          },
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.00715815,
+            "hand_excursion_cm": 19.2777
+          }
+        ]
       },
       "mjwarp4": {
         "status": "ok",
@@ -986,6 +1187,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 9.80695e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2500,
           "hand_excursion_cm": 19.2777,
@@ -1005,7 +1207,19 @@
             0.00726892
           ],
           "max_tracking_error_deg": 0.00716015
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.00716015,
+            "hand_excursion_cm": 19.2777
+          },
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.00716015,
+            "hand_excursion_cm": 19.2777
+          }
+        ]
       },
       "newton": {
         "status": "ok",
@@ -1022,6 +1236,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 1.43718e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2500,
           "hand_excursion_cm": 19.2776,
@@ -1041,15 +1256,27 @@
             0.00726886
           ],
           "max_tracking_error_deg": 0.0071704
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.0071704,
+            "hand_excursion_cm": 19.2776
+          },
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.0071704,
+            "hand_excursion_cm": 19.2776
+          }
+        ]
       },
       "genesis": {
         "status": "ok",
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -1057,10 +1284,11 @@
           1
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 1.02056e-15,
+        "path_diff_vs_mujoco4_m": 1.03117e-15,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 2500,
           "hand_excursion_cm": 19.2777,
@@ -1080,7 +1308,19 @@
             0.00726873
           ],
           "max_tracking_error_deg": 0.00715815
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.00715815,
+            "hand_excursion_cm": 19.2777
+          },
+          {
+            "status": "ok",
+            "max_tracking_error_deg": 0.00715815,
+            "hand_excursion_cm": 19.2777
+          }
+        ]
       }
     }
   },
@@ -1097,10 +1337,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0250081,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0357603,
           "frames": 10000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.62745540216308,
@@ -1138,10 +1381,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0357895,
           "frames": 10000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6268364279901198,
@@ -1181,10 +1427,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0193089,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354767,
           "frames": 10000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6298564672470093,
@@ -1224,10 +1473,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0037109,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0356113,
           "frames": 10000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6285955309867859,
@@ -1258,37 +1510,40 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
           0
         ],
         "seed_spread_m": null,
-        "path_diff_vs_mujoco4_m": 0.0128414,
+        "path_diff_vs_mujoco4_m": 0.0128413,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354245,
           "frames": 10000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
-              0.6294898376229594,
-              -0.000287567620096852,
-              0.019995998732192283
+              0.629489837697879,
+              -0.0002875622018494122,
+              0.019995998731938257
             ],
             "block_left": [
-              0.6692885941944372,
-              -0.02366958411937948,
-              0.019997410910723188
+              0.6692885939217675,
+              -0.023669581432586902,
+              0.019997410911241163
             ],
             "block_right": [
-              0.6692543924208376,
-              0.023383778509074454,
-              0.01999738017705376
+              0.6692543928948157,
+              0.023383781176798114,
+              0.019997380176891753
             ]
           },
           "max_pad_push_N": 2.9368,
@@ -1312,10 +1567,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0411426,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354056,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6304720446570358,
@@ -1353,10 +1611,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0353977,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6306822514355247,
@@ -1396,10 +1657,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0421046,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354891,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6295167207717896,
@@ -1439,10 +1703,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.014111,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354146,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6303670406341553,
@@ -1473,8 +1740,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -1485,30 +1752,33 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354588,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
-              0.6291165987515835,
-              -0.0005751688348872067,
-              0.019995761579619707
+              0.6291165974586584,
+              -0.0005751736839175037,
+              0.019995761581784677
             ],
             "block_left": [
-              0.6683124442252286,
-              -0.026471027595173263,
-              0.01999737978457104
+              0.6683124436235287,
+              -0.026471029840796155,
+              0.019997379783816206
             ],
             "block_right": [
-              0.6681358392307973,
-              0.025944034282351102,
-              0.019997376157737192
+              0.6681358371197929,
+              0.025944032091325814,
+              0.019997376157352188
             ]
           },
           "max_pad_push_N": 2.97291,
           "final_hand_travel_mm": 234.45,
-          "max_hand_height_change_mm": 4.25352,
+          "max_hand_height_change_mm": 4.25353,
           "max_finger_opening_mm": 24.0007,
           "max_object_tilt_deg": 0.0066122,
           "max_arm_limit_violation_rad": 0.0
@@ -1527,10 +1797,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0159452,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0374795,
           "frames": 5000,
           "all_passed": false,
           "passed_count": 0,
+          "min_progress_capped": 0.100053,
           "final_positions_m": {
             "cube": [
               0.41300686399038183,
@@ -1568,10 +1841,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0373615,
           "frames": 5000,
           "all_passed": false,
           "passed_count": 0,
+          "min_progress_capped": 0.105083,
           "final_positions_m": {
             "cube": [
               0.4136607291798332,
@@ -1611,10 +1887,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.00762855,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0374645,
           "frames": 5000,
           "all_passed": false,
           "passed_count": 0,
+          "min_progress_capped": 0.103393,
           "final_positions_m": {
             "cube": [
               0.4134410321712494,
@@ -1654,10 +1933,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.020198,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.037457,
           "frames": 5000,
           "all_passed": false,
           "passed_count": 0,
+          "min_progress_capped": 0.099855,
           "final_positions_m": {
             "cube": [
               0.41298115253448486,
@@ -1688,44 +1970,47 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
           0
         ],
         "seed_spread_m": null,
-        "path_diff_vs_mujoco4_m": 0.0130487,
+        "path_diff_vs_mujoco4_m": 0.0129871,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0375468,
           "frames": 5000,
           "all_passed": false,
           "passed_count": 0,
+          "min_progress_capped": 0.104112,
           "final_positions_m": {
             "cube": [
-              0.4135409106970029,
-              -0.0001167992550709483,
-              0.019997502735004384
+              0.4135346095191257,
+              -0.00011376026299910907,
+              0.01999750273500439
             ],
             "block_left": [
-              0.45373660037338376,
-              -0.026605588998399165,
-              0.019997555887149847
+              0.4537348828857043,
+              -0.02664198150352788,
+              0.01999753489358884
             ],
             "block_right": [
-              0.45482808548071757,
-              0.024736404642020128,
-              0.019997252754552393
+              0.4548833044519465,
+              0.02471214749617127,
+              0.0199974161949196
             ]
           },
-          "max_pad_push_N": 88.0241,
+          "max_pad_push_N": 88.0237,
           "final_hand_travel_mm": 239.991,
           "max_hand_height_change_mm": 37.1138,
           "max_finger_opening_mm": 24.0602,
-          "max_object_tilt_deg": 18.5651,
+          "max_object_tilt_deg": 18.5602,
           "max_arm_limit_violation_rad": 0.0
         }
       }
@@ -1743,10 +2028,13 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 0.00181013,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0357285,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6274199396748166,
@@ -1770,7 +2058,25 @@
           "max_finger_opening_mm": 25.071,
           "max_object_tilt_deg": 0.358774,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 15.6964,
+            "max_hand_height_change_mm": 6.81441,
+            "max_object_tilt_deg": 0.358774
+          },
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 15.6964,
+            "max_hand_height_change_mm": 6.81441,
+            "max_object_tilt_deg": 0.358774
+          }
+        ]
       },
       "mujoco4": {
         "status": "ok",
@@ -1785,10 +2091,13 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0356357,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6283082800094523,
@@ -1812,7 +2121,25 @@
           "max_finger_opening_mm": 25.1466,
           "max_object_tilt_deg": 0.260663,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 9.67777,
+            "max_hand_height_change_mm": 6.25492,
+            "max_object_tilt_deg": 0.260663
+          },
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 9.67777,
+            "max_hand_height_change_mm": 6.25492,
+            "max_object_tilt_deg": 0.260663
+          }
+        ]
       },
       "mjwarp4": {
         "status": "ok",
@@ -1829,10 +2156,13 @@
         "seed_spread_m": 0.0036609581750437436,
         "path_diff_vs_mujoco4_m": 0.00461754,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0357278,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6281686425209045,
@@ -1856,7 +2186,25 @@
           "max_finger_opening_mm": 25.0363,
           "max_object_tilt_deg": 0.35656,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 20.2385,
+            "max_hand_height_change_mm": 6.70388,
+            "max_object_tilt_deg": 0.35656
+          },
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 23.1225,
+            "max_hand_height_change_mm": 6.36082,
+            "max_object_tilt_deg": 0.258099
+          }
+        ]
       },
       "newton": {
         "status": "ok",
@@ -1873,10 +2221,13 @@
         "seed_spread_m": 0.002514227313903647,
         "path_diff_vs_mujoco4_m": 0.00566296,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0355703,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.628757119178772,
@@ -1900,15 +2251,33 @@
           "max_finger_opening_mm": 24.4135,
           "max_object_tilt_deg": 0.309429,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 9.94434,
+            "max_hand_height_change_mm": 5.95087,
+            "max_object_tilt_deg": 0.309429
+          },
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 9.55651,
+            "max_hand_height_change_mm": 6.24541,
+            "max_object_tilt_deg": 0.27132
+          }
+        ]
       },
       "genesis": {
         "status": "ok",
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -1916,38 +2285,59 @@
           1
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 0.013364,
+        "path_diff_vs_mujoco4_m": 0.0133641,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354242,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
-              0.6294870397345517,
-              -0.00029415044139691145,
-              0.01999599696931751
+              0.6294870402978937,
+              -0.00029409314666412615,
+              0.019995996970949028
             ],
             "block_left": [
-              0.6692861785406088,
-              -0.023672852306288232,
-              0.019997409690741652
+              0.6692861755565337,
+              -0.023672823783146908,
+              0.01999740969173319
             ],
             "block_right": [
-              0.6692511430197245,
-              0.02338052871673981,
-              0.019997378417204396
+              0.6692511476764549,
+              0.023380557000237764,
+              0.019997378415039943
             ]
           },
           "max_pad_push_N": 2.97291,
           "final_hand_travel_mm": 234.708,
           "max_hand_height_change_mm": 4.23388,
           "max_finger_opening_mm": 24.0002,
-          "max_object_tilt_deg": 0.00654214,
+          "max_object_tilt_deg": 0.00654213,
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 2.97291,
+            "max_hand_height_change_mm": 4.23388,
+            "max_object_tilt_deg": 0.00654213
+          },
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 2.97291,
+            "max_hand_height_change_mm": 4.23388,
+            "max_object_tilt_deg": 0.00654213
+          }
+        ]
       }
     },
     "dt1ms-w90mm-l+1mm": {
@@ -1962,10 +2352,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.00306313,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.035658,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6286481004127796,
@@ -2003,10 +2396,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0356484,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6283657968898015,
@@ -2046,10 +2442,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.00909584,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0357358,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6266855597496033,
@@ -2089,10 +2488,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.00783773,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0357466,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6281561255455017,
@@ -2123,8 +2525,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -2135,25 +2537,28 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354302,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
-              0.62946755463529,
-              -0.00044529340838679983,
-              0.019996025309827654
+              0.6294675546309254,
+              -0.0004452933308690198,
+              0.019996025309913065
             ],
             "block_left": [
-              0.6692748085017176,
-              -0.023268139998546947,
-              0.019997409735075976
+              0.6692748084858756,
+              -0.023268139963611097,
+              0.0199974097351116
             ],
             "block_right": [
-              0.6692489279967045,
-              0.023787520412845025,
-              0.019997379361923272
+              0.669248928006002,
+              0.0237875204475979,
+              0.019997379361790118
             ]
           },
           "max_pad_push_N": 2.97041,
@@ -2177,10 +2582,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0143541,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354265,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6303153953878139,
@@ -2218,10 +2626,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0356317,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.628267953675826,
@@ -2261,10 +2672,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.002526,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0356965,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.62818843126297,
@@ -2304,10 +2718,13 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.00331617,
         "notes": [],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0356964,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
               0.6290763020515442,
@@ -2338,8 +2755,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -2350,25 +2767,28 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
+          "mean_norm_sq_effort": 0.0354304,
           "frames": 5000,
           "all_passed": true,
           "passed_count": 3,
+          "min_progress_capped": 1.0,
           "final_positions_m": {
             "cube": [
-              0.629468383130591,
-              0.0003252623299540844,
-              0.01999602640596205
+              0.6294683831647899,
+              0.00032526249937789574,
+              0.019996026405908935
             ],
             "block_left": [
-              0.6692548690508755,
-              -0.023848694599011313,
-              0.019997385462827796
+              0.6692548690687197,
+              -0.023848694515078466,
+              0.01999738546272829
             ],
             "block_right": [
-              0.6692747515041254,
-              0.02320818687841758,
-              0.019997403585344523
+              0.6692747515493396,
+              0.023208186959606754,
+              0.019997403585552173
             ]
           },
           "max_pad_push_N": 2.96973,
@@ -2394,6 +2814,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 5.52366e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 12000,
           "stack_survives": true,
@@ -2433,6 +2854,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 12000,
           "stack_survives": true,
@@ -2474,6 +2896,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 2.77444e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 12000,
           "stack_survives": true,
@@ -2515,6 +2938,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 2.78158e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 12000,
           "stack_survives": true,
@@ -2547,8 +2971,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -2559,6 +2983,7 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 12000,
           "stack_survives": true,
@@ -2576,11 +3001,11 @@
           "final_tilt_deg": 0.0221001,
           "max_post_release_tilt_deg": 0.0221001,
           "final_base_displacement_mm": 0.00538892,
-          "max_final_speed_m_s": 9.57556e-10,
+          "max_final_speed_m_s": 9.57585e-10,
           "tail_support_contact_fraction": 1.0,
           "final_window_position_range_mm": [
-            4.78084e-07,
-            5.3299e-09,
+            4.78095e-07,
+            5.36588e-09,
             3.24872e-10
           ],
           "max_arm_limit_violation_rad": 0.0
@@ -2599,6 +3024,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 4.75118e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -2638,6 +3064,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -2679,6 +3106,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -2720,6 +3148,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -2752,8 +3181,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -2764,29 +3193,30 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
           "sustained_stack": true,
           "final_relative_position_mm": [
-            -3.75456,
-            -0.461166,
+            -3.75457,
+            -0.461159,
             39.9949
           ],
           "release_relative_position_mm": [
-            -3.75456,
-            -0.461166,
+            -3.75457,
+            -0.461159,
             39.9949
           ],
           "final_tilt_deg": 0.00299743,
-          "max_post_release_tilt_deg": 0.00299744,
-          "final_base_displacement_mm": 0.00502718,
-          "max_final_speed_m_s": 1.31345e-10,
+          "max_post_release_tilt_deg": 0.00299745,
+          "final_base_displacement_mm": 0.00502756,
+          "max_final_speed_m_s": 1.31334e-10,
           "tail_support_contact_fraction": 1.0,
           "final_window_position_range_mm": [
-            6.49728e-08,
-            6.09664e-09,
-            5.16254e-12
+            6.49632e-08,
+            6.0909e-09,
+            5.1556e-12
           ],
           "max_arm_limit_violation_rad": 0.0
         }
@@ -2804,6 +3234,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 4.86e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -2843,6 +3274,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -2884,6 +3316,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -2925,6 +3358,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -2957,8 +3391,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -2969,29 +3403,30 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
           "sustained_stack": true,
           "final_relative_position_mm": [
             12.1767,
-            -0.460373,
+            -0.460371,
             39.9931
           ],
           "release_relative_position_mm": [
             12.1767,
-            -0.460373,
+            -0.460371,
             39.9931
           ],
-          "final_tilt_deg": 0.01336,
-          "max_post_release_tilt_deg": 0.01336,
-          "final_base_displacement_mm": 0.00519715,
-          "max_final_speed_m_s": 5.79541e-10,
+          "final_tilt_deg": 0.0133599,
+          "max_post_release_tilt_deg": 0.0133599,
+          "final_base_displacement_mm": 0.00519802,
+          "max_final_speed_m_s": 5.7953e-10,
           "tail_support_contact_fraction": 1.0,
           "final_window_position_range_mm": [
-            2.88808e-07,
-            5.89524e-09,
-            1.09121e-10
+            2.88826e-07,
+            5.90689e-09,
+            1.09163e-10
           ],
           "max_arm_limit_violation_rad": 0.0
         }
@@ -3010,6 +3445,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 4.80019e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3035,7 +3471,33 @@
             3.23959e-08
           ],
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1781,
+              -0.46087,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220966,
+            "max_final_speed_m_s": 9.55536e-08
+          },
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1781,
+              -0.46087,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220966,
+            "max_final_speed_m_s": 9.55536e-08
+          }
+        ]
       },
       "mujoco4": {
         "status": "ok",
@@ -3050,6 +3512,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3075,7 +3538,33 @@
             3.23958e-08
           ],
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1781,
+              -0.46039,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220966,
+            "max_final_speed_m_s": 9.55536e-08
+          },
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1781,
+              -0.46039,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220966,
+            "max_final_speed_m_s": 9.55536e-08
+          }
+        ]
       },
       "mjwarp4": {
         "status": "ok",
@@ -3092,6 +3581,7 @@
         "seed_spread_m": 1.9371509552001953e-07,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3117,7 +3607,33 @@
             0.0
           ],
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1711,
+              -0.460599,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220764,
+            "max_final_speed_m_s": 8.41343e-07
+          },
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1712,
+              -0.460535,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220764,
+            "max_final_speed_m_s": 8.3994e-07
+          }
+        ]
       },
       "newton": {
         "status": "ok",
@@ -3134,6 +3650,7 @@
         "seed_spread_m": 2.2660056241967603e-07,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3159,15 +3676,41 @@
             0.0
           ],
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1708,
+              -0.460632,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220762,
+            "max_final_speed_m_s": 9.06256e-07
+          },
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1708,
+              -0.460632,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220762,
+            "max_final_speed_m_s": 9.0653e-07
+          }
+        ]
       },
       "genesis": {
         "status": "ok",
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -3179,6 +3722,7 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3196,15 +3740,41 @@
           "final_tilt_deg": 0.0220569,
           "max_post_release_tilt_deg": 0.0220569,
           "final_base_displacement_mm": 0.005388,
-          "max_final_speed_m_s": 9.5588e-10,
+          "max_final_speed_m_s": 9.55861e-10,
           "tail_support_contact_fraction": 1.0,
           "final_window_position_range_mm": [
-            4.76615e-07,
-            5.29769e-09,
-            3.232e-10
+            4.76627e-07,
+            5.2958e-09,
+            3.23137e-10
           ],
           "max_arm_limit_violation_rad": 0.0
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1636,
+              -0.460368,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220569,
+            "max_final_speed_m_s": 9.55861e-10
+          },
+          {
+            "status": "ok",
+            "stack_survives": true,
+            "sustained_stack": true,
+            "final_relative_position_mm": [
+              16.1636,
+              -0.460368,
+              39.9911
+            ],
+            "final_tilt_deg": 0.0220569,
+            "max_final_speed_m_s": 9.55861e-10
+          }
+        ]
       }
     },
     "dt1ms-offset20mm-p1": {
@@ -3219,6 +3789,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 4.96823e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3258,6 +3829,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3299,6 +3871,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3340,6 +3913,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.000365232,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3372,8 +3946,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -3384,6 +3958,7 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3401,12 +3976,12 @@
           "final_tilt_deg": 0.0246735,
           "max_post_release_tilt_deg": 0.0246735,
           "final_base_displacement_mm": 0.00543363,
-          "max_final_speed_m_s": 1.06918e-09,
+          "max_final_speed_m_s": 1.06919e-09,
           "tail_support_contact_fraction": 1.0,
           "final_window_position_range_mm": [
-            5.3317e-07,
-            5.14092e-09,
-            4.14641e-10
+            5.3315e-07,
+            5.11621e-09,
+            4.14696e-10
           ],
           "max_arm_limit_violation_rad": 0.0
         }
@@ -3424,6 +3999,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 4.77321e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3463,6 +4039,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3504,6 +4081,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3545,6 +4123,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 4.26156e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3577,8 +4156,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -3589,29 +4168,30 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
           "sustained_stack": true,
           "final_relative_position_mm": [
             15.2612,
-            -0.458229,
+            -0.45823,
             39.9917
           ],
           "release_relative_position_mm": [
             15.2612,
-            -0.458229,
+            -0.45823,
             39.9917
           ],
           "final_tilt_deg": 0.0197268,
           "max_post_release_tilt_deg": 0.0197268,
-          "final_base_displacement_mm": 0.00534589,
-          "max_final_speed_m_s": 8.54993e-10,
+          "final_base_displacement_mm": 0.0053459,
+          "max_final_speed_m_s": 8.55003e-10,
           "tail_support_contact_fraction": 1.0,
           "final_window_position_range_mm": [
-            4.26306e-07,
-            5.44385e-09,
-            2.52708e-10
+            4.26312e-07,
+            5.46198e-09,
+            2.52742e-10
           ],
           "max_arm_limit_violation_rad": 0.0
         }
@@ -3629,6 +4209,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 4.97364e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3668,6 +4249,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3709,6 +4291,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3750,6 +4333,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.67857e-05,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3782,8 +4366,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -3794,6 +4378,7 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": true,
@@ -3811,12 +4396,12 @@
           "final_tilt_deg": 0.0282667,
           "max_post_release_tilt_deg": 0.0282667,
           "final_base_displacement_mm": 0.00548539,
-          "max_final_speed_m_s": 1.22475e-09,
+          "max_final_speed_m_s": 1.22467e-09,
           "tail_support_contact_fraction": 1.0,
           "final_window_position_range_mm": [
-            6.10781e-07,
-            4.65543e-09,
-            5.62994e-10
+            6.10782e-07,
+            4.65383e-09,
+            5.62952e-10
           ],
           "max_arm_limit_violation_rad": 0.0
         }
@@ -3834,6 +4419,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 9.80714e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -3873,6 +4459,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -3914,6 +4501,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.000917856,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -3955,6 +4543,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.00148415,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -3987,8 +4576,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -3999,6 +4588,7 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -4006,7 +4596,7 @@
           "final_relative_position_mm": [
             43.4927,
             -0.469314,
-            3.46945e-15
+            1.04083e-14
           ],
           "release_relative_position_mm": [
             37.0456,
@@ -4016,12 +4606,12 @@
           "final_tilt_deg": 90.0,
           "max_post_release_tilt_deg": 90.0,
           "final_base_displacement_mm": 0.00249739,
-          "max_final_speed_m_s": 1.47629e-14,
+          "max_final_speed_m_s": 2.67885e-15,
           "tail_support_contact_fraction": 0.0,
           "final_window_position_range_mm": [
             0.0,
             0.0,
-            3.46945e-15
+            1.73472e-14
           ],
           "max_arm_limit_violation_rad": 0.0
         }
@@ -4039,6 +4629,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 8.39458e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -4078,6 +4669,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -4119,6 +4711,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.000551428,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -4160,6 +4753,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.00033574,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -4192,8 +4786,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -4204,6 +4798,7 @@
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 6000,
           "stack_survives": false,
@@ -4211,7 +4806,7 @@
           "final_relative_position_mm": [
             45.7815,
             -0.585861,
-            -3.46945e-15
+            6.93889e-15
           ],
           "release_relative_position_mm": [
             45.8275,
@@ -4221,7 +4816,7 @@
           "final_tilt_deg": 90.0,
           "max_post_release_tilt_deg": 90.0,
           "final_base_displacement_mm": 0.00249739,
-          "max_final_speed_m_s": 1.37859e-14,
+          "max_final_speed_m_s": 2.28122e-15,
           "tail_support_contact_fraction": 0.0,
           "final_window_position_range_mm": [
             0.0,

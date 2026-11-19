@@ -16,7 +16,7 @@ runtime.
 | MuJoCo 4.0 CPU | `mujoco==4.0.0` | CPU | float64 |
 | MuJoCo-Warp 4.0 (standalone) | `mujoco-warp==4.0.0`, `warp-lang` | GPU | float32 |
 | Newton (MuJoCo-Warp backend) | `newton==1.7.0` (MuJoCo-Warp as pinned by Newton) | GPU | float32 |
-| Genesis | `genesis-world==1.4.5` | GPU | float64 |
+| Genesis | `genesis-world==1.4.7` | GPU | float64 |
 
 PhysX / Isaac Sim is out of scope, so every route here uses soft, MuJoCo-style
 contact. The article's hard-contact versus soft-contact findings are not reproduced.
@@ -81,7 +81,7 @@ between two traces over all bodies and frames.
 - MuJoCo 4.0 is identical to 3.11 on all three (path ≤ 5e-12 m).
 - MuJoCo-Warp 4.0 and Newton are within 2 µm of MuJoCo 4.0, with momentum residuals
   of about 1e-6 N·s from float32.
-- Genesis 1.4.5 with matched options reproduces the article's Genesis slide (1.52 N
+- Genesis 1.4.7 with matched options reproduces the article's Genesis slide (1.52 N
   vs 1.50 N peak) but not its drop (52.039 N vs the article's 53.44 N).
 
 ### Phase 2 results (`phase2.json`)
@@ -219,7 +219,7 @@ traces are scored with the same metric code.
   control, then released. Ideal plasticity has no hardening, so a torque load would
   flow without bound.
   - MuJoCo 4.0 and MuJoCo-Warp 4.0 rest at 4.533° against an ideal 4.530°.
-  - MuJoCo 3.11 rejects the attribute. Newton 1.7 and Genesis 1.4.5 load it silently
+  - MuJoCo 3.11 rejects the attribute. Newton 1.7 and Genesis 1.4.7 load it silently
     and behave elastically (both rest at 0.006°).
   - Elastic control: every route peaks at 9.128°. An earlier Newton run peaked at
     8.56° because `add_mjcf` ignores `<option gravity>`; the adapter now passes it.
@@ -315,11 +315,17 @@ traces are scored with the same metric code.
 - Flat: MuJoCo 3.11/4.0 complete (~5.6° joint MAE, ~141 mm root err); Warp/Newton also
   complete (~5.5–5.6°, 141–168 mm). Glass: all four fall ~3.8–5.0 s. Sand: all four
   complete. Mud: MuJoCo + Newton + Warp complete (Warp root drifts more). Sponge: MuJoCo
-  + Newton complete; Warp falls ~5.9 s. Genesis fails at build with a CUDA
-  `cuFuncSetAttribute` error on this 29-DOF free-base MJCF (collision-only capsules;
-  visual STLs stripped) — recorded as route errors in `terrain.json`.
+  + Newton complete; Warp falls ~5.9 s. Genesis 1.4.7 still fails at build with a CUDA
+  `cuFuncSetAttribute` error on this 29-DOF free-base MJCF — recorded as route errors
+  in `terrain.json` (same class of failure as on 1.4.5 for basketball_shot).
 - Soft-ground separation still explained by `scripts/probes/soft_contact_probe.py` (same
   contact parameters map to different sinkage per engine).
+- Genesis bumped to [1.4.7](https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.4.7)
+  (FEM/SAP/hydroelastic polish). Soft-insertion adapter updates for the 1.4.7 API:
+  `enable_vertex_constraints` → `max_vertex_constraints`, `get_state().pos` →
+  `get_verts_pos()`, and FEM contact forces from `fem_state.vertices_energy.force`
+  (removed `get_forces()`). Peg peak contact reads ~10 N (was ~0.14 N under the old
+  force path). Rigid↔FEM/cloth `gs.init` precision switches use `gs.destroy()`.
 
 ### Phase 0 results
 - Five locked routes install and step both Panda models on the RTX 5090
@@ -332,7 +338,7 @@ traces are scored with the same metric code.
   simplified Panda (`panda_article`): every route passes the article's tolerances.
   Worst float32 errors are mass 8.4e-8 kg, COM 2.6e-9 m, inertia 2.6e-8 kg·m², FK
   position 9.6e-7 m (`results/summary/audit/<model>/compare.json`).
-- Reproduced the article's import pitfall: Genesis 1.4.5 still substitutes 0.1 kg·m²
+- Reproduced the article's import pitfall: Genesis 1.4.7 still substitutes 0.1 kg·m²
   armature where the MJCF specifies zero. The Genesis adapter now sets armature,
   damping and frictionloss from the compiled MJCF and records the import default.
 - Genesis silently filters six self-collision pairs on the raw Panda at qpos0;

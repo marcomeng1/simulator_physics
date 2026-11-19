@@ -1211,15 +1211,15 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
           0
         ],
         "seed_spread_m": null,
-        "path_diff_vs_mujoco4_m": 0.337559,
+        "path_diff_vs_mujoco4_m": 0.40952,
         "notes": [
           "genesis cloth: PBD.Cloth + kinematic tape + pinch attach"
         ],
@@ -1227,9 +1227,9 @@
         "metrics": {
           "frames": 300,
           "completed": true,
-          "coverage": 1.0,
+          "coverage": 0.909091,
           "fold_ok": true,
-          "grasp_slip_mm": 40.775,
+          "grasp_slip_mm": 39.2945,
           "slip_ok": false,
           "passed": false
         }
@@ -1466,8 +1466,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -1476,7 +1476,7 @@
           2
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 1.22283e-15,
+        "path_diff_vs_mujoco4_m": 1.10207e-15,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
@@ -1785,8 +1785,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -2070,8 +2070,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -2423,8 +2423,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -2780,8 +2780,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -3205,8 +3205,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -3215,7 +3215,7 @@
           2
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 1.22283e-15,
+        "path_diff_vs_mujoco4_m": 1.10207e-15,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
@@ -3490,8 +3490,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -3775,8 +3775,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -4060,8 +4060,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -4070,7 +4070,7 @@
           2
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 1.22283e-15,
+        "path_diff_vs_mujoco4_m": 1.10207e-15,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
@@ -4379,8 +4379,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -4389,7 +4389,7 @@
           2
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 1.02407e-15,
+        "path_diff_vs_mujoco4_m": 9.81608e-16,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
@@ -4664,8 +4664,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -4674,7 +4674,7 @@
           2
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 9.84286e-16,
+        "path_diff_vs_mujoco4_m": 1.03755e-15,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
@@ -4882,8 +4882,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -4900,19 +4900,19 @@
           "frames": 4000,
           "completed": true,
           "depth_reached": true,
-          "final_depth_mm": 19.9997,
-          "max_depth_mm": 20.0172,
-          "final_lateral_mm": 0.0111084,
+          "final_depth_mm": 19.9993,
+          "max_depth_mm": 20.0154,
+          "final_lateral_mm": 0.00924326,
           "stop_time_s": null,
-          "peak_contact_N": 0.0180705,
-          "peak_hand_force_N": 0.0180705,
-          "peak_hand_force_xy_N": 0.0125187,
-          "peak_hand_force_z_N": 0.0165829,
-          "peak_hand_moment_Nm": 0.00206712,
+          "peak_contact_N": 0.750943,
+          "peak_hand_force_N": 0.750943,
+          "peak_hand_force_xy_N": 0.206112,
+          "peak_hand_force_z_N": 0.740816,
+          "peak_hand_moment_Nm": 0.0383679,
           "peak_penetration_um": 0.0,
           "contact_frames": 4000,
           "kind": "fem-bore",
-          "peak_vertex_disp_mm": 0.234097,
+          "peak_vertex_disp_mm": 0.801445,
           "fem_E_Pa": 1000000.0,
           "fem_nu": 0.3,
           "yield_strain": 0.0
@@ -4925,8 +4925,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -4943,19 +4943,19 @@
           "frames": 4000,
           "completed": true,
           "depth_reached": true,
-          "final_depth_mm": 20.0007,
+          "final_depth_mm": 20.0006,
           "max_depth_mm": 20.0182,
-          "final_lateral_mm": 0.000397224,
+          "final_lateral_mm": 0.000539365,
           "stop_time_s": null,
-          "peak_contact_N": 0.140197,
-          "peak_hand_force_N": 0.140197,
-          "peak_hand_force_xy_N": 0.140183,
-          "peak_hand_force_z_N": 0.0577838,
-          "peak_hand_moment_Nm": 0.0195482,
+          "peak_contact_N": 10.4151,
+          "peak_hand_force_N": 10.4151,
+          "peak_hand_force_xy_N": 10.3448,
+          "peak_hand_force_z_N": 5.98378,
+          "peak_hand_moment_Nm": 1.42425,
           "peak_penetration_um": 0.0,
           "contact_frames": 4000,
           "kind": "fem-peg",
-          "peak_vertex_disp_mm": 12.181,
+          "peak_vertex_disp_mm": 12.6976,
           "fem_E_Pa": 1000000.0,
           "fem_nu": 0.3,
           "yield_strain": 0.0
@@ -5210,8 +5210,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -5220,54 +5220,48 @@
           2
         ],
         "seed_spread_m": 0.0,
-        "path_diff_vs_mujoco4_m": 169.982,
+        "path_diff_vs_mujoco4_m": 129.926,
         "notes": [
           "genesis import set armature=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; overridden to MJCF [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
         ],
         "error": null,
         "metrics": {
           "frames": 12500,
-          "collected": 11,
+          "collected": 5,
           "collected_ids": [
-            "object_01",
-            "object_02",
-            "object_04",
-            "object_05",
             "object_06",
             "object_07",
             "object_08",
             "object_09",
-            "object_10",
-            "object_11",
             "object_14"
           ],
-          "fallen": 2,
-          "left_outside": 2,
+          "fallen": 4,
+          "left_outside": 6,
           "max_arm_limit_violation_rad": 0.0,
-          "peak_paddle_contact_N": 100.151,
+          "peak_paddle_contact_N": 114.093,
           "paddle_static_contact_frames": 0
         },
         "seed_metrics": [
           {
             "status": "ok",
-            "collected": 11,
-            "fallen": 2,
-            "left_outside": 2,
-            "peak_paddle_contact_N": 100.151
+            "collected": 5,
+            "fallen": 4,
+            "left_outside": 6,
+            "peak_paddle_contact_N": 114.093
           },
           {
             "status": "ok",
-            "collected": 11,
-            "fallen": 2,
-            "left_outside": 2,
-            "peak_paddle_contact_N": 100.151
+            "collected": 5,
+            "fallen": 4,
+            "left_outside": 6,
+            "peak_paddle_contact_N": 114.093
           },
           {
             "status": "ok",
-            "collected": 11,
-            "fallen": 2,
-            "left_outside": 2,
-            "peak_paddle_contact_N": 100.151
+            "collected": 5,
+            "fallen": 4,
+            "left_outside": 6,
+            "peak_paddle_contact_N": 114.093
           }
         ]
       },

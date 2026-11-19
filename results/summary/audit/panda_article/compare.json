@@ -25,13 +25,13 @@
         "armature": 0.0,
         "damping": 0.0,
         "frictionloss": 0.0,
-        "fk_pos": 6.282765148915853e-16,
-        "fk_rot": 1.2707083321416676e-15
+        "fk_pos": 7.110250420355457e-16,
+        "fk_rot": 1.3148059621411757e-15
       },
       "worst_at": {
         "joint_axis": "joint2",
         "fk_pos": "config 0 left_finger",
-        "fk_rot": "config 4 link7"
+        "fk_rot": "config 3 link7"
       },
       "fail": []
     },

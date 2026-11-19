@@ -13,6 +13,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 0.0,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.0,
@@ -25,7 +26,25 @@
           "max_momentum_residual_Ns": 2.98655e-14,
           "first_contact_s": 0.259,
           "impulse_first_40ms_Ns": 0.304298
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0389,
+            "max_overlap_m": 0.00784397,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304298,
+            "max_momentum_residual_Ns": 2.98655e-14
+          },
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0389,
+            "max_overlap_m": 0.00784397,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304298,
+            "max_momentum_residual_Ns": 2.98655e-14
+          }
+        ]
       },
       "mujoco4": {
         "status": "ok",
@@ -40,6 +59,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.0,
@@ -52,7 +72,25 @@
           "max_momentum_residual_Ns": 2.98655e-14,
           "first_contact_s": 0.259,
           "impulse_first_40ms_Ns": 0.304298
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0389,
+            "max_overlap_m": 0.00784397,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304298,
+            "max_momentum_residual_Ns": 2.98655e-14
+          },
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0389,
+            "max_overlap_m": 0.00784397,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304298,
+            "max_momentum_residual_Ns": 2.98655e-14
+          }
+        ]
       },
       "mjwarp4": {
         "status": "ok",
@@ -69,6 +107,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 1.01097e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.0,
@@ -81,7 +120,25 @@
           "max_momentum_residual_Ns": 3.77008e-06,
           "first_contact_s": 0.259,
           "impulse_first_40ms_Ns": 0.304309
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0363,
+            "max_overlap_m": 0.00784389,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304309,
+            "max_momentum_residual_Ns": 3.77008e-06
+          },
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0363,
+            "max_overlap_m": 0.00784389,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304309,
+            "max_momentum_residual_Ns": 3.77008e-06
+          }
+        ]
       },
       "newton": {
         "status": "ok",
@@ -98,6 +155,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 1.01097e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.0,
@@ -110,15 +168,33 @@
           "max_momentum_residual_Ns": 3.77008e-06,
           "first_contact_s": 0.259,
           "impulse_first_40ms_Ns": 0.304304
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0363,
+            "max_overlap_m": 0.00784389,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304304,
+            "max_momentum_residual_Ns": 3.77008e-06
+          },
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0363,
+            "max_overlap_m": 0.00784389,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304304,
+            "max_momentum_residual_Ns": 3.77008e-06
+          }
+        ]
       },
       "genesis": {
         "status": "ok",
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -128,6 +204,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 5.55112e-17,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.0,
@@ -137,10 +214,28 @@
           "max_com_z_m": 0.35,
           "settled_at_s": 0.362,
           "max_overlap_m": 0.00784397,
-          "max_momentum_residual_Ns": 2.98667e-14,
+          "max_momentum_residual_Ns": 2.98653e-14,
           "first_contact_s": 0.259,
           "impulse_first_40ms_Ns": 0.304298
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0389,
+            "max_overlap_m": 0.00784397,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304298,
+            "max_momentum_residual_Ns": 2.98653e-14
+          },
+          {
+            "status": "ok",
+            "peak_contact_force_N": 52.0389,
+            "max_overlap_m": 0.00784397,
+            "settled_at_s": 0.362,
+            "impulse_first_40ms_Ns": 0.304298,
+            "max_momentum_residual_Ns": 2.98653e-14
+          }
+        ]
       },
       "article:physx": {
         "status": "published",
@@ -235,6 +330,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "travel_x_m": 0.0,
@@ -261,6 +357,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "travel_x_m": 0.0,
@@ -289,6 +386,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.07554e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "travel_x_m": 0.0,
@@ -317,6 +415,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 3.07554e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "travel_x_m": 0.0,
@@ -336,16 +435,17 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
           0
         ],
         "seed_spread_m": null,
-        "path_diff_vs_mujoco4_m": 3.46945e-18,
+        "path_diff_vs_mujoco4_m": 3.47009e-18,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 500,
           "travel_x_m": 0.0,
@@ -355,7 +455,7 @@
           "max_com_z_m": 0.35,
           "settled_at_s": 0.35,
           "max_overlap_m": 0.00900979,
-          "max_momentum_residual_Ns": 6.00014e-14,
+          "max_momentum_residual_Ns": 6.00005e-14,
           "first_contact_s": 0.26,
           "impulse_first_40ms_Ns": 0.307076
         }
@@ -375,6 +475,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.0,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "max_reference_error_deg": 0.0419211,
@@ -393,6 +494,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "max_reference_error_deg": 0.0419211,
@@ -413,6 +515,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.45043e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "max_reference_error_deg": 0.0419212,
@@ -433,6 +536,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 2.78609e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "max_reference_error_deg": 0.0419868,
@@ -444,8 +548,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -456,6 +560,7 @@
         "notes": [
           "genesis import set armature=[0.1]; overridden to MJCF [0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "max_reference_error_deg": 0.0419211,
@@ -477,11 +582,29 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 0.0,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "max_reference_error_deg": 0.0839291,
           "final_angle_rad": 0.369533
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          }
+        ]
       },
       "mujoco4": {
         "status": "ok",
@@ -497,11 +620,29 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "max_reference_error_deg": 0.0839291,
           "final_angle_rad": 0.369533
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          }
+        ]
       },
       "mjwarp4": {
         "status": "ok",
@@ -519,11 +660,29 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 1.15071e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "max_reference_error_deg": 0.0839249,
           "final_angle_rad": 0.369532
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839249,
+            "final_angle_rad": 0.369532
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839249,
+            "final_angle_rad": 0.369532
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839249,
+            "final_angle_rad": 0.369532
+          }
+        ]
       },
       "newton": {
         "status": "ok",
@@ -541,19 +700,37 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 1.67992e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "max_reference_error_deg": 0.0839928,
           "final_angle_rad": 0.369532
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839928,
+            "final_angle_rad": 0.369532
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839928,
+            "final_angle_rad": 0.369532
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839928,
+            "final_angle_rad": 0.369532
+          }
+        ]
       },
       "genesis": {
         "status": "ok",
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -566,11 +743,29 @@
         "notes": [
           "genesis import set armature=[0.1]; overridden to MJCF [0.0]"
         ],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "max_reference_error_deg": 0.0839291,
           "final_angle_rad": 0.369533
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          },
+          {
+            "status": "ok",
+            "max_reference_error_deg": 0.0839291,
+            "final_angle_rad": 0.369533
+          }
+        ]
       },
       "article:physx": {
         "status": "published",
@@ -635,6 +830,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.03146e-15,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "travel_x_m": 0.126986,
@@ -661,6 +857,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "travel_x_m": 0.126986,
@@ -689,6 +886,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.36897e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "travel_x_m": 0.126984,
@@ -717,6 +915,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 1.29459e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "travel_x_m": 0.126984,
@@ -736,8 +935,8 @@
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -746,6 +945,7 @@
         "seed_spread_m": null,
         "path_diff_vs_mujoco4_m": 0.000255316,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 2000,
           "travel_x_m": 0.12696,
@@ -755,7 +955,7 @@
           "max_com_z_m": 0.02,
           "settled_at_s": 0.264,
           "max_overlap_m": 3.77383e-05,
-          "max_momentum_residual_Ns": 2.99618e-14,
+          "max_momentum_residual_Ns": 2.9495e-14,
           "first_contact_s": 0.001,
           "impulse_first_40ms_Ns": 0.0402679
         }
@@ -774,6 +974,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 4.91792e-15,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.126471,
@@ -786,7 +987,25 @@
           "max_momentum_residual_Ns": 5.77021e-14,
           "first_contact_s": 0.002,
           "impulse_first_40ms_Ns": 0.047811
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "travel_x_m": 0.126471,
+            "peak_contact_force_N": 10.458,
+            "max_com_z_m": 0.0211248,
+            "settled_at_s": 0.266,
+            "max_momentum_residual_Ns": 5.77021e-14
+          },
+          {
+            "status": "ok",
+            "travel_x_m": 0.126471,
+            "peak_contact_force_N": 10.458,
+            "max_com_z_m": 0.0211248,
+            "settled_at_s": 0.266,
+            "max_momentum_residual_Ns": 5.77021e-14
+          }
+        ]
       },
       "mujoco4": {
         "status": "ok",
@@ -801,6 +1020,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": null,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.126471,
@@ -813,7 +1033,25 @@
           "max_momentum_residual_Ns": 5.77079e-14,
           "first_contact_s": 0.002,
           "impulse_first_40ms_Ns": 0.047811
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "travel_x_m": 0.126471,
+            "peak_contact_force_N": 10.458,
+            "max_com_z_m": 0.0211248,
+            "settled_at_s": 0.266,
+            "max_momentum_residual_Ns": 5.77079e-14
+          },
+          {
+            "status": "ok",
+            "travel_x_m": 0.126471,
+            "peak_contact_force_N": 10.458,
+            "max_com_z_m": 0.0211248,
+            "settled_at_s": 0.266,
+            "max_momentum_residual_Ns": 5.77079e-14
+          }
+        ]
       },
       "mjwarp4": {
         "status": "ok",
@@ -830,6 +1068,7 @@
         "seed_spread_m": 9.142908652393089e-12,
         "path_diff_vs_mujoco4_m": 9.39031e-07,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.126472,
@@ -842,7 +1081,25 @@
           "max_momentum_residual_Ns": 2.01653e-06,
           "first_contact_s": 0.002,
           "impulse_first_40ms_Ns": 0.0478092
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "travel_x_m": 0.126472,
+            "peak_contact_force_N": 10.4581,
+            "max_com_z_m": 0.0211248,
+            "settled_at_s": 0.266,
+            "max_momentum_residual_Ns": 2.01653e-06
+          },
+          {
+            "status": "ok",
+            "travel_x_m": 0.126472,
+            "peak_contact_force_N": 10.4581,
+            "max_com_z_m": 0.0211248,
+            "settled_at_s": 0.266,
+            "max_momentum_residual_Ns": 2.01653e-06
+          }
+        ]
       },
       "newton": {
         "status": "ok",
@@ -859,6 +1116,7 @@
         "seed_spread_m": 1.535912503484522e-08,
         "path_diff_vs_mujoco4_m": 2.01254e-06,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.126473,
@@ -871,15 +1129,33 @@
           "max_momentum_residual_Ns": 1.33045e-06,
           "first_contact_s": 0.002,
           "impulse_first_40ms_Ns": 0.0478099
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "travel_x_m": 0.126473,
+            "peak_contact_force_N": 10.4581,
+            "max_com_z_m": 0.0211248,
+            "settled_at_s": 0.266,
+            "max_momentum_residual_Ns": 1.33045e-06
+          },
+          {
+            "status": "ok",
+            "travel_x_m": 0.126473,
+            "peak_contact_force_N": 10.4581,
+            "max_com_z_m": 0.0211248,
+            "settled_at_s": 0.266,
+            "max_momentum_residual_Ns": 1.33045e-06
+          }
+        ]
       },
       "genesis": {
         "status": "ok",
         "versions": {
           "mujoco": "4.0.0",
           "mujoco-core": "4.0.0",
-          "genesis-world": "1.4.5",
-          "quadrants": "1.3.3",
+          "genesis-world": "1.4.7",
+          "quadrants": "1.4.0",
           "torch": "2.14.1+cu130"
         },
         "seeds": [
@@ -889,6 +1165,7 @@
         "seed_spread_m": 0.0,
         "path_diff_vs_mujoco4_m": 0.0012227,
         "notes": [],
+        "error": null,
         "metrics": {
           "frames": 1000,
           "travel_x_m": 0.126451,
@@ -898,10 +1175,28 @@
           "max_com_z_m": 0.02,
           "settled_at_s": 0.262,
           "max_overlap_m": 7.63457e-05,
-          "max_momentum_residual_Ns": 5.61583e-14,
+          "max_momentum_residual_Ns": 5.62675e-14,
           "first_contact_s": 0.002,
           "impulse_first_40ms_Ns": 0.0412875
-        }
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "travel_x_m": 0.126451,
+            "peak_contact_force_N": 1.51772,
+            "max_com_z_m": 0.02,
+            "settled_at_s": 0.262,
+            "max_momentum_residual_Ns": 5.62675e-14
+          },
+          {
+            "status": "ok",
+            "travel_x_m": 0.126451,
+            "peak_contact_force_N": 1.51772,
+            "max_com_z_m": 0.02,
+            "settled_at_s": 0.262,
+            "max_momentum_residual_Ns": 5.62675e-14
+          }
+        ]
       },
       "article:physx": {
         "status": "published",

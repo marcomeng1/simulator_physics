@@ -25,8 +25,8 @@
         "armature": 0.0,
         "damping": 0.0,
         "frictionloss": 0.0,
-        "fk_pos": 5.557210413939996e-16,
-        "fk_rot": 1.3080505198934866e-15
+        "fk_pos": 6.285063791688788e-16,
+        "fk_rot": 1.3009639638081844e-15
       },
       "worst_at": {
         "joint_axis": "finger_joint1",

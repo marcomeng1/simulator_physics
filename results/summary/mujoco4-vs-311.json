@@ -702,9 +702,11 @@
     },
     "metrics": {
       "mujoco311": {
+        "mean_norm_sq_effort": 0.0357603,
         "frames": 10000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.62745540216308,
@@ -730,9 +732,11 @@
         "max_arm_limit_violation_rad": 0.0
       },
       "mujoco4": {
+        "mean_norm_sq_effort": 0.0357895,
         "frames": 10000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.6268364279901198,
@@ -834,9 +838,11 @@
     },
     "metrics": {
       "mujoco311": {
+        "mean_norm_sq_effort": 0.0354056,
         "frames": 5000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.6304720446570358,
@@ -862,9 +868,11 @@
         "max_arm_limit_violation_rad": 0.0
       },
       "mujoco4": {
+        "mean_norm_sq_effort": 0.0353977,
         "frames": 5000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.6306822514355247,
@@ -982,9 +990,11 @@
     },
     "metrics": {
       "mujoco311": {
+        "mean_norm_sq_effort": 0.0374795,
         "frames": 5000,
         "all_passed": false,
         "passed_count": 0,
+        "min_progress_capped": 0.100053,
         "final_positions_m": {
           "cube": [
             0.41300686399038183,
@@ -1010,9 +1020,11 @@
         "max_arm_limit_violation_rad": 0.0
       },
       "mujoco4": {
+        "mean_norm_sq_effort": 0.0373615,
         "frames": 5000,
         "all_passed": false,
         "passed_count": 0,
+        "min_progress_capped": 0.105083,
         "final_positions_m": {
           "cube": [
             0.4136607291798332,
@@ -1114,9 +1126,11 @@
     },
     "metrics": {
       "mujoco311": {
+        "mean_norm_sq_effort": 0.0357285,
         "frames": 5000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.6274199396748166,
@@ -1142,9 +1156,11 @@
         "max_arm_limit_violation_rad": 0.0
       },
       "mujoco4": {
+        "mean_norm_sq_effort": 0.0356357,
         "frames": 5000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.6283082800094523,
@@ -1246,9 +1262,11 @@
     },
     "metrics": {
       "mujoco311": {
+        "mean_norm_sq_effort": 0.035658,
         "frames": 5000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.6286481004127796,
@@ -1274,9 +1292,11 @@
         "max_arm_limit_violation_rad": 0.0
       },
       "mujoco4": {
+        "mean_norm_sq_effort": 0.0356484,
         "frames": 5000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.6283657968898015,
@@ -1378,9 +1398,11 @@
     },
     "metrics": {
       "mujoco311": {
+        "mean_norm_sq_effort": 0.0354265,
         "frames": 5000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.6303153953878139,
@@ -1406,9 +1428,11 @@
         "max_arm_limit_violation_rad": 0.0
       },
       "mujoco4": {
+        "mean_norm_sq_effort": 0.0356317,
         "frames": 5000,
         "all_passed": true,
         "passed_count": 3,
+        "min_progress_capped": 1.0,
         "final_positions_m": {
           "cube": [
             0.628267953675826,

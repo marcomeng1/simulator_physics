@@ -35,7 +35,7 @@ CONTACT_IDLE_DIST = 0.003
 
 ROUTE_LABELS = {"mujoco311": "MuJoCo 3.11 CPU", "mujoco4": "MuJoCo 4.0 CPU",
                 "mjwarp4": "MuJoCo-Warp 4.0", "newton": "Newton 1.7",
-                "newton-hydro": "Newton 1.7 hydro", "genesis": "Genesis 1.4.5",
+                "newton-hydro": "Newton 1.7 hydro", "genesis": "Genesis 1.4.7",
                 **{f"article:{k}": v for k, v in ENGINE_LABELS.items()},
                 **{f"article:{k}#2": v.replace("(article)", "(article, repeat 2)")
                    for k, v in ENGINE_LABELS.items()}}
