@@ -17,6 +17,7 @@ runtime.
 | MuJoCo-Warp 4.0 (standalone) | `mujoco-warp==4.0.0`, `warp-lang` | GPU | float32 |
 | Newton (MuJoCo-Warp backend) | `newton==1.7.0` (MuJoCo-Warp as pinned by Newton) | GPU | float32 |
 | Genesis | `genesis-world==1.4.7` | GPU | float64 |
+| Newton Steel (contact-rich rows and Skild demos) | `steel-shelf` from `skild-ai/steel@6d955a8`, which pins `skild-ai/newton@f6fc82a8` (1.9.0.dev0) and `warp-lang==1.18.0` | GPU | float32 |
 
 PhysX / Isaac Sim is out of scope, so every route here uses soft, MuJoCo-style
 contact. The article's hard-contact versus soft-contact findings are not reproduced.
@@ -71,6 +72,7 @@ metadata file (package versions, git commit, GPU, driver, seed).
 | 5. Runtime benchmark | Done (2026-11-08) |
 | Website | Done (2026-11-08), `make web serve` |
 | 6. Sweep, insertion, deformables, tuning | Done (2026-11-08) |
+| Newton Steel (Skild demos + contact-rich rows) | Done (2026-11-25) |
 
 Numbers below come from `results/summary/`; "path" means the largest COM distance
 between two traces over all bodies and frames.
@@ -276,26 +278,68 @@ traces are scored with the same metric code.
     0.67 mm at εb 0.002 and none at 0.003.
   - MuJoCo 3.11 has neither the discrete integrator nor yield.
 
-### Patch contact results (`patch.json`)
-- Pinch and twist: a 0.1 kg puck (20 mm-radius disc or 30 mm square, 20 mm thick)
-  squeezed by two pads with 10 N each (μ 0.5), then twisted by a 0.2 N·m/s torque ramp.
-  Uniform pressure gives a slip torque of 0.133 N·m (disc) and 0.115 N·m (square);
-  slip is when the puck has turned 1°.
-- Point contacts over-resist twist: slip at 1.52× (disc) and 1.87× (square) on MuJoCo
-  3.11, 4.0, MuJoCo-Warp 4.0 and Genesis. Box–cylinder and box–box give four contacts
-  per face at the rim or corners, the largest lever arm. Torsional friction (condim 6,
-  torsion matched to the patch) adds on top: 1.83× / 2.21×. multiccd changes nothing.
-- Newton 1.7 as shipped slips at 0.05× / 0.14×, with 4–10 mm pad penetration. Its
-  SolverMuJoCo writes `body_invweight0` [22222, 22222] for the hinged puck where MuJoCo
-  compiles [0, 22222]. That inflates the constraint regulariser and softens the
-  contacts about 1,000×. It is not the 0.1 geom gap, which was ruled out on MuJoCo 3.15
-  CPU and standalone MuJoCo-Warp 3.15. The adapter's `mujoco_invweight=True` copies
-  MuJoCo's values. With it, MuJoCo-Warp contacts give 0.89× / 1.87× and Newton's own
-  point pipeline 1.54× / 1.89×.
-- Newton hydroelastic contact (SDF, kh 1e11, reduced patch of about 180 contacts):
-  0.64× / 0.57× as shipped, 1.36× / 1.22× with the invweight fix. The full patch (kh
-  1e10, about 8,500 contacts per step, 26 s per run) gives 1.41× / 1.16× and hits the
-  solver's iteration limit; it needs naconmax 12,000 and njmax 40,000.
+### Newton Steel results (`steel_demos.json`, `phase3.json`, `phase6.json`)
+- Steel ([Skild AI](https://skild.ai/blogs/steel), [source](https://github.com/skild-ai/steel),
+  upstreamed as `newton/_src/solvers/steel`) runs in its own route, `envs/newton-steel`,
+  pinned to the Skild fork the examples were tuned on; the Newton 1.7 results are unchanged.
+- Skild's demos run unchanged through `common.modes.run_example` with their `presets.toml`
+  (`simbench.shelf`, `make steel-demos`). Each passes its own `test_final`; penetration
+  is Skild's rigid-contact `EpisodeProbe` (cloth particles not included).
+  - Pen into cup (`03_mesh_sdf_contacts/robot_panda_hydro`, the blog's compliant
+    hydroelastic contact demo; replaces the pinch-and-twist test on every engine):
+    Steel peak 0.08–0.12 mm (Skild documents 0.09 mm), 32 ms per frame; Newton's MuJoCo
+    solver 0.20 mm (Skild 0.20 mm), 8.2 ms. Pen offsets from the cup axis 1.8 / 1.7 cm
+    (limit 2 cm).
+  - Cloth hammock (`09_coupling/franka_cloth_block`, the blog's manipulation-on-cloth
+    demo): Steel + VBD places the block 0.05 cm off target with 0.11 mm block-on-table
+    penetration and 1.09 cm cloth springback, 12.5 ms per frame; MuJoCo solver + VBD 0.19 cm,
+    1.42 mm, 1.32 cm, 12.6 ms. Gripper-on-block penetration during the grasp is the other
+    way round: 1.18 mm for Steel, 0.54 mm for MuJoCo (Steel's solve is not bit-exact; an
+    earlier run gave 0.09 mm on the table).
+- Steel on our MJCF scenes (`simbench.adapters.newton_steel`, `make steel-rows`) uses
+  Skild's articulated-robot tuning: serial sweep, immediate friction, 12 iterations,
+  joint limits on, `friction_anchor_beta` 0, and row capacities at about 1.3× the
+  measured high-water mark (push 128 / 256, sweep 384 / 3072, insertion 7168 / 64). A
+  run fails if rows are dropped (`check_constraint_capacity`). Contact forces come from
+  the `CONTACT_F` observable (solved impulse / dt, force on shape 0's body).
+  - Push: identical outcomes to every engine (90 / 100 mm and ±1 mm length pass 3/3,
+    80 mm fails, 0.5 ms passes).
+  - Crowded sweep: 6 / 6 / 6 of 15 collected over three runs (Newton 1.7 6, Genesis 5,
+    MuJoCo-Warp 10); peak paddle contact 192 N (Newton 1.7 105 N).
+  - Insertion: all 0.5 mm cases, both aligned cases and 0.25 mm tilted insert 3/3. The
+    0.1 mm offset, 0.25 mm offset, 0.1 mm tilted and both guided 0.1 mm cases overload-stop
+    (42–66 N > 40 N) on every run, where the soft-contact engines pass all but the
+    unguided 0.1 mm tilt. Up to the stop the peg tracks MuJoCo 4.0 within 0.03 mm with
+    zero force; the stop is one step in which the hard contact halts the peg (10.8 → 0
+    mm/s on 0.25 mm offset, 53 N). With the stop disabled
+    (`scripts/probes/steel_insertion_nostop.py`) Steel inserts the 0.25 mm and 0.1 mm
+    offset pegs the full 22 mm (one 53 N / 94 N spike), so these are impact spikes, not
+    jams — the same mechanism as the article's PhysX overload stop at 126 N. Steel keeps
+    about 1,700 speculative peg–bore contacts per step (others 0–1).
+  - Compliant hydroelastic insertion (tag `<case>-hydro`, route `newton-steel`): Skild's
+    pen-into-cup preset (`matrix_free`, `propagation_colored`, `contact_compliance`, 16
+    iterations, no restitution, 1,536 / 1,024 rows) on the same SDF peg and bore as Newton's
+    hydro runs (kh 1e11, resolution 64). Compliance only applies to contacts that carry a
+    hydroelastic stiffness, so point contacts cannot use it. The bore's many pieces give about
+    4,500 reduced contacts within the shapes' gap (12,849 rows, beyond what the matrix-free
+    or serial kernels compile on this GPU), so `contact_gap_gate` 0.5 mm gives rows only to
+    nearby contacts (peak about 100 rows, none dropped). All 11 cases insert with peak peg
+    force ≤ 0.09 N, including the unguided 0.1 mm tilt that every point-contact engine
+    jams on. Newton's MuJoCo solver on the same hydroelastic contacts also inserts its six
+    cases; its peg path matches Steel's within 1 µm, with a brief 2.6 N burst on the 0.1 mm
+    offset that Steel's compliant rows do not show. At resolution 64 the hydroelastic
+    peg barely registers the chamfer (0.01 mm lateral shift against 0.14 mm with point
+    contacts), so this measures the hydroelastic contact model as much as the solver.
+    About 355 s per run.
+- The two Skild demos replay in the site's 3D viewer from the Newton model itself (visible
+  shapes, URDF/USD meshes, cloth triangles as a deformable surface), not via MJCF. Contact
+  arrows are each solver's `CONTACT_F` at the last substep of a frame (the examples' solver
+  call is wrapped; the pen example's CUDA graph is re-captured). Newton's coupled solver,
+  used by both hammock presets, exposes only body observables, so the hammock replay has
+  no contact arrows.
+- Differentiable simulation and gradients through contact: Steel rejects
+  `requires_grad` models in this release, so they are recorded as unsupported for Steel
+  and no scenes are added.
 
 ### Legged locomotion results (`terrain.json`)
 - **Credit:** [Cartwheel Control](https://github.com/Cartwhl/cartwheel-control)
@@ -320,6 +364,24 @@ traces are scored with the same metric code.
   in `terrain.json` (same class of failure as on 1.4.5 for basketball_shot).
 - Soft-ground separation still explained by `scripts/probes/soft_contact_probe.py` (same
   contact parameters map to different sinkage per engine).
+- Particle terrains `sand-mpm` / `mud-mpm` (`make terrain-mpm`, `simbench/granular.py`):
+  a 3.2 × 3.4 m × 10 cm bed of 1.088 M particles (1 cm spacing) inside sandbox walls,
+  coupled one way as in Newton's `mpm_anymal` (feet and shins push particles; the robot
+  stands on the rigid floor). Newton: `SolverImplicitMPM` (voxel 3 cm, every 20 ms, robot as
+  kinematic collider, particles in their own State). Genesis: float32 hybrid, MPM.Sand /
+  MPM.ElastoPlastic, 10 substeps; robot `needs_coup=False` and a heavy, gravity-compensated
+  ghost of the foot/shin geoms couples instead (collision masks made global so it never
+  touches the robot); the MPM domain boundary is the floor and walls. MuJoCo engines: no
+  granular model, not run.
+- Results: both robots complete the motion. Sand: footprint 8.3 / 8.6 cm (Newton /
+  Genesis), disturbed area 2.40 / 3.74 m², 14 / 31% of particles moved > 1 cm. Mud: 7.0 /
+  6.1 cm, 2.12 / 3.78 m², 26 / 83% (Genesis's mud flows across the bed; 300 Pa yield is
+  below the bed's 1.8 kPa weight). Wall time 47–50 s / 5.5–5.7 min. Replays carry 12k
+  surface particles plus a 2 cm bed heightmap every 0.1 s and open side by side.
+  Newton loses 170 + 47 sand
+  particles (floor / walls), Genesis none. Genesis robot identical with coupling on or off;
+  Newton robot equal on sand and mud within 0.7 mm, and its 99 mm gap to flat is inside
+  flat's own run-to-run spread (54–96 mm between repeated runs).
 - Genesis bumped to [1.4.7](https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.4.7)
   (FEM/SAP/hydroelastic polish). Soft-insertion adapter updates for the 1.4.7 API:
   `enable_vertex_constraints` → `max_vertex_constraints`, `get_state().pos` →

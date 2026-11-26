@@ -580,32 +580,6 @@ def sheet_metrics(tr: Trace) -> dict:
             "tip_mm": (-tip[:: max(1, len(tip) // 200)] * 1e3).round(3).tolist()}
 
 
-def twist_metrics(tr: Trace) -> dict:
-    """Slip torque: the applied twist torque when the puck has turned 1 degree."""
-    p = tr.meta["params"]
-    angle, torque = np.degrees(tr.q[:, 2]), tr.tau[:, 2]
-    if not np.isfinite(angle).all():
-        return {"frames": len(tr.t), "slip_torque_Nm": None, "slip_ratio": None}
-    held = tr.t >= p["settle"]
-    slipped = np.flatnonzero(held & (np.abs(angle) > 1.0))
-    slip = float(torque[slipped[0]]) if len(slipped) else None
-    puck = tr.meta["contact_names"].index("puck")
-    on = (tr.c_a == puck) | (tr.c_b == puck)
-    frames = tr.c_frame[on & (tr.c_frame < int(np.argmax(held)) + 50)]
-    per_frame = np.bincount(frames, minlength=len(tr.t))[held][:50] if len(frames) else [0]
-    squeeze = np.abs(tr.qd[:, :2]).max(axis=1)
-    if len(slipped):
-        held = held & (tr.t < tr.t[slipped[0]])
-    return {"frames": len(tr.t), "slip_torque_Nm": slip,
-            "slip_torque_ref_Nm": p["slip_torque_ref"],
-            "slip_ratio": slip / p["slip_torque_ref"] if slip is not None else None,
-            "slip_at_s": float(tr.t[slipped[0]]) if len(slipped) else None,
-            "contacts_per_step": float(np.mean(per_frame)),
-            "pad_speed_max": float(squeeze[held].max()),
-            "angle_deg": angle[:: max(1, len(angle) // 200)].round(4).tolist(),
-            "torque_Nm": torque[:: max(1, len(torque) // 200)].round(5).tolist()}
-
-
 def _grav_z_body(quat_wxyz) -> float:
     """z-component of gravity (0,0,-1) in the body frame."""
     w, x, y, z = quat_wxyz
@@ -660,7 +634,14 @@ def walk_metrics(tr: Trace) -> dict:
         root_err = float(np.mean(roots)) if roots else None
     completed = fell_at is None and tr.meta.get("status") == "ok"
     step = max(1, len(tr.t) // 250)
-    return {"frames": len(tr.t), "fell": fell_at is not None, "fell_at_s": fell_at,
+    bed = tr.meta.get("solver_report") or {}
+    bed_keys = ("footprint_depth_m", "pileup_height_m", "disturbed_area_m2",
+                "displaced_fraction", "below_floor", "escaped", "particles", "mpm_s")
+    if "particles" in bed:
+        bed = {**bed, "wall_s": (tr.meta.get("timing") or {}).get("loop_s")}
+        bed_keys = (*bed_keys, "wall_s")
+    return {**{f"bed_{k}": bed[k] for k in bed_keys if k in bed},
+            "frames": len(tr.t), "fell": fell_at is not None, "fell_at_s": fell_at,
             "completed": bool(completed),
             "joint_mae_deg": float(np.degrees(joint_mae)) if joint_mae is not None else None,
             "root_err_mm": float(root_err * 1e3) if root_err is not None else None,
@@ -719,7 +700,6 @@ def cloth_fold_metrics(tr: Trace) -> dict:
 
 METRICS = {
     "g1-walk": walk_metrics,
-    "twist": twist_metrics,
     "card-catch": card_metrics,
     "tumble": tumble_metrics,
     "sheet": sheet_metrics,

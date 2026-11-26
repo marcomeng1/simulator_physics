@@ -53,6 +53,14 @@ export function decodeRoute(r, scales, nb) {
     out.contacts = { start, pos: scaled(r.contacts.pos, scales.pos),
                      force: scaled(r.contacts.force, scales.contact_force ?? scales.force) };
   }
+  // Particle snapshots (MPM terrains): frames x count x 3, int16 millimetres.
+  if (r.particles) {
+    const p = r.particles;
+    out.particles = { t: f32(p.t), count: p.count, rgba: p.rgba, size: p.size,
+                      pos: scaled(p.pos, 0.001) };
+    // Bed surface heightmap: frames x nx x ny cells (x-major), int16 millimetres.
+    if (p.surface) out.particles.surface = { ...p.surface, h: scaled(p.surface.h, 0.001) };
+  }
   return out;
 }
 

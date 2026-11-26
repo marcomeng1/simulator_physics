@@ -1,7 +1,15 @@
 """Scene registry: name -> factory(**overrides) -> Scene."""
 
 from simbench.scenes import (
-    cloth_fold, deform, g1, insertion, panda, patch, primitives, soft_insertion, sweep, thin,
+    cloth_fold,
+    deform,
+    g1,
+    insertion,
+    panda,
+    primitives,
+    soft_insertion,
+    sweep,
+    thin,
 )
 
 SCENES = {
@@ -24,7 +32,6 @@ SCENES = {
     "card-catch": thin.card_catch,
     "tumble": thin.tumble,
     "sheet": deform.sheet,
-    "twist": patch.twist,
     "g1-walk": g1.walk,
 }
 

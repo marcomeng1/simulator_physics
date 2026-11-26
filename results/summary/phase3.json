@@ -1505,6 +1505,54 @@
           "max_arm_limit_violation_rad": 0.0
         }
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": 0.0130437,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 128, 'free_body_constraint_max': 256}"
+        ],
+        "error": null,
+        "metrics": {
+          "mean_norm_sq_effort": 0.0354493,
+          "frames": 10000,
+          "all_passed": true,
+          "passed_count": 3,
+          "min_progress_capped": 1.0,
+          "final_positions_m": {
+            "cube": [
+              0.6301416754722595,
+              -0.0004183547862339765,
+              0.019996842369437218
+            ],
+            "block_left": [
+              0.6699457168579102,
+              -0.02378220669925213,
+              0.019997624680399895
+            ],
+            "block_right": [
+              0.6699122190475464,
+              0.023318525403738022,
+              0.019999323412775993
+            ]
+          },
+          "max_pad_push_N": 8.17286,
+          "final_hand_travel_mm": 235.147,
+          "max_hand_height_change_mm": 4.93673,
+          "max_finger_opening_mm": 24.4709,
+          "max_object_tilt_deg": 0.00373876,
+          "max_arm_limit_violation_rad": 0.0
+        }
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -1735,6 +1783,54 @@
           "max_arm_limit_violation_rad": 0.0
         }
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": 0.0378829,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 128, 'free_body_constraint_max': 256}"
+        ],
+        "error": null,
+        "metrics": {
+          "mean_norm_sq_effort": 0.0355083,
+          "frames": 5000,
+          "all_passed": true,
+          "passed_count": 3,
+          "min_progress_capped": 1.0,
+          "final_positions_m": {
+            "cube": [
+              0.6299841403961182,
+              -0.001881921081803739,
+              0.019999751821160316
+            ],
+            "block_left": [
+              0.6693412065505981,
+              -0.027091726660728455,
+              0.01999911293387413
+            ],
+            "block_right": [
+              0.6687880158424377,
+              0.025271767750382423,
+              0.01999891921877861
+            ]
+          },
+          "max_pad_push_N": 5.65938,
+          "final_hand_travel_mm": 235.04,
+          "max_hand_height_change_mm": 4.99579,
+          "max_finger_opening_mm": 25.1058,
+          "max_object_tilt_deg": 0.00410603,
+          "max_arm_limit_violation_rad": 0.0
+        }
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -1962,6 +2058,54 @@
           "max_hand_height_change_mm": 37.1745,
           "max_finger_opening_mm": 24.317,
           "max_object_tilt_deg": 30.4771,
+          "max_arm_limit_violation_rad": 0.0
+        }
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": 0.013476,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 128, 'free_body_constraint_max': 256}"
+        ],
+        "error": null,
+        "metrics": {
+          "mean_norm_sq_effort": 0.0372247,
+          "frames": 5000,
+          "all_passed": false,
+          "passed_count": 0,
+          "min_progress_capped": 0.100408,
+          "final_positions_m": {
+            "cube": [
+              0.41305306553840637,
+              -0.0013752817176282406,
+              0.019999440759420395
+            ],
+            "block_left": [
+              0.4538578987121582,
+              -0.026332134380936623,
+              0.019999805837869644
+            ],
+            "block_right": [
+              0.4546529948711395,
+              0.025165650993585587,
+              0.020000003278255463
+            ]
+          },
+          "max_pad_push_N": 195.819,
+          "final_hand_travel_mm": 239.993,
+          "max_hand_height_change_mm": 36.9592,
+          "max_finger_opening_mm": 25.0336,
+          "max_object_tilt_deg": 17.7533,
           "max_arm_limit_violation_rad": 0.0
         }
       },
@@ -2271,6 +2415,73 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1
+        ],
+        "seed_spread_m": 0.00013608335020132872,
+        "path_diff_vs_mujoco4_m": 0.0132137,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 128, 'free_body_constraint_max': 256}"
+        ],
+        "error": null,
+        "metrics": {
+          "mean_norm_sq_effort": 0.0354515,
+          "frames": 5000,
+          "all_passed": true,
+          "passed_count": 3,
+          "min_progress_capped": 1.0,
+          "final_positions_m": {
+            "cube": [
+              0.6303660869598389,
+              -0.00046180171193555,
+              0.01999613270163536
+            ],
+            "block_left": [
+              0.6701737642288208,
+              -0.0238423403352499,
+              0.019997503608465195
+            ],
+            "block_right": [
+              0.6701381802558899,
+              0.023372534662485123,
+              0.019999109208583832
+            ]
+          },
+          "max_pad_push_N": 5.472,
+          "final_hand_travel_mm": 235.309,
+          "max_hand_height_change_mm": 4.77005,
+          "max_finger_opening_mm": 25.092,
+          "max_object_tilt_deg": 0.00444209,
+          "max_arm_limit_violation_rad": 0.0
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 5.472,
+            "max_hand_height_change_mm": 4.77005,
+            "max_object_tilt_deg": 0.00444209
+          },
+          {
+            "status": "ok",
+            "all_passed": true,
+            "passed_count": 3,
+            "max_pad_push_N": 5.47368,
+            "max_hand_height_change_mm": 4.77561,
+            "max_object_tilt_deg": 0.00372804
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -2520,6 +2731,54 @@
           "max_arm_limit_violation_rad": 0.0
         }
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": 0.0136075,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 128, 'free_body_constraint_max': 256}"
+        ],
+        "error": null,
+        "metrics": {
+          "mean_norm_sq_effort": 0.035444,
+          "frames": 5000,
+          "all_passed": true,
+          "passed_count": 3,
+          "min_progress_capped": 1.0,
+          "final_positions_m": {
+            "cube": [
+              0.6303777694702148,
+              -0.0008104575681500137,
+              0.019997429102659225
+            ],
+            "block_left": [
+              0.6701979637145996,
+              -0.023572467267513275,
+              0.019997231662273407
+            ],
+            "block_right": [
+              0.6701357960700989,
+              0.02359558455646038,
+              0.01999884843826294
+            ]
+          },
+          "max_pad_push_N": 5.67727,
+          "final_hand_travel_mm": 235.319,
+          "max_hand_height_change_mm": 4.67601,
+          "max_finger_opening_mm": 24.9333,
+          "max_object_tilt_deg": 0.00428612,
+          "max_arm_limit_violation_rad": 0.0
+        }
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -2747,6 +3006,54 @@
           "max_hand_height_change_mm": 6.45339,
           "max_finger_opening_mm": 25.7347,
           "max_object_tilt_deg": 0.318643,
+          "max_arm_limit_violation_rad": 0.0
+        }
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": 0.0149068,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 128, 'free_body_constraint_max': 256}"
+        ],
+        "error": null,
+        "metrics": {
+          "mean_norm_sq_effort": 0.0354389,
+          "frames": 5000,
+          "all_passed": true,
+          "passed_count": 3,
+          "min_progress_capped": 1.0,
+          "final_positions_m": {
+            "cube": [
+              0.6304206848144531,
+              5.940451956121251e-05,
+              0.019999437034130096
+            ],
+            "block_left": [
+              0.6702408790588379,
+              -0.024108929559588432,
+              0.019997531548142433
+            ],
+            "block_right": [
+              0.6702210903167725,
+              0.023113781586289406,
+              0.01999892294406891
+            ]
+          },
+          "max_pad_push_N": 5.66449,
+          "final_hand_travel_mm": 235.349,
+          "max_hand_height_change_mm": 4.63381,
+          "max_finger_opening_mm": 25.0562,
+          "max_object_tilt_deg": 0.00275707,
           "max_arm_limit_violation_rad": 0.0
         }
       },

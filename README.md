@@ -14,6 +14,7 @@ Each route is an isolated, locked uv project under `envs/`:
 | `mujoco4` | MuJoCo 4.0.0 | CPU / float64 |
 | `mjwarp4` | MuJoCo-Warp 4.0.0, Warp 1.19.0 | GPU / float32 |
 | `newton` | Newton 1.7.0 (pins MuJoCo-Warp 3.15.0) | GPU / float32 |
+| `newton-steel` | Newton Steel solver, Skild fork `skild-ai/newton@f6fc82a8` (1.9.0.dev0, Warp 1.18.0) via [skild-ai/steel@6d955a8](https://github.com/skild-ai/steel) | GPU / float32 |
 | `genesis` | Genesis 1.4.7, torch 2.14.1+cu130 | GPU / float64 |
 
 The shared, engine-agnostic code lives in `packages/simbench` and depends only on numpy.
@@ -32,8 +33,10 @@ make phase6       # crowded sweep, peg insertion, flex ball -> results/summary/p
 make tuning       # push-controller grid per route -> results/summary/tuning/<route>.json
 make plastic      # 4.0 elasto-plasticity: hinge springyield, flex yield -> results/summary/plastic.json
 make mj4new       # 4.0 features: thin card (speculative), RK4 tumble, plastic sheet -> results/summary/mj4new.json
-make patch        # pinch-and-twist slip torque, point vs Newton hydroelastic contact -> results/summary/patch.json
+make steel-demos  # Skild's Steel examples (pen into cup, cloth hammock), Steel vs Newton's MuJoCo solver -> results/summary/steel_demos.json + replays
+make steel-rows   # Newton Steel on push, crowded sweep and peg insertion (rigid, plus compliant hydroelastic insertion) -> phase3.json / phase6.json
 make terrain      # Cartwheel Control G1 basketball_shot on terrains -> results/summary/terrain.json
+make terrain-mpm  # only the particle sand / mud beds (Newton implicit MPM, Genesis MPM) -> terrain.json
 make bench        # batched runtime per route -> results/summary/bench/
 make web serve    # export web/data/ and open the site at http://localhost:8000
 make lint test
@@ -55,8 +58,9 @@ committed.
   primer), the five setups tested, references and licences.
 - **Scenarios:** every scene ordered from contact-free to contact-rich (outcome per
   engine), then grouped by task family: contact-rich manipulation (sweep,
-  insertion, tuning, pinch-and-twist with hydroelastic contact), deformable and
-  elasto-plastic bodies, and legged locomotion (Cartwheel G1 basketball_shot on five terrains).
+  insertion, tuning, Newton Steel on Skild's pen-into-cup and cloth-hammock demos), deformable and
+  elasto-plastic bodies, and legged locomotion (Cartwheel G1 basketball_shot on five contact
+  terrains, plus million-particle sand and mud beds on Newton and Genesis).
 - **MuJoCo 4.0:** 3.11 vs 4.0 on identical MJCF, the thin-card catch with speculative
   contacts, the RK4 tumble convergence, feature support per engine, and the option /
   determinism variants.
@@ -72,9 +76,9 @@ Every section ends with a one-line "In short" summary.
 It needs the results above, then `make web serve`.
 
 `scripts/probes/` holds the one-off scripts used to build and check the Phase 6,
-plasticity, MuJoCo 4.0 feature, patch-contact and terrain scenes (sweep layout, peg
+plasticity, MuJoCo 4.0 feature and terrain scenes (sweep layout, peg
 pose, flex ball, MuJoCo-Warp yield diagnostics, card tunnelling, shell yield, RK4 order,
-twist contact models, soft-contact sinkage). They are kept for reference and excluded from ruff.
+soft-contact sinkage). They are kept for reference and excluded from ruff.
 
 Any command can be run in a single route, e.g.
 `uv run --locked --project envs/mujoco4 simbench audit --route mujoco4 --model panda_article`.

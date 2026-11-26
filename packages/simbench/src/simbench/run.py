@@ -39,6 +39,8 @@ def simulate(route: str, scene: Scene, seed: int = 0, tag: str = "",
     status, error = "ok", None
     # Contact-aware controllers see each step's contacts and may stop the run.
     observe = getattr(scene.controller, "observe", None)
+    # Optional per-step adapter hook (MPM routes: particle snapshots on their own clock).
+    snapshot = getattr(sim, "snapshot", None)
     start = time.perf_counter()
     for k in range(scene.steps):
         t = k * scene.dt
@@ -46,6 +48,8 @@ def simulate(route: str, scene: Scene, seed: int = 0, tag: str = "",
         if not all(np.all(np.isfinite(state[key])) for key in ("pos", "quat", "linvel")):
             status, error = "nonfinite", f"non-finite state at t={t:.6f}s"
             break
+        if snapshot is not None:
+            snapshot(k, t)
         tau = scene.effort_at(t, state["q"], state["qd"], state)
         # Optional pre-step hook (e.g. cloth-fold kinematic joint tape).
         prepare = getattr(scene.controller, "prepare", None)
@@ -70,6 +74,15 @@ def simulate(route: str, scene: Scene, seed: int = 0, tag: str = "",
             status, error = stop
             break
     loop_s = time.perf_counter() - start
+    # Optional end-of-run solver check (Steel: row watermarks; dropped rows fail the run).
+    solver_report = None
+    finish = getattr(sim, "finish", None)
+    if finish is not None:
+        try:
+            solver_report = finish()
+        except Exception as exc:
+            if status == "ok":
+                status, error = "error", f"{type(exc).__name__} at end: {exc}"[:500]
 
     meta = {
         "schema": "simbench.trace.v1",
@@ -90,7 +103,12 @@ def simulate(route: str, scene: Scene, seed: int = 0, tag: str = "",
         "settings": sim.settings(),
         "effective_model": sim.effective_model(),
         "notes": getattr(sim, "notes", []),
+        **({"solver_report": solver_report} if solver_report is not None else {}),
         "timing": {"build_s": build_s, "loop_s": loop_s, "note": "includes recording"},
         "environment": environment(route),
     }
-    return rec.build(meta)
+    trace = rec.build(meta)
+    extra = getattr(sim, "extra_arrays", None)
+    if extra is not None:
+        trace.arrays.update(extra())
+    return trace

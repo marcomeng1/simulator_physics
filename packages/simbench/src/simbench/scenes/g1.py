@@ -14,6 +14,10 @@ glass   flat, friction 0.1
 sand    soft, well-damped contact on 1.5 cm ripples every 0.3 m
 mud     very soft, heavily overdamped contact, high friction
 sponge  soft, underdamped contact on random bumps up to 2.5 cm
+
+sand-mpm and mud-mpm are particle beds (simbench.granular) on the flat floor, simulated
+by the MPM routes only and coupled one way: the feet push the particles aside while the
+robot stands on the rigid floor underneath.
 """
 
 from __future__ import annotations
@@ -65,6 +69,11 @@ TERRAINS = {
     "sponge": {"friction": 0.9, "solref": "0.05 0.15", "solimp": "0.3 0.95 0.02 0.5 2",
                "rgba": "0.92 0.45 0.55 1", "look": "sponge",
                "bumps": (0.45, 0.045)},
+    # Particle beds (MPM routes only) on the flat floor; the robot keeps flat contact.
+    "sand-mpm": {"friction": 1.0, "solref": "0.02 1", "solimp": "0.9 0.95 0.001 0.5 2",
+                 "rgba": "0.55 0.56 0.58 1", "look": "concrete", "granular": "sand"},
+    "mud-mpm": {"friction": 1.0, "solref": "0.02 1", "solimp": "0.9 0.95 0.001 0.5 2",
+                "rgba": "0.55 0.56 0.58 1", "look": "concrete", "granular": "mud"},
 }
 
 FEET = ["left_ankle_roll_link", "right_ankle_roll_link"]
@@ -338,6 +347,20 @@ def _terrain(world, name: str, attrs: dict) -> None:
                   size=_fmt([fx, fy, 0.05]), rgba=rgba, **attrs)
     x0, x1 = TRACK_X
     y0, y1 = TRACK_Y
+    if "granular" in spec:  # sandbox walls around the particle bed
+        from simbench import granular as gr
+
+        (bx0, by0, _), (bx1, by1, _) = gr.BED_LO, gr.BED_HI
+        t, h = gr.WALL_THICKNESS, gr.WALL_HEIGHT
+        cx, cy = (bx0 + bx1) / 2, (by0 + by1) / 2
+        hx, hy = (bx1 - bx0) / 2 + 2 * t, (by1 - by0) / 2 + 2 * t
+        for name, pos, size in (
+                ("bed_wall_xlo", [bx0 - t, cy, h], [t, hy, h]),
+                ("bed_wall_xhi", [bx1 + t, cy, h], [t, hy, h]),
+                ("bed_wall_ylo", [cx, by0 - t, h], [hx, t, h]),
+                ("bed_wall_yhi", [cx, by1 + t, h], [hx, t, h])):
+            ET.SubElement(world, "geom", name=name, type="box", pos=_fmt(pos),
+                          size=_fmt(size), rgba="0.62 0.50 0.36 1", **attrs)
     if "tiles" in spec:  # glass: raised wet tiles over a wide strip
         spacing, lift = spec["tiles"]
         half = spacing * 0.42
@@ -427,6 +450,16 @@ def robot_mass() -> float:
     return round(sum(float(i.get("mass")) for i in tree.iter("inertial")), 4)
 
 
+def _granular_params(material: str | None) -> dict:
+    if material is None:
+        return {}
+    from simbench import granular as gr
+
+    return {"bed": {"lo": list(gr.BED_LO), "hi": list(gr.BED_HI), "spacing": gr.SPACING,
+                    "density": gr.DENSITY[material], "collide_links": list(gr.COLLIDE_LINKS),
+                    "material": gr.MATERIALS[material]["note"], "coupling": "one-way"}}
+
+
 def walk(dt: float = 0.002, terrain: str = "flat", motion: str = "basketball_shot",
          duration: float | None = None) -> Scene:
     names = joints()
@@ -456,5 +489,6 @@ def walk(dt: float = 0.002, terrain: str = "flat", motion: str = "basketball_sho
                 "policy_hz": POLICY_HZ, "n_frames": len(qpos),
                 "ref_qpos": qpos[:: max(1, len(qpos) // 250)].round(5).tolist(),
                 **{k: v for k, v in TERRAINS[terrain].items()
-                   if k not in ("rgba", "look")}},
+                   if k not in ("rgba", "look")},
+                **_granular_params(TERRAINS[terrain].get("granular"))},
     )

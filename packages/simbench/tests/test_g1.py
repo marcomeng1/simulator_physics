@@ -3,35 +3,12 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import pytest
 from simbench.paths import CARTWHEEL_G1
-from simbench.scenes import patch
 from simbench.web import decimate
 
 needs_cartwheel = pytest.mark.skipif(
     not (CARTWHEEL_G1 / "policy.safetensors").exists(),
     reason="run `simbench fetch` for the Cartwheel G1",
 )
-
-
-@pytest.mark.parametrize("shape", ["disc", "square"])
-def test_slip_torque_matches_uniform_pressure_integral(shape):
-    mu, n, radius, side = 0.5, 10.0, 0.02, 0.03
-    half = radius if shape == "disc" else side / 2
-    u = (np.arange(2000) + 0.5) / 2000 * 2 * half - half
-    x, y = np.meshgrid(u, u)
-    r = np.hypot(x, y)
-    inside = r <= radius if shape == "disc" else np.ones_like(r, bool)
-    per_face = mu * n * r[inside].mean()
-    assert patch.slip_torque(shape, mu, n, radius, side) == pytest.approx(2 * per_face, rel=1e-4)
-
-
-def test_twist_clamps_then_ramps_torque_about_pinch_axis():
-    scene = patch.twist()
-    p = scene.params
-    assert scene.joints == ["pad_l_slide", "pad_r_slide", "twist"]
-    before, after = scene.effort(p["settle"] / 2), scene.effort(p["settle"] + 1.0)
-    assert before[:2] == pytest.approx([p["clamp_n"], -p["clamp_n"]])
-    assert before[2] == 0 and after[2] == pytest.approx(p["rate"])
-    assert scene.effort(scene.duration)[2] > 2 * p["slip_torque_ref"]
 
 
 def test_decimate_keeps_valid_faces_under_budget():

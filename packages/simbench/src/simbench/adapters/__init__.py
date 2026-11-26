@@ -7,6 +7,7 @@ ROUTES = {
     "mujoco4": "simbench.adapters.mujoco_cpu",
     "mjwarp4": "simbench.adapters.mujoco_warp",
     "newton": "simbench.adapters.newton_mjwarp",
+    "newton-steel": "simbench.adapters.newton_steel",
     "genesis": "simbench.adapters.genesis_rigid",
 }
 

@@ -19,7 +19,7 @@ from simbench.trace import Trace
 
 # Published article bundles for variants other than a scene's PRIMARY one.
 ARTICLE_VARIANTS = {"insertion/dt1ms-c100-tilted-guided": INSERTION_GUIDED}
-ROUTE_ORDER = ["mujoco311", "mujoco4", "mjwarp4", "newton", "genesis"]
+ROUTE_ORDER = ["mujoco311", "mujoco4", "mjwarp4", "newton", "newton-steel", "genesis"]
 HEADLINE = {
     "slide": ["travel_x_m", "peak_contact_force_N", "max_com_z_m", "settled_at_s",
               "max_momentum_residual_Ns"],
@@ -48,9 +48,9 @@ HEADLINE = {
     "card-catch": ["outcome", "tunnel_at_s", "rest_gap_mm", "max_penetration_mm"],
     "tumble": ["final_error_deg", "max_error_deg", "momentum_drift", "energy_drift"],
     "sheet": ["held_tip_mm", "peak_tip_mm", "permanent_set_mm"],
-    "twist": ["slip_torque_Nm", "slip_ratio", "contacts_per_step", "pad_speed_max"],
     "g1-walk": ["fell_at_s", "completed", "joint_mae_deg", "root_err_mm", "sink_mm",
-                "distance_m"],
+                "distance_m", "bed_footprint_depth_m", "bed_pileup_height_m",
+                "bed_disturbed_area_m2", "bed_displaced_fraction"],
 }
 
 

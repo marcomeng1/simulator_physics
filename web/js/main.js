@@ -5,15 +5,17 @@ import { frameAt, Viewer } from "./viewer.js";
 
 const COLORS = {
   mujoco311: "#9aa5b1", mujoco4: "#4fb3ff", mjwarp4: "#3fcf8e", newton: "#b48cff",
-  "newton-hydro": "#f472b6", genesis: "#ff9f43", "article:mujoco_cpu": "#c9d1d9",
+  "newton-hydro": "#f472b6", "newton-steel": "#e5484d", "newton-steel-compliant": "#a855f7",
+  "newton-mujoco": "#38bdf8", genesis: "#ff9f43", "article:mujoco_cpu": "#c9d1d9",
   "article:newton_mjwarp": "#d6b8ff", "article:genesis": "#ffd29b", "article:physx": "#ff7b9c",
   "article:mujoco_warp": "#a8ecc8",
 };
 for (const k of Object.keys(COLORS)) if (k.startsWith("article:")) COLORS[`${k}#2`] = COLORS[k];
 const GPU = ["mjwarp4", "newton", "genesis"];
 const ROUTES = ["mujoco311", "mujoco4", ...GPU];
-// Side-by-side / engine list order: Newton hydro sits beside Newton point contacts.
-const ROUTE_DISPLAY = ["mujoco311", "mujoco4", "mjwarp4", "newton", "newton-hydro", "genesis"];
+// Side-by-side / engine list order: Newton hydro and Steel sit beside Newton point contacts.
+const ROUTE_DISPLAY = ["mujoco311", "mujoco4", "mjwarp4", "newton", "newton-hydro",
+  "newton-steel", "newton-steel-compliant", "newton-mujoco", "genesis"];
 
 function orderRoutes(names) {
   const set = new Set(names);
@@ -28,14 +30,14 @@ function defaultVisible(names) {
   return orderRoutes(names).filter((n) => !n.startsWith("article:"));
 }
 // Plan summaries holding per-scene variant tables, searched in order.
-const PLANS = ["phase1", "phase2", "phase3", "phase6", "plastic", "mj4new", "patch", "terrain"];
+const PLANS = ["phase1", "phase2", "phase3", "phase6", "plastic", "mj4new", "terrain"];
 const DEFAULT_SIGNAL = {
   "hinge-plastic": "q|0",
   slide: "cube|fz", drop: "cube|fz", hinge: "q|0", "collision-chain": "delta",
   "panda-effort": "delta", "panda-tracking": "delta", grasp: "cube|z", stack: "upper|z",
   push: "cube|x", sweep: "delta", insertion: "peg|z", "ball-compress": "plate_hi|fz",
   "ball-grasp": "ball|z", "card-catch": "card|z", tumble: "handle|spin", sheet: "ball|z",
-  twist: "q|2", "g1-walk": "pelvis|z",
+  "g1-walk": "pelvis|z",
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -242,10 +244,6 @@ const SYMBOL_KEY = "✓ works · ~ partial · ✕ fails or ignored · — not av
 
 function overview() {
   const S = SUMMARY;
-  const versions = Object.values(S["mujoco4-vs-311"] ?? {});
-  const same = versions.filter((r) => (r.path_diff_m ?? 0) < 1e-6).length;
-  const st1 = (r) => benchRun(r, "mj_step", 1)?.world_steps_per_s;
-  const s1 = st1("mujoco4") / st1("mujoco311");
   const peak = gpuPeaks()[0];
   const [p4, n4] = insertionTally("mujoco4");
   const sameIns = ROUTES.every((r) => insertionTally(r).join() === [p4, n4].join());
@@ -257,7 +255,7 @@ function overview() {
   // Outcome per engine on the contact scenes, with no engine as the reference.
   const outcomes = () => {
     const L = (INDEX.ladder ?? []).filter((x) => ["grasp", "stack", "push", "insertion", "sweep",
-      "card-catch", "twist", "g1-walk"].includes(x.scene));
+      "card-catch", "g1-walk"].includes(x.scene));
     return matrix(L.map((x) => x.title), ROUTES.map((r) => ({ label: SHORT[r], color: COLORS[r] })),
       (i, j) => {
         const row = variantRows(L[i].scene, L[i].variant)[ROUTES[j]];
@@ -277,19 +275,6 @@ function overview() {
       text: "Without contact, all five engines agree to micrometres. Add contact and trajectories "
         + "drift apart, by up to metres once objects topple. Task outcomes agree far more often.",
       chart: outcomes, go: "scenarios#ladder", replay: ["sweep", "dt1ms"],
-    },
-    {
-      topic: "Upgrading 3.11 → 4.0",
-      claim: "MuJoCo 3.11 → 4.0 is a safe upgrade.",
-      replay: ["collision-chain", "dt0.5ms"],
-      text: `A safe upgrade: ${same} of ${versions.length} scene variants are identical within `
-        + `1 µm, and a contact-free Panda steps ${fx(s1, 2)}× faster on one CPU thread. The rest `
-        + "differ in contacts on resting box faces.",
-      chart: () => bars([{ label: "MuJoCo 3.11", bars: [{ value: st1("mujoco311"),
-        color: COLORS.mujoco311, text: `${fmtSI(st1("mujoco311"))} steps/s` }] },
-      { label: "MuJoCo 4.0", bars: [{ value: st1("mujoco4"), color: COLORS.mujoco4,
-        text: `${fmtSI(st1("mujoco4"))} steps/s` }] }], { width: W, labelW: 110 }),
-      go: "mujoco4#upgrade",
     },
     {
       topic: "New in 4.0: speculative contacts",
@@ -348,16 +333,12 @@ function overview() {
       { width: W, labelW: 140, max: 15 }),
       go: "scenarios#sweep",
     },
-    twistRatio("mujoco4", "dt1ms-disc") != null && {
-      topic: "Twisting grips: point vs patch contact",
-      claim: "Point contacts grip twisting parts too hard; hydroelastic patches come closer.",
-      replay: ["twist", "dt1ms-disc-hydro-iw"],
-      text: `Point contacts resist a pinch-and-twist ${fx(twistRatio("mujoco4", "dt1ms-disc"), 1)}–`
-        + `${fx(twistRatio("mujoco4", "dt1ms-square"), 1)}× harder than uniform pressure allows, on `
-        + "every engine. Newton's hydroelastic patches come closest, once a Newton contact-softness "
-        + "bug is worked around.",
-      chart: () => twistBars(TWIST_OVERVIEW, { width: W, labelW: 190 }),
-      go: "scenarios#twist",
+    steelDemo("pen-cup", "steel") && {
+      topic: "Newton Steel",
+      claim: steelClaim(),
+      text: steelText(),
+      chart: () => steelPenBars({ width: W, labelW: 150 }),
+      go: "scenarios#steel",
     },
     g1Rows().length && {
       topic: "Legged locomotion on terrain",
@@ -407,9 +388,6 @@ function overview() {
     ["Clutter, bins and sweeping", "Outcomes differ by engine and GPU runs are not repeatable. "
       + "Evaluate on two engines and several seeds before trusting a success rate.",
     "scenarios#sweep", ["sweep", "dt1ms"]],
-    ["Screwing, knobs, in-hand turning", "Point contacts over-resist twist. Randomise friction "
-      + "downwards, or use Newton's hydroelastic contact with MuJoCo's invweight0.",
-    "scenarios#twist", ["twist", "dt1ms-disc-hydro-iw"]],
     ["Thin parts (cards, sheet metal)", "Set the contact time constant to two timesteps and "
       + "keep v·dt below half the combined thickness; beyond that, MuJoCo 4.0 CPU with "
       + "speculative contacts.", "mujoco4#card", ["card-catch", "dt16ms-v2"]],
@@ -468,13 +446,6 @@ function beyond() {
     out.push([`Genesis's implicitfast tumbles accurately (${fx(gi, 4)}° at 2 ms) where MuJoCo's `
       + `implicitfast drifts ${fx(mi, 1)}°: the integrators share a name, not the result.`,
     "mujoco4#tumble", ["tumble", "dt2ms-implicitfast"]]);
-  }
-  const nw = twistRatio("newton", "dt1ms-disc");
-  if (nw != null) {
-    out.push([`Newton 1.7 compiles a hinged light body's body_invweight0 unlike MuJoCo, which `
-      + `softens its contacts about 1,000×: the pinched puck slips at ${fx(nw * 100, 0)}% of the `
-      + "analytic torque. Copying MuJoCo's values restores normal contact.", "scenarios#twist",
-      ["twist", "dt1ms-disc"]]);
   }
   out.push(["Newton 1.7's add_mjcf ignores <option gravity>; scenes with non-default gravity "
     + "must pass it to the ModelBuilder.", "scenarios#plastic-hinge",
@@ -539,6 +510,10 @@ async function openReplay(file, routes) {
     : defaultVisible(names);
   // Keep article traces available if the caller asked for a tiny compare set only.
   if (!routes?.length && names.length < 3) visible = orderRoutes(names);
+  // Overlaid particle beds hide each other, so particle replays open side by side.
+  if (Object.values(current.routes).some((r) => r.particles)) {
+    document.querySelector('#view-mode button[data-mode="side"]')?.click();
+  }
   viewer.load(current, COLORS);
   viewer.setVisible(visible);
   buildRouteList();
@@ -847,8 +822,8 @@ const routeLegend = (routes) => legend(routes.map((r) => ({ label: label(r), col
 function sweepTable() {
   const v = get(SUMMARY, "phase6", "sweep", "dt1ms") ?? {};
   const det = get(SUMMARY, "phase6", "sweep", "dt1ms-det", "mjwarp4");
-  const order = [...ROUTES, "article:mujoco_cpu", "article:newton_mjwarp", "article:genesis",
-                 "article:physx"];
+  const order = [...ROUTES, "newton-steel", "article:mujoco_cpu", "article:newton_mjwarp",
+                 "article:genesis", "article:physx"];
   const runs = (row) => (row?.seed_metrics ?? (row ? [row.metrics] : [])).map((s) => s.collected);
   const rows = order.filter((r) => v[r]).map((r) => {
     const c = [...runs(v[r]), ...runs(v[`${r}#2`])];
@@ -864,7 +839,7 @@ function sweepTable() {
   $("#p6-sweep").replaceChildren(
     dots(rows.map((r) => ({ ...r, label: r.sub ? `${r.label} · ${r.sub}` : r.label })),
       { log: false, min: 0, max: 15, unit: "objects collected (of 15)", labelW: 300 }),
-    bars(ROUTES.filter((r) => peak(r) != null).map((r) => ({ label: label(r),
+    bars([...ROUTES, "newton-steel"].filter((r) => peak(r) != null).map((r) => ({ label: label(r),
       bars: [{ value: peak(r), color: COLORS[r], text: `${fx(peak(r), 0)} N` }] })),
     { unit: "peak paddle contact force [N]", labelW: 300, barH: 12 }),
     replayLink("sweep", "dt1ms", "Open the sweep replay →"));
@@ -875,14 +850,19 @@ function insertionTable() {
   // Hydro companions are folded into the parent replay as "newton-hydro", not matrix rows.
   const variants = Object.keys(ins).filter((v) => !v.endsWith("-hydro") && !v.endsWith("-fem"))
     .sort((a, b) => a.localeCompare(b));
-  const cols = [...ROUTES, "newton-hydro", "article:mujoco_cpu"];
+  // Companion hydroelastic runs live in <variant>-hydro under the route that stepped them.
+  const hydroOf = { "newton-hydro": "newton", "newton-steel-compliant": "newton-steel" };
+  const rowOf = (v, route) => (hydroOf[route] ? ins[`${v}-hydro`]?.[hydroOf[route]]
+    : ins[v]?.[route]);
+  const cols = [...ROUTES, "newton-hydro", "newton-steel", "newton-steel-compliant",
+    "article:mujoco_cpu"].filter((r) => !r.startsWith("newton-steel")
+    || variants.some((v) => rowOf(v, r)));
   $("#p6-insertion").replaceChildren(matrix(variants.map((v) => {
     const [, c, kind, guided] = v.match(/c(\d+)-(\w+)(-guided)?/);
     return `${+c / 1000} mm · ${kind}${guided ? " · guided" : ""}`;
   }), cols.map((r) => ({ label: label(r), color: COLORS[r] ?? "#aaa" })), (i, j) => {
     const route = cols[j];
-    const row = route === "newton-hydro" ? ins[`${variants[i]}-hydro`]?.newton
-      : ins[variants[i]]?.[route];
+    const row = rowOf(variants[i], route);
     if (!row) return null;
     const seeds = row.seed_metrics ?? [row.metrics];
     const pass = seeds.filter((s) => s.depth_reached).length;
@@ -894,7 +874,9 @@ function insertionTable() {
   el("p", { class: "muted" }, "Cells: runs that reached 19 mm. Point-contact engines all jam on "
     + "the tilted 0.1 mm case and pass it with the guided controller. Newton hydro (when "
     + "present) can pass the same open-impedance tilt with ~0.3 N — see the discussion "
-    + "above. Continuum soft peg/bore cases live under Deformable → Soft peg / bore."));
+    + "above. Newton Steel's stops are one-step hard-contact impact spikes, not jams; with "
+    + "Skild's compliant hydroelastic contacts Steel passes every case (see Newton Steel "
+    + "below). Continuum soft peg/bore cases live under Deformable → Soft peg / bore."));
 }
 
 function softInsertionTable() {
@@ -1002,7 +984,6 @@ const OUTCOME = {
   "ball-grasp": ["hold_lift_mm", (v) => (v == null ? "invalid" : `${fx(v, 1)} mm`)],
   "hinge-plastic": ["final_angle_deg", (v) => `${fx(v, 2)}°`],
   sheet: ["permanent_set_mm", (v) => `${fx(v, 1)} mm set`],
-  twist: ["slip_ratio", (v) => `${fx(v, 2)}× analytic`],
   "g1-walk": ["joint_mae_deg", (v) => (v == null ? "—" : `${fx(v, 1)}° joint`)],
 };
 const OUTCOME_LABEL = {
@@ -1014,7 +995,7 @@ const OUTCOME_LABEL = {
   "cloth-fold": "fold coverage",
   sweep: "objects collected", "ball-compress": "plate load",
   "ball-grasp": "2 N hold lift", "hinge-plastic": "rest angle", sheet: "tip set",
-  twist: "disc slip torque", "g1-walk": "flat · basketball_shot",
+  "g1-walk": "flat · basketball_shot",
 };
 const outcomeTone = (scene, m, row) => {
   if (row.status === "error") return "muted";
@@ -1026,7 +1007,6 @@ const outcomeTone = (scene, m, row) => {
   if (scene === "cloth-fold") return m.passed ? "good" : "bad";
   if (scene === "hinge-plastic") return Math.abs(m.final_error_deg) < 0.05 ? "good" : "bad";
   if (scene === "g1-walk") return m.fell ? "bad" : "good";
-  if (scene === "twist") return Math.abs(m.slip_ratio - 1) < 0.25 ? "good" : "warn";
   return "none";
 };
 
@@ -1065,7 +1045,6 @@ const LADDER_NOTE = {
   "Multi-body impacts": "momentum passed along a row of resting bodies",
   "Grasping and stacking": "objects held up by friction from fingers or each other",
   "Multi-object manipulation": "a tool pushing or inserting parts that touch each other",
-  "Patch contact": "torsional friction over a contact area, not a point",
   "Crowded": "many objects touching at once",
   "Deformable": "soft bodies with many distributed contacts",
   "Elasto-plastic": "materials that yield and keep a permanent set",
@@ -1307,51 +1286,182 @@ function deformable() {
   defSheet();
 }
 
-// --- patch contact -------------------------------------------------------------------
+// --- newton steel --------------------------------------------------------------------
 
-const twistRatio = (route, variant) => metric("twist", variant, route, "slip_ratio");
-// [route, variant suffix, label]; the suffix follows the shape (dt1ms-disc<suffix>).
-const TWIST_CASES = [
-  ["mujoco311", "", "MuJoCo 3.11"], ["mujoco4", "", "MuJoCo 4.0"],
-  ["mujoco4", "-condim6", "4.0 + torsional friction"], ["mujoco4", "-multiccd", "4.0 + multiccd"],
-  ["mjwarp4", "", "MuJoCo-Warp 4.0"], ["genesis", "", "Genesis"],
-  ["newton", "", "Newton, as shipped"], ["newton", "-iw", "Newton + invweight fix"],
-  ["newton", "-point-iw", "Newton point pipeline + fix"],
-  ["newton", "-hydro", "Newton hydroelastic"], ["newton", "-hydro-iw", "Newton hydroelastic + fix"],
-  ["newton", "-hydro-full-iw", "Newton full patch + fix"],
+// Skild's Steel examples: [scene, title, [[preset, label], ...]] (summary steel_demos.json).
+const STEEL_DEMOS = [
+  ["pen-cup", "Pen into cup (compliant hydroelastic grasp)",
+    [["steel", "Steel, compliant hydro"], ["mujoco", "MuJoCo solver, hydro"]]],
+  ["cloth-hammock", "Block off a cloth hammock (rigid + VBD cloth)",
+    [["steel_vbd", "Steel + VBD"], ["mujoco_vbd", "MuJoCo solver + VBD"]]],
 ];
-const TWIST_OVERVIEW = [0, 1, 6, 7, 10].map((i) => TWIST_CASES[i]);
+const steelDemo = (scene, preset) => get(SUMMARY, "steel_demos", scene, preset);
+const STEEL_TASK = {
+  "pen-cup": [["object_lift_m", "pen lift", (v) => `${fx(v * 100, 1)} cm`, "> 15 cm"],
+    ["object_cup_offset_xy_m", "pen off cup axis", (v) => `${fx(v * 100, 2)} cm`, "< 2 cm"],
+    ["cup_up_z", "cup upright (z of up axis)", (v) => fx(v, 3), "> 0.95"]],
+  "cloth-hammock": [["place_error_m", "block placement error", (v) => `${fx(v * 100, 2)} cm`, "< 2 cm"],
+    ["block_above_table_m", "block above table top", (v) => `${fx(v * 1e3, 2)} mm`, "|·| < 5 mm"],
+    ["cloth_rebound_m", "cloth springback after lift", (v) => `${fx(v * 100, 2)} cm`, "> 1 cm"]],
+};
+const STEEL_PEN_CLASS = { robot_object: "gripper on object", robot_support: "robot on support",
+  object_support: "object on support", object_object: "object on object" };
+const STEEL_COLOR = { steel: COLORS["newton-steel"], steel_vbd: COLORS["newton-steel"],
+  mujoco: COLORS.newton, mujoco_vbd: COLORS.newton };
 
-function twistBars(cases, opts = {}) {
-  const ref = (shape) => metric("twist", `dt1ms-${shape}`, "mujoco4", "slip_torque_ref_Nm");
-  const rows = cases.map(([r, suffix, name]) => ({ label: name, bars: ["disc", "square"]
-    .map((shape) => {
-      const m = get(variantRows("twist", `dt1ms-${shape}${suffix}`), r, "metrics");
-      return m?.slip_ratio == null ? null : { value: m.slip_ratio, color: COLORS[r],
-        dim: shape === "square", title: `${shape}: ${fx(m.slip_torque_Nm, 3)} N·m (analytic `
-          + `${fx(ref(shape), 3)}), ${fx(m.contacts_per_step, 0)} contacts/step`,
-        text: `${shape === "disc" ? "disc" : "sq."} ${fx(m.slip_ratio, 2)}×` };
-    }).filter(Boolean) })).filter((r) => r.bars.length);
-  return bars(rows, { log: true, min: 0.03, max: 3, unit: "slip torque / analytic (log)",
-    ref: { value: 1, label: "uniform pressure" }, barH: 11, ...opts });
+function steelPenBars(opts = {}) {
+  const rows = STEEL_DEMOS.flatMap(([scene, , presets]) => presets.map(([p, name]) => {
+    const d = steelDemo(scene, p);
+    return d && { label: name, sub: scene, bars: [{ value: d.penetration_peak_m * 1e3,
+      color: STEEL_COLOR[p], text: `${fx(d.penetration_peak_m * 1e3, 2)} mm`
+        + (d.test_final ? "" : " · test failed") }] };
+  })).filter(Boolean);
+  return bars(rows, { unit: "peak penetration [mm] (both pass the example's own test)", ...opts });
 }
 
-function twistSection() {
-  const file = replayFor("twist", "dt1ms-disc-hydro-iw");
-  $("#twist-chart").replaceChildren(twistBars(TWIST_CASES, { labelW: 230 }),
-    el("p", { class: "muted" }, "Bright bars: disc, dim bars: square; hover for torque and "
-      + "contacts per step. The point contacts sit at the rim or corners, which gives the "
-      + "largest lever arm, and torsional friction adds on top. As shipped, Newton 1.7 sets "
-      + "body_invweight0 on the hinged puck about 1,000× above MuJoCo's, so the pads sink "
-      + "millimetres into it and grip far too weakly. The full hydroelastic patch "
-      + "(about 8,500 contacts) hits the solver's iteration limit."),
-    file ? el("p", {}, el("button", { class: "link", onclick: () => openReplay(file) },
-      "Open the hydroelastic replay (X-ray shows the patch) →")) : "");
+function steelClaim() {
+  const s = steelDemo("pen-cup", "steel"), m = steelDemo("pen-cup", "mujoco");
+  return s?.test_final && m?.test_final
+    ? "Steel reproduces Skild's pen-into-cup and cloth-hammock demos with less penetration."
+    : "Steel on Skild's pen-into-cup and cloth-hammock demos.";
+}
+
+function steelText() {
+  const s = steelDemo("pen-cup", "steel"), m = steelDemo("pen-cup", "mujoco");
+  if (!s || !m) return "";
+  return `Run unchanged from Skild's examples, both pass their own tests. On the pen grasp Steel's `
+    + `compliant hydroelastic rows peak at ${fx(s.penetration_peak_m * 1e3, 2)} mm against `
+    + `${fx(m.penetration_peak_m * 1e3, 2)} mm for the MuJoCo solver, at `
+    + `${fx(s.frame_ms_median / m.frame_ms_median, 1)}× its frame time.`;
+}
+
+function steelDemoTable() {
+  const box = $("#steel-demos");
+  if (!box) return;
+  const kids = [];
+  for (const [scene, title, presets] of STEEL_DEMOS) {
+    const runs = presets.map(([p, name]) => [p, name, steelDemo(scene, p)]).filter(([, , d]) => d);
+    if (!runs.length) continue;
+    kids.push(el("h4", {}, title));
+    const file = replayFor(scene, "steel-demo");
+    if (file) {
+      kids.push(el("p", {}, el("button", { class: "link", onclick: () => openReplay(file) },
+        "Open the 3D replay (both solvers, contact forces) →")));
+    }
+    const cell = (v) => el("td", {}, v);
+    const row = (what, f, limit) => el("tr", {}, cell(what),
+      ...runs.map(([, , d]) => cell(f(d))), cell(limit ?? ""));
+    kids.push(table(["", ...runs.map(([, name]) => name), "pass if"], [
+      row("example's own test", (d) => (d.status !== "ok" ? d.status
+        : d.test_final ? "pass" : `fail: ${d.test_error ?? ""}`)),
+      ...STEEL_TASK[scene].map(([k, what, f, limit]) =>
+        row(what, (d) => (d.task?.[k] == null ? "—" : f(d.task[k])), limit)),
+      row("peak penetration", (d) => `${fx(d.penetration_peak_m * 1e3, 3)} mm`),
+      ...Object.keys(runs[0][2].penetration_by_class_m ?? {}).map((k) =>
+        row(`  · ${STEEL_PEN_CLASS[k] ?? k}`, (d) => (d.penetration_by_class_m?.[k] == null ? "—"
+          : `${fx(d.penetration_by_class_m[k] * 1e3, 3)} mm`))),
+      row("sustained penetration (median, 2nd half)",
+        (d) => `${fx(d.penetration_sustained_m * 1e3, 4)} mm`),
+      row("peak rigid contacts", (d) => num(d.contact_count_max)),
+      row("frame time (median)", (d) => `${fx(d.frame_ms_median, 1)} ms`),
+      row("substeps × solver", (d) => `${d.substeps} × ${d.solver}`),
+    ]));
+  }
+  const gpu = steelDemo("pen-cup", "steel")?.gpu;
+  kids.push(el("p", { class: "muted" }, "The replays use the Newton model's own shapes (URDF and "
+    + "USD meshes, primitives, cloth triangles), not an MJCF conversion; arrows are each "
+    + "solver's contact forces at the last substep of a frame. "
+    + `Penetration covers rigid contacts only (Skild's probe); `
+    + `cloth-particle penetration is not included. Steel's solver is not bit-exact here, so peak `
+    + `penetration varies by a few hundredths of a millimetre between runs.`
+    + (gpu ? ` Frame times on one ${gpu}.` : "")));
+  box.replaceChildren(...kids);
+}
+
+// [scene, variant, label, metric, format] for the Steel engine rows.
+const STEEL_ROWS = [
+  ["push", "dt1ms-w100mm", "push · 100 mm channel", "passed_count", (v) => `${v}/3 through`],
+  ["push", "dt1ms-w90mm", "push · 90 mm channel", "passed_count", (v) => `${v}/3 through`],
+  ["push", "dt1ms-w80mm", "push · 80 mm channel", "passed_count", (v) => `${v}/3 through`],
+  ["sweep", "dt1ms", "crowded sweep", "collected", (v) => `${v}/15 collected`],
+  ...["aligned", "offset", "tilted"].flatMap((c) => ["c100", "c250", "c500"].map((cl) =>
+    ["insertion", `dt1ms-${cl}-${c}`, `insertion · ${+cl.slice(1) / 1000} mm · ${c}`,
+      "depth_reached", (v) => (v ? "inserted" : "jammed")])),
+  ...["offset", "tilted"].map((c) => ["insertion", `dt1ms-c100-${c}-guided`,
+    `insertion · 0.1 mm · ${c} · guided`, "depth_reached", (v) => (v ? "inserted" : "jammed")]),
+];
+
+function steelRowsTable() {
+  const box = $("#steel-rows");
+  if (!box) return;
+  const cols = ["mujoco4", "mjwarp4", "newton", "genesis", "newton-steel", "newton-hydro",
+    "newton-steel-compliant"];
+  const hydroOf = { "newton-hydro": "newton", "newton-steel-compliant": "newton-steel" };
+  const present = STEEL_ROWS.filter(([s, v]) => variantRows(s, v)["newton-steel"]);
+  if (!present.length) {
+    box.replaceChildren(el("p", { class: "muted" }, "No newton-steel runs recorded yet."));
+    return;
+  }
+  const cellFor = (scene, variant, key, f, route) => {
+    const row = hydroOf[route] ? variantRows(scene, `${variant}-hydro`)[hydroOf[route]]
+      : variantRows(scene, variant)[route];
+    if (!row) return el("td", { class: "muted" }, "—");
+    if (row.status !== "ok" && !row.metrics?.frames) return el("td", { class: "bad" }, row.status);
+    const seeds = row.seed_metrics ?? [row.metrics];
+    const vals = seeds.map((s) => s[key]);
+    const text = vals.length > 1 ? vals.map(f).join(" · ") : f(vals[0]);
+    const note = row.status !== "ok" ? ` (${row.status})` : "";
+    return el("td", { title: (row.error ?? "") }, text + note);
+  };
+  box.replaceChildren(table(["", ...cols.map(label)], present.map(([s, v, name, key, f]) =>
+    el("tr", {}, el("td", {}, name), ...cols.map((r) => cellFor(s, v, key, f, r))))),
+  el("p", { class: "muted" }, "Per run (seeds separated by ·). Hover a cell for the stop "
+    + "reason. Push matches every engine. Insertion runs stop when the peg's contact force "
+    + "exceeds 40 N in any step. Steel is a hard-contact solver: at first touch it stops the "
+    + "peg (11–18 mm/s) within one 1 ms step, which reads as a single 44–95 N spike, where "
+    + "the soft-contact engines spread the same touch over many steps at about 1–8 N. With "
+    + "the overload stop disabled, Steel inserts the 0.25 mm and 0.1 mm offset pegs the full "
+    + "22 mm, so these are impact spikes, not jams — the same mechanism as the article's "
+    + "PhysX overload stop at 126 N. The crowded sweep's 190 N paddle peak is the same "
+    + "signature. The last two columns use hydroelastic SDF contacts on the same peg and bore: "
+    + "Newton's MuJoCo solver, and Steel with Skild's compliant-contact preset (implicit "
+    + "spring-damper rows; rows only for contacts within 0.5 mm). Compliant Steel inserts "
+    + "every case, the 0.1 mm tilt included, at ≤ 0.09 N, and follows Newton hydro's peg "
+    + "path within 1 µm."));
+  const short = $("#steel-short");
+  if (short) short.replaceChildren(el("b", {}, "In short: "), steelShort());
+}
+
+function steelShort() {
+  const s = steelDemo("pen-cup", "steel"), m = steelDemo("pen-cup", "mujoco");
+  const parts = [];
+  if (s && m) {
+    parts.push(`Skild's pen-into-cup and hammock demos reproduce as published; Steel holds `
+      + `penetration lower (pen grasp ${fx(s.penetration_peak_m * 1e3, 2)} vs `
+      + `${fx(m.penetration_peak_m * 1e3, 2)} mm) at ${fx(s.frame_ms_median / m.frame_ms_median, 1)}× `
+      + "the MuJoCo solver's frame time.");
+  }
+  parts.push("On our MJCF scenes Steel matches the other engines on push and sweep, but its "
+    + "rigid-contact impacts trip force-threshold logic that soft contacts never reach; with "
+    + "Skild's compliant hydroelastic contacts it inserts every peg case at under 0.1 N. "
+    + "Gradients are not available yet.");
+  return parts.join(" ");
+}
+
+function steelSection() {
+  steelDemoTable();
+  steelRowsTable();
 }
 
 // --- legged locomotion ---------------------------------------------------------------
 
 const TERRAINS = ["flat", "glass", "sand", "mud", "sponge"];
+const TERRAIN_LABEL = { sand: "sand (contact model)", mud: "mud (contact model)" };
+const terrainLabel = (t) => TERRAIN_LABEL[t] ?? t;
+// Particle beds: MPM routes only.
+const MPM_TERRAINS = [["sand-mpm", "Particle sand"], ["mud-mpm", "Particle mud"]];
+const MPM_ROUTES = ["newton", "genesis"];
+const MPM_SOLVER = { newton: "Newton implicit MPM", genesis: "Genesis MPM (explicit)" };
 const g1Metrics = (terrain, route) =>
   get(variantRows("g1-walk", `dt2ms-${terrain}-basketball`), route, "metrics") ?? null;
 const g1Rows = () => TERRAINS.filter((t) => ROUTES.some((r) => g1Metrics(t, r)));
@@ -1370,7 +1480,7 @@ function g1Cell(terrain, route, compact) {
 
 function g1Matrix(compact = false) {
   const rows = g1Rows();
-  return matrix(rows,
+  return matrix(rows.map(terrainLabel),
     ROUTES.map((r) => ({ label: compact ? SHORT[r] : label(r), color: COLORS[r] })),
     (i, j) => g1Cell(rows[i], ROUTES[j], compact),
     compact ? {} : { corner: "terrain" });
@@ -1400,7 +1510,7 @@ function g1Section() {
     + "Control (policy + basketball_shot). Cells: mean joint error vs that reference, or "
     + "fall time (Cartwheel height/tilt rule). Hover for root error and sinkage; click for "
     + "the replay."));
-  const grouped = (key, unit, digits = 1) => bars(TERRAINS.map((t) => ({ label: t,
+  const grouped = (key, unit, digits = 1) => bars(TERRAINS.map((t) => ({ label: terrainLabel(t),
     bars: ROUTES.map((r) => {
       const v = g1Metrics(t, r)?.[key];
       return v == null ? null : { value: v, color: COLORS[r], text: `${fx(v, digits)}` };
@@ -1410,6 +1520,52 @@ function g1Section() {
   $("#g1-track").replaceChildren(el("h3", {}, "Joint tracking error"),
     grouped("joint_mae_deg", "mean |q − q_ref| [°]", 1), routeLegend(ROUTES));
   $("#g1-short").replaceChildren(el("b", {}, "In short: "), g1Summary());
+  g1MpmSection();
+}
+
+function g1MpmSection() {
+  const box = $("#g1-mpm");
+  if (!box) return;
+  const present = MPM_TERRAINS.filter(([t]) => MPM_ROUTES.some((r) => g1Metrics(t, r)));
+  if (!present.length) {
+    box.replaceChildren(el("p", { class: "muted" }, "No particle-terrain runs recorded yet."));
+    return;
+  }
+  const kids = [];
+  for (const [terrain, title] of present) {
+    kids.push(el("h4", {}, title));
+    const file = replayFor("g1-walk", `dt2ms-${terrain}-basketball`);
+    if (file) {
+      kids.push(el("p", {}, el("button", { class: "link", onclick: () => openReplay(file) },
+        "Open the 3D replay (robot and particles, both engines) →")));
+    }
+    const runs = MPM_ROUTES.map((r) => [r, g1Metrics(terrain, r)]).filter(([, m]) => m);
+    const row = (what, f) => el("tr", {}, el("td", {}, what),
+      ...runs.map(([, m]) => el("td", {}, f(m))));
+    kids.push(table(["", ...runs.map(([r]) => `${label(r)} · ${MPM_SOLVER[r]}`)], [
+      row("robot", (m) => (m.fell ? `falls at ${fx(m.fell_at_s, 1)} s`
+        : m.completed ? "completes the motion" : "incomplete")),
+      row("joint tracking error", (m) => `${fx(m.joint_mae_deg, 1)}°`),
+      row("deepest footprint", (m) => `${fx(m.bed_footprint_depth_m * 100, 1)} cm`),
+      row("highest pile-up", (m) => `${fx(m.bed_pileup_height_m * 100, 1)} cm`),
+      row("disturbed area (surface moved > 1 cm)",
+        (m) => `${fx(m.bed_disturbed_area_m2, 2)} m²`),
+      row("particles moved > 1 cm sideways", (m) => `${fx(m.bed_displaced_fraction * 100, 1)} %`),
+      row("particles (lost below floor / out of bed)",
+        (m) => `${num(m.bed_particles)} (${m.bed_below_floor} / ${m.bed_escaped})`),
+      row("wall time, whole 9.8 s run", (m) => `${fx(m.bed_wall_s / 60, 1)} min`),
+    ]));
+  }
+  kids.push(el("p", { class: "muted" }, "A 3.2 m × 3.4 m × 10 cm bed of about 1.09 million "
+    + "particles (1 cm spacing) in a sandbox, covering the whole motion. Coupling is one way, "
+    + "as in Newton's mpm_anymal example: the feet and shins push particles aside, the robot "
+    + "stands on the rigid floor under the bed and feels nothing, so its motion matches flat "
+    + "ground and the results describe the bed. Each engine uses its own constitutive model "
+    + "(sand: Drucker-Prager, friction angle 34°; mud: yield stress 300 Pa, plus viscosity on "
+    + "Newton). MuJoCo 3.11, MuJoCo 4.0 and MuJoCo-Warp have no granular model and are not "
+    + "run. Genesis here is a float32 hybrid with 10 substeps per 2 ms step; its "
+    + "float64 rigid-only runs of this robot fail to build (see the matrix above)."));
+  box.replaceChildren(...kids);
 }
 
 // --- runtime -------------------------------------------------------------------------
@@ -1519,7 +1675,7 @@ async function main() {
   buildSceneList();
   for (const f of [overview, ladderTable, sweepTable, insertionTable, tuningTable, mj4Cards,
                    versionsChart, versionsTable, sensitivityTable, cardSection, tumbleSection,
-                   deformable, twistSection, g1Section]) {
+                   deformable, steelSection, g1Section]) {
     try {
       f();
     } catch (err) {
@@ -1561,6 +1717,10 @@ async function main() {
     $("#studio").checked = false;
     viewer.setStudio(false);
   }
+  if (new URLSearchParams(location.search).get("trails") === "0") {
+    $("#show-trails").checked = false;
+    viewer.showTrails = false;
+  }
   const urlOpacity = new URLSearchParams(location.search).get("opacity");
   if (urlOpacity) setOpacity(urlOpacity);
   $("#force-scale").addEventListener("change", (e) => { viewer.forceScale = +e.target.value;
@@ -1592,7 +1752,8 @@ async function main() {
   };
   requestAnimationFrame(tick);
   const [tab, file] = location.hash.slice(1).split(":");
-  if (file) openReplay(file);
+  const urlT = +new URLSearchParams(location.search).get("t");
+  if (file) openReplay(file).then(() => { if (urlT) { playT = urlT; seek(urlT); } });
   else showTab(tab || "overview");
 }
 

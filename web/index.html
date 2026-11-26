@@ -59,9 +59,9 @@
           <ol id="beyond" class="beyond"></ol>
         </div>
       </div>
-      <p class="short"><b>In short:</b> MuJoCo 4.0 is a safe upgrade with new capabilities on
-        the CPU; GPU engines are fast and agree on simple contact, but check contact-rich,
-        thin, twisting and soft cases on a second engine.</p>
+      <p class="short"><b>In short:</b> MuJoCo 4.0 adds speculative contacts, RK4 and plasticity
+        on the CPU; GPU engines are fast and agree on simple contact, but check contact-rich,
+        thin and soft cases on a second engine.</p>
     </section>
 
     <section id="background" class="tab">
@@ -139,7 +139,7 @@
           <code>solimp</code> still give different softness
           (<a data-goto="scenarios#legged">G1 on soft ground</a>).</li>
         <li><b>Validate the task outcome on a second engine</b> before trusting a success
-          rate, especially for clutter, thin parts, twisting grips and soft objects.</li>
+          rate, especially for clutter, thin parts and soft objects.</li>
       </ol>
       <p class="short" data-replay="g1-walk|dt2ms-flat-basketball"><b>In short:</b> pick the engine
         your assets and training stack fit, set every physics option explicitly, and confirm
@@ -279,17 +279,64 @@
       <div id="p6-tuning"></div>
       <p class="short"><b>In short:</b> the picks differ only in damping, and on every engine
         they pass 4 of 6 held-out layouts, the same as the untuned baseline.</p>
-      <h3 id="twist">Pinch and twist: point contacts vs hydroelastic patches</h3>
-      <p class="muted prose">Two pads squeeze a 0.1 kg puck with 10 N each (μ 0.5) while a
-        torque about the squeeze axis ramps up. With uniform face pressure the puck slips at
-        an analytic torque (0.133 N·m for a 20 mm-radius disc, 0.115 N·m for a 30 mm
-        square), the case where point contacts are weakest and Drake-style hydroelastic
-        contact, available in Newton 1.7 through its own collision pipeline, should help.
-        "+ invweight fix" copies MuJoCo's compiled <code>body_invweight0</code> into Newton
-        (see the chart note).</p>
-      <div id="twist-chart" class="chart-box"></div>
-      <p class="short" data-replay="twist|dt1ms-disc-hydro-iw"><b>In short:</b> point contacts over-resist twisting by 1.5–1.9×;
-        hydroelastic patches get within 1.2–1.4×, at 20–1,000× the contacts per step.</p>
+      <h3 id="steel">Newton Steel: compliant hydroelastic contact, cloth, and contact-rich scenes</h3>
+      <p class="muted prose"><a href="https://skild.ai/blogs/steel">Steel</a> is Skild AI's
+        GPU rigid-body solver for Newton (<code>newton.solvers.SolverSteel</code>):
+        reduced-coordinate articulations with projected Gauss-Seidel contact. It runs here as
+        route <b>newton-steel</b>, on the Newton development fork that
+        <a href="https://github.com/skild-ai/steel">Skild's Steel examples</a> pin
+        (<code>skild-ai/newton@f6fc82a8</code>); route newton stays on Newton 1.7.</p>
+      <p class="muted prose"><b>Pen into cup and cloth hammock</b> are Skild's own examples
+        (<code>robot_panda_hydro --scene pen</code>, <code>franka_cloth_block</code>), run
+        unchanged with their tested presets against the same examples' MuJoCo presets. Pass/fail
+        is each example's own test; penetration and frame time come from Skild's episode probe.
+        These scenes have no MJCF; their replays are built from the Newton model's own shapes.</p>
+      <div id="steel-demos" class="chart-box"></div>
+      <p class="muted prose"><b>Push, sweep and peg insertion</b> run Steel on the same MJCF and
+        controllers as the other engines, with Skild's tuning-guide starting settings for
+        articulated robots (serial sweep, immediate contact response, 12 iterations, authored
+        joint limits on, point friction) and row capacities sized at 1.3× the measured demand.
+        A run that drops a constraint row fails.</p>
+      <div id="steel-rows" class="chart-box"></div>
+      <p class="muted prose"><b>Differentiable simulation and gradients through contact</b>
+        (the blog's drone MPC and ball-throw demos) are not benchmarked: Steel does not support
+        gradients yet. Skild's FAQ lists a differentiable step as in progress, and
+        <code>SolverSteel</code> raises for <code>requires_grad=True</code> models.</p>
+      <p class="muted prose"><b>Observations.</b></p>
+      <ul class="findings">
+        <li><b>Skild's demos reproduce, and the replays show where penetration lives.</b> Both
+          pass their own tests on both solvers. On the hammock, a single "peak penetration"
+          hides that Steel's peak is the gripper pressing into the block during the grasp
+          (about 1.2 mm against 0.5 mm for the MuJoCo solver), while the block resting on the
+          table stays near 0.1 mm against 1.4 mm. Read the per-contact-type rows, not the
+          peak alone.</li>
+        <li><b>Rigid Steel fails insertion by impact, not by jamming.</b> Its overload stops are
+          one-step 44–95 N spikes at first touch: hard contact stops an 11–18 mm/s peg within
+          one 1 ms step. With the 40 N stop disabled, the same runs insert the full 22 mm.
+          Any force-threshold logic (a safety stop, a grasp-success check) needs to filter or
+          time-average Steel's contact forces before comparing them with soft-contact
+          engines.</li>
+        <li><b>Compliant Steel inserts every peg case, the 0.1 mm tilt included.</b> Peak force
+          stays at or below 0.09 N, and the peg follows Newton's hydroelastic run to within
+          1 µm. Newton hydro, on the same contacts, shows a 2.6 N burst on the 0.1 mm offset
+          case that Steel does not.</li>
+        <li><b>Part of that ease is the hydroelastic contact model, not Steel.</b> At SDF
+          resolution 64 the hydroelastic peg barely feels the chamfer (0.01 mm lateral shift
+          against 0.14 mm with point contacts), so near-zero forces are partly a property of
+          the contact representation. The point-contact jams above remain the conservative
+          answer for stiff metal parts.</li>
+        <li><b>Compliant mode needs a contact gap gate on multi-piece bores.</b> The bore's
+          pieces produce about 4,500 reduced hydroelastic contacts (about 12,800 solver rows),
+          more than Steel's GPU kernels can compile. <code>contact_gap_gate</code> = 0.5 mm
+          keeps only nearby contacts and peaks around 100 rows with no rows dropped.</li>
+        <li><b>Cost.</b> On the pen grasp Steel takes about 4× the MuJoCo solver's frame time;
+          on the hammock the two are equal, since the cloth solve dominates. Each compliant
+          insertion run takes about 6 minutes.</li>
+        <li><b>Not every solver exposes contact forces.</b> The hammock's coupled cloth solver
+          (both presets) reports body accelerations only, so its replay has motion but no
+          force arrows.</li>
+      </ul>
+      <p class="short" id="steel-short"></p>
 
       <h2 class="family" id="deform">Deformable and elasto-plastic bodies</h2>
       <p class="muted prose">MuJoCo 4.0 fixes the 3D flex elastic constants, reworks flex
@@ -369,7 +416,8 @@
       <p class="short" data-replay="sheet|dt0.1ms-yb0.002"><b>In short:</b> shell plasticity keeps a permanent set on MuJoCo 4.0
         CPU; MuJoCo-Warp 4.0 keeps much less.</p>
 
-      <h2 class="family" id="legged">Legged locomotion: G1 basketball_shot on five terrains</h2>
+      <h2 class="family" id="legged">Legged locomotion: G1 basketball_shot on five contact terrains
+        and two particle beds</h2>
       <p class="muted prose"><b>Credit:</b> whole-body motion-tracking policy, reference
         motion and G1 packaging from
         <a href="https://github.com/Cartwhl/cartwheel-control">Cartwheel Control</a>
@@ -386,9 +434,10 @@
         <code>basketball_shot</code> clip: 50 Hz MLP with a 10-frame observation history and
         10-frame motion goal, 500 Hz PD on every hinge. Terrains are contact-parameter
         models, the same on every engine: <b>flat</b> (MuJoCo default contact),
-        <b>glass</b> (μ 0.1), <b>sand</b> (soft, damped ripples), <b>mud</b> (very soft,
-        overdamped), and <b>sponge</b> (soft, springy bumps). The policy was not trained on
-        these terrains.</p>
+        <b>glass</b> (μ 0.1), <b>sand (contact model)</b> (soft, damped ripples),
+        <b>mud (contact model)</b> (very soft, overdamped), and <b>sponge</b> (soft, springy
+        bumps). The policy was not trained on these terrains. Real particle sand and mud
+        follow below.</p>
       <div id="g1-matrix"></div>
       <div class="grid2">
         <div><div id="g1-sink" class="chart-box"></div></div>
@@ -399,6 +448,44 @@
         MuJoCo / Newton / Genesis with the same friction, solref and solimp
         (<code>scripts/probes/soft_contact_probe.py</code>).</p>
       <p class="short" id="g1-short" data-replay="g1-walk|dt2ms-flat-basketball"></p>
+      <h3 id="g1-particles">Particle sand and mud (MPM)</h3>
+      <p class="muted prose">The same motion over a bed of about a million small particles,
+        as in Newton's <code>mpm_anymal</code> example: Newton's implicit material point
+        method (<code>SolverImplicitMPM</code>) next to its MuJoCo solver, and Genesis's MPM
+        solver next to its rigid solver. Only these two engines simulate granular material.</p>
+      <div id="g1-mpm" class="chart-box"></div>
+      <p class="muted prose"><b>Observations.</b></p>
+      <ul class="findings">
+        <li><b>The two engines dig the same trench in sand.</b> Both carve the motion's path
+          nearly to the floor (deepest footprint 8.3 cm on Newton, 8.6 cm on Genesis, in a bed
+          that settles to about 9.5 cm) and heap particles up to 8–9 cm above the surface
+          beside it.
+          Genesis spreads the disturbance wider: 3.7 m² of surface moves more than 1 cm against
+          2.4 m², and 31% of particles shift sideways against 14%.</li>
+        <li><b>Particle mud is where they part ways.</b> With the same 300 Pa yield stress,
+          Genesis's elasto-plastic mud flows across the whole sandbox under its own weight (83%
+          of particles move more than 1 cm), while Newton's viscoplastic mud stays put away from
+          the feet (26%). The bed's own weight at 10 cm depth is about 1.8 kPa, above the yield
+          stress, so the flowing answer is the plausible one for this material; Newton's
+          implicit solver with viscosity 100 Pa·s holds it far longer.</li>
+        <li><b>Cost.</b> Newton's implicit MPM, stepped every 20 ms, takes about 5 s of a
+          47–50 s run (the rest is the robot, recording and the replay's surface heightmaps).
+          Genesis's explicit MPM needs 10 substeps per 2 ms step and takes 5.5–5.7 minutes,
+          about 7× longer for the same million particles.</li>
+        <li><b>Particle bookkeeping.</b> Genesis keeps every particle inside its domain
+          boundary. Newton loses 170 particles through the floor and 47 past the walls in sand
+          (0.02%), none in mud.</li>
+        <li><b>One-way coupling holds on both engines.</b> Genesis's robot is identical with the
+          particle coupling switched on or off. Newton's robot is the same on sand and mud to
+          within 0.7 mm and differs from its flat run by up to 99 mm late in the motion, but two
+          repeated flat runs already differ by 54–96 mm (float32 GPU contact solves are not
+          bit-repeatable over 9 s of closed-loop control), so that gap is noise, not sand.</li>
+        <li><b>Genesis needed three workarounds.</b> Its MPM-to-rigid coupling is always two
+          way, so a ghost copy of the feet and shins couples instead of the robot. MJCF entities
+          apply collision masks only within themselves, so the ghost collided with the robot
+          until the masks were made global. And an open-sided bed slumps outward in Genesis but
+          not in Newton, so both run inside sandbox walls.</li>
+      </ul>
     </section>
 
     <section id="mujoco4" class="tab">

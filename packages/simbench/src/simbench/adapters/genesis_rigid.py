@@ -172,6 +172,9 @@ class Sim:
         if cloth_pbd or scene.params.get("task") == "cloth-fold":
             from simbench.adapters.genesis_cloth import Sim as ClothSim
             return ClothSim(scene, seed=seed, cloth_pbd=True, **kwargs)
+        if scene.params.get("granular") and cls is Sim:
+            from simbench.adapters.genesis_mpm import Sim as MpmSim
+            return object.__new__(MpmSim)  # a subclass: Python then runs MpmSim.__init__
         return super().__new__(cls)
 
     def __init__(self, scene, seed: int = 0, matched_options: bool = True,

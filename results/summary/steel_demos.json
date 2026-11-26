@@ -1,0 +1,278 @@
+{
+  "pen-cup": {
+    "example": "robot_panda_hydro",
+    "source": "skild-ai/steel shelf",
+    "steel": {
+      "status": "ok",
+      "error": null,
+      "solver": "SolverSteel",
+      "test_final": true,
+      "test_error": null,
+      "task": {
+        "object_lift_m": 0.2017409267425537,
+        "object_cup_offset_xy_m": 0.01671108789741993,
+        "object_above_cup_origin_m": 0.03539535403251648,
+        "cup_up_z": 1.0,
+        "limits": {
+          "object_lift_m": 0.15,
+          "object_cup_offset_xy_m": 0.02,
+          "object_above_cup_origin_m": -0.05,
+          "cup_up_z": 0.95
+        }
+      },
+      "capacity_error": null,
+      "penetration_peak_m": 7.889333937782794e-05,
+      "penetration_sustained_m": 1.357287487735448e-06,
+      "penetration_p95_m": 7.046948740025982e-05,
+      "penetration_by_class_m": {
+        "object_support": 1.4110969459579792e-05,
+        "robot_robot": 1.847743806138169e-05,
+        "robot_support": 0.0,
+        "robot_object": 7.889333937782794e-05,
+        "object_object": 7.846480002626777e-05
+      },
+      "contact_count_max": 254,
+      "frame_ms_median": 31.74316417425871,
+      "frames": 721,
+      "frame_dt": 0.016666666666666666,
+      "substeps": 10,
+      "preset_settings": {
+        "status": "works",
+        "sim": {
+          "fps": 60,
+          "substeps": 10
+        },
+        "solver": {
+          "solve_mode": "matrix_free",
+          "contact_compliance": true,
+          "friction_anchor_beta": 0.0,
+          "enable_restitution": false,
+          "iterations": 16,
+          "enable_joint_limits": true,
+          "articulation_constraint_max": 1536,
+          "free_body_constraint_max": 1024,
+          "articulated_contact_response": "propagation_colored"
+        },
+        "checked": "2026-11-04, newton 7565a26b1, NVIDIA GeForce RTX 3090"
+      },
+      "packages": {
+        "simbench": "0.1.0",
+        "numpy": "2.5.5",
+        "mujoco": "3.17.0",
+        "mujoco-warp": "3.17.0",
+        "warp-lang": "1.18.0",
+        "newton": "1.9.0.dev0"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "mujoco": {
+      "status": "ok",
+      "error": null,
+      "solver": "SolverMuJoCo",
+      "test_final": true,
+      "test_error": null,
+      "task": {
+        "object_lift_m": 0.1996155741214752,
+        "object_cup_offset_xy_m": 0.01699480600655079,
+        "object_above_cup_origin_m": 0.03578701615333557,
+        "cup_up_z": 1.0,
+        "limits": {
+          "object_lift_m": 0.15,
+          "object_cup_offset_xy_m": 0.02,
+          "object_above_cup_origin_m": -0.05,
+          "cup_up_z": 0.95
+        }
+      },
+      "capacity_error": null,
+      "penetration_peak_m": 0.00019562244415283203,
+      "penetration_sustained_m": 3.392116809664003e-06,
+      "penetration_p95_m": 4.6079936510068364e-05,
+      "penetration_by_class_m": {
+        "object_support": 6.284600385697559e-05,
+        "robot_support": 0.0,
+        "robot_object": 4.913178054266609e-05,
+        "robot_robot": 0.00019562244415283203,
+        "object_object": 1.2119661732867826e-05
+      },
+      "contact_count_max": 282,
+      "frame_ms_median": 7.67607893794775,
+      "frames": 721,
+      "frame_dt": 0.016666666666666666,
+      "substeps": 10,
+      "preset_settings": {
+        "status": "works",
+        "sim": {
+          "fps": 60,
+          "substeps": 10
+        },
+        "solver": {
+          "use_mujoco_contacts": false,
+          "disable_sensors": true,
+          "solver": "newton",
+          "integrator": "implicitfast",
+          "cone": "elliptic",
+          "njmax": 500,
+          "nconmax": 500,
+          "iterations": 15,
+          "ls_iterations": 100,
+          "impratio": 1000.0
+        },
+        "checked": "2026-10-28, newton 7565a26b1, NVIDIA RTX A6000"
+      },
+      "packages": {
+        "simbench": "0.1.0",
+        "numpy": "2.5.5",
+        "mujoco": "3.17.0",
+        "mujoco-warp": "3.17.0",
+        "warp-lang": "1.18.0",
+        "newton": "1.9.0.dev0"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  },
+  "cloth-hammock": {
+    "example": "franka_cloth_block",
+    "source": "skild-ai/steel shelf",
+    "steel_vbd": {
+      "status": "ok",
+      "error": null,
+      "solver": "SolverCoupledProxy",
+      "test_final": true,
+      "test_error": null,
+      "task": {
+        "place_error_m": 0.0005330420909618596,
+        "block_above_table_m": 4.3213367462158203e-07,
+        "cloth_rebound_m": 0.010874941945075989,
+        "limits": {
+          "place_error_m": 0.02,
+          "abs_block_above_table_m": 0.005,
+          "cloth_rebound_m": 0.01
+        }
+      },
+      "capacity_error": null,
+      "penetration_peak_m": 0.0011751659912988544,
+      "penetration_sustained_m": 3.249277506256476e-05,
+      "penetration_p95_m": 0.0002499846319551578,
+      "penetration_by_class_m": {
+        "robot_object": 0.0011751659912988544,
+        "robot_support": 3.249277506256476e-05,
+        "object_support": 0.00011150538921356201
+      },
+      "contact_count_max": 130,
+      "frame_ms_median": 12.507596053183079,
+      "frames": 511,
+      "frame_dt": 0.016666666666666666,
+      "substeps": 8,
+      "preset_settings": {
+        "status": "works",
+        "sim": {
+          "fps": 60,
+          "substeps": 8
+        },
+        "solver": {
+          "coupling_mode": "lagged",
+          "proxy_iterations": 1,
+          "collide_interval": 1
+        },
+        "entries": {
+          "steel": {
+            "solver": {
+              "solve_mode": "matrix_free",
+              "iterations": 3,
+              "enable_joint_limits": true,
+              "articulation_constraint_max": 256
+            }
+          },
+          "vbd": {
+            "solver": {
+              "iterations": 10,
+              "rigid_compliant_alm": true
+            }
+          }
+        },
+        "checked": "2026-11-04, newton 7565a26b1, NVIDIA GeForce RTX 3090"
+      },
+      "packages": {
+        "simbench": "0.1.0",
+        "numpy": "2.5.5",
+        "mujoco": "3.17.0",
+        "mujoco-warp": "3.17.0",
+        "warp-lang": "1.18.0",
+        "newton": "1.9.0.dev0"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "mujoco_vbd": {
+      "status": "ok",
+      "error": null,
+      "solver": "SolverCoupledProxy",
+      "test_final": true,
+      "test_error": null,
+      "task": {
+        "place_error_m": 0.0018731328998051052,
+        "block_above_table_m": -0.000530734658241272,
+        "cloth_rebound_m": 0.013165950775146484,
+        "limits": {
+          "place_error_m": 0.02,
+          "abs_block_above_table_m": 0.005,
+          "cloth_rebound_m": 0.01
+        }
+      },
+      "capacity_error": null,
+      "penetration_peak_m": 0.0014160871505737305,
+      "penetration_sustained_m": 0.0005068182945251465,
+      "penetration_p95_m": 0.0005523815751075741,
+      "penetration_by_class_m": {
+        "robot_object": 0.0005371056613512337,
+        "robot_support": 3.249277506256476e-05,
+        "object_support": 0.0014160871505737305
+      },
+      "contact_count_max": 129,
+      "frame_ms_median": 12.573821935802698,
+      "frames": 511,
+      "frame_dt": 0.016666666666666666,
+      "substeps": 10,
+      "preset_settings": {
+        "status": "works",
+        "sim": {
+          "fps": 60,
+          "substeps": 10
+        },
+        "solver": {
+          "coupling_mode": "lagged",
+          "proxy_iterations": 1,
+          "collide_interval": 1
+        },
+        "entries": {
+          "mujoco": {
+            "solver": {
+              "solver": "newton",
+              "integrator": "implicitfast",
+              "cone": "elliptic",
+              "impratio": 10.0,
+              "iterations": 100,
+              "ls_iterations": 50,
+              "use_mujoco_contacts": false
+            }
+          },
+          "vbd": {
+            "solver": {
+              "iterations": 10,
+              "rigid_compliant_alm": true
+            }
+          }
+        },
+        "checked": "2026-10-28, newton 7565a26b1, NVIDIA RTX A6000"
+      },
+      "packages": {
+        "simbench": "0.1.0",
+        "numpy": "2.5.5",
+        "mujoco": "3.17.0",
+        "mujoco-warp": "3.17.0",
+        "warp-lang": "1.18.0",
+        "newton": "1.9.0.dev0"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  }
+}

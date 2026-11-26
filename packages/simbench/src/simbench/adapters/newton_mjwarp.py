@@ -157,6 +157,9 @@ class Sim:
         if cloth_vbd or task == "cloth-fold":
             from simbench.adapters.newton_cloth import Sim as ClothSim
             return ClothSim(scene, seed=seed, cloth_vbd=True, **kwargs)
+        if scene.params.get("granular") and cls is Sim:
+            from simbench.adapters.newton_mpm import Sim as MpmSim
+            return super().__new__(MpmSim)  # a subclass: Python then runs MpmSim.__init__
         return super().__new__(cls)
 
     def __init__(self, scene, seed: int = 0, naconmax: int = 256, njmax: int = 1024,
@@ -179,7 +182,7 @@ class Sim:
         self.contact_mode = contacts
         path = scene.mjcf_path()
         hydro = {"kh": kh, "sdf_resolution": sdf_resolution} if contacts == "hydroelastic" else None
-        self.model = m = build(path, hydro)
+        self.model = m = self._build_model(path, hydro)
         integrator = scene.params.get("integrator", "euler").lower()
         opts = {"solver": "newton", "integrator": integrator, "cone": "elliptic",
                 "iterations": 100, "tolerance": 1e-10, "nconmax": naconmax, "njmax": njmax,
@@ -243,6 +246,9 @@ class Sim:
         self._ids = wp.array(np.arange(self.solver.mjw_data.naconmax, dtype=np.int32),
                              dtype=wp.int32)
         self._force = wp.zeros(self.solver.mjw_data.naconmax, dtype=wp.spatial_vector)
+
+    def _build_model(self, path: Path, hydro: dict | None) -> newton.Model:
+        return build(path, hydro)
 
     def settings(self) -> dict:
         from simbench.adapters.mujoco_cpu import options

@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass, field
 
+from simbench.shelf import ShelfRun
+
 
 @dataclass(frozen=True)
 class Run:
@@ -58,18 +60,17 @@ CARD_OTHERS = ("mujoco311", "mjwarp4", "newton", "genesis")
 
 _IW, _HYDRO = {"mujoco_invweight": True}, {"contacts": "hydroelastic", "naconmax": 12000,
                                            "njmax": 40000}
+# Steel with Skild's compliant-contact preset on the same hydroelastic peg and bore. The bore's
+# many pieces give ~4,500 reduced contacts within the shapes' gap; only those closer than 0.5 mm
+# get rows (contact_gap_gate), which keeps the rows inside the preset's capacities.
+_STEEL_COMPLIANT = {"contacts": "hydroelastic", "compliant": True, "rigid_contact_max": 8192,
+                    "articulation_constraint_max": 1536, "free_body_constraint_max": 1024,
+                    "contact_gap_gate": 0.0005}
 # Genesis FEM soft-insertion (polymer E=1e6); lives under scene soft-insertion, not peg insertion.
 _FEM_PEG = {"fem_mode": "peg", "E": 1e6, "nu": 0.3, "rho": 1000.0, "friction_mu": 0.5,
             "hydroelastic_modulus": 1e7, "attachment": "coupler",
             "n_mount": 48, "fem_damping": 20.0}
 _FEM_BORE = {**_FEM_PEG, "fem_mode": "bore"}
-NEWTON_CONTACTS = [
-    ("iw", _IW),
-    ("point-iw", {"contacts": "newton"} | _IW),
-    ("hydro", _HYDRO),
-    ("hydro-iw", _HYDRO | _IW),
-    ("hydro-full-iw", _HYDRO | _IW | {"reduce": False, "kh": 1e10}),
-]
 
 
 def _card_tag(speed: float, spin: float) -> str:
@@ -163,6 +164,15 @@ PLANS: dict[str, list[Run]] = {
         Run("insertion", {"dt": 0.001, "clearance_mm": 0.50, "case": "aligned"}, seeds=(0,),
             tag="c500-aligned-hydro", sim=_HYDRO | _IW, routes=("newton",),
             base="dt1ms-c500-aligned"),
+        # Steel compliant hydroelastic contact on every insertion case, beside Newton's hydro.
+        *[Run("insertion", {"dt": 0.001, "clearance_mm": c, "case": case}, seeds=(0,),
+              tag=f"c{c * 1e3:03.0f}-{case}-hydro", sim=_STEEL_COMPLIANT,
+              routes=("newton-steel",), base=f"dt1ms-c{c * 1e3:03.0f}-{case}")
+          for c in (0.10, 0.25, 0.50) for case in ("aligned", "offset", "tilted")],
+        *[Run("insertion", {"dt": 0.001, "clearance_mm": 0.10, "case": case, "guided": True},
+              seeds=(0,), tag=f"c100-{case}-guided-hydro", sim=_STEEL_COMPLIANT,
+              routes=("newton-steel",), base=f"dt1ms-c100-{case}-guided")
+          for case in ("offset", "tilted")],
         # Deformable soft-insertion (materialized peg/bore): continuum cases, not the
         # rigid peg-insertion matrix. Motion = c100-tilted open impedance.
         Run("soft-insertion", {"dt": 0.001, "clearance_mm": 0.10, "case": "tilted",
@@ -229,20 +239,6 @@ PLANS: dict[str, list[Run]] = {
         *[Run("sheet", {"dt": 1e-4, "yield_bend": y}, tag=f"yb{y:g}", routes=FLEX)
           for y in (0.004, 0.003, 0.002)],
     ],
-    # Flat-on-flat patch contact: pinch-and-twist slip torque against the uniform-pressure
-    # limit, point contacts on every route against Newton's hydroelastic patches.
-    "patch": [
-        *[r for shape in ("disc", "square") for r in [
-            Run("twist", {"dt": 0.001, "shape": shape}, tag=shape),
-            Run("twist", {"dt": 0.001, "shape": shape, "multiccd": True},
-                tag=f"{shape}-multiccd", routes=MJ4, base=f"dt1ms-{shape}"),
-            Run("twist", {"dt": 0.001, "shape": shape, "condim": 6,
-                          "torsion": 2 / 3 * 0.5 * 0.02},
-                tag=f"{shape}-condim6", routes=("mujoco4", "mjwarp4"), base=f"dt1ms-{shape}"),
-            *[Run("twist", {"dt": 0.001, "shape": shape}, tag=f"{shape}-{name}",
-                  sim=sim, routes=("newton",), base=f"dt1ms-{shape}")
-              for name, sim in NEWTON_CONTACTS]]],
-    ],
     # Cartwheel G1 (29-DOF) tracking basketball_shot on contact-parameter terrains.
     # Larger contact buffers: many foot capsules + terrain features overflow defaults.
     "terrain": [
@@ -255,8 +251,28 @@ PLANS: dict[str, list[Run]] = {
             Run("g1-walk", {"dt": 0.002, "terrain": terrain, "motion": "basketball_shot"},
                 tag=f"{terrain}-basketball", routes=("mujoco311", "mujoco4", "genesis")),
         )
+    ] + [
+        # Particle beds: MPM routes only (the MuJoCo engines have no granular model).
+        run
+        for terrain in ("sand-mpm", "mud-mpm")
+        for run in (
+            Run("g1-walk", {"dt": 0.002, "terrain": terrain, "motion": "basketball_shot"},
+                tag=f"{terrain}-basketball", sim={"naconmax": 2048, "njmax": 4096},
+                routes=("newton",)),
+            Run("g1-walk", {"dt": 0.002, "terrain": terrain, "motion": "basketball_shot"},
+                tag=f"{terrain}-basketball", routes=("genesis",)),
+        )
     ],
 }
+
+# Skild's Steel examples, run unchanged with their presets on route newton-steel
+# (`simbench run-shelf`). Each scene pairs Steel with the example's MuJoCo preset.
+SHELF = [
+    ShelfRun("pen-cup", "robot_panda_hydro", "steel"),
+    ShelfRun("pen-cup", "robot_panda_hydro", "mujoco"),
+    ShelfRun("cloth-hammock", "franka_cloth_block", "steel_vbd"),
+    ShelfRun("cloth-hammock", "franka_cloth_block", "mujoco_vbd"),
+]
 
 # The variant each scene's headline comparison uses (the article's main figure).
 PRIMARY = {"slide": "dt2ms", "drop": "dt1ms", "hinge": "dt1ms", "collision-chain": "dt0.5ms",
@@ -267,5 +283,5 @@ PRIMARY = {"slide": "dt2ms", "drop": "dt1ms", "hinge": "dt1ms", "collision-chain
            "ball-compress": "dt0.05ms",
            "hinge-plastic": "dt1ms-y5deg", "card-catch": "dt16ms-v2",
            "tumble": "dt2ms-rk4", "sheet": "dt0.1ms-yb0.002",
-           "ball-grasp": "dt0.05ms-e2N-stiff", "twist": "dt1ms-disc",
+           "ball-grasp": "dt0.05ms-e2N-stiff",
            "g1-walk": "dt2ms-flat-basketball"}

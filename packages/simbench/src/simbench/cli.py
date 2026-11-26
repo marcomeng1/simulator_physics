@@ -111,6 +111,20 @@ def cmd_run_plan(args) -> None:
                   + (f" {tr.meta['error']}" if tr.meta["error"] else ""), flush=True)
 
 
+def cmd_run_shelf(args) -> None:
+    from simbench import shelf
+    from simbench.plans import SHELF
+
+    for r in SHELF:
+        if args.scene and r.scene not in args.scene:
+            continue
+        meta = shelf.run(r)
+        print(f"{shelf.ROUTE} {r.scene}/{r.preset}: {meta['status']} "
+              f"(test_final {meta.get('test_final')}, {meta.get('frames', 0)} frames)"
+              + (f" {meta['error']}" if meta.get("error") else ""), flush=True)
+    shelf.summarize()
+
+
 def cmd_make_tapes(args) -> None:
     from simbench import tapes
     from simbench.scenes import tape_specs
@@ -201,6 +215,10 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--scene", nargs="*", help="restrict to these scenes")
     p.add_argument("--tag", nargs="*", help="restrict to runs with these tags")
     p.set_defaults(func=cmd_run_plan)
+
+    p = sub.add_parser("run-shelf", help="Skild's Steel examples under their presets")
+    p.add_argument("--scene", nargs="*", help="restrict to these scenes")
+    p.set_defaults(func=cmd_run_shelf)
 
     p = sub.add_parser("tune", help="Phase 6 push controller tuning and held-out evaluation")
     p.add_argument("--route", required=True)

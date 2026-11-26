@@ -17,7 +17,7 @@ import shutil
 import numpy as np
 
 from simbench.paths import CARTWHEEL, REPO, SUMMARY
-from simbench.plans import PLANS, PRIMARY
+from simbench.plans import PLANS, PRIMARY, SHELF
 from simbench.reference import BUNDLES, ENGINE_LABELS, article_traces
 from simbench.report import ARTICLE_VARIANTS, HEADLINE, ROUTE_ORDER, _load
 from simbench.scenes import make
@@ -32,10 +32,18 @@ POS_SCALE, QUAT_SCALE, FORCE_SCALE = 5e-5, 1 / 32767, 0.01
 CONTACT_FORCE_SCALE = 1e-4
 # Drop far zero-force proximity reports (Newton's mesh contact buffer can list thousands).
 CONTACT_IDLE_DIST = 0.003
+# MPM terrain replays: surface particles per snapshot, point size (three.js attenuated
+# units, about 5 px at 5 m in a 900 px viewport) and colour.
+MAX_PARTICLES = 12000
+PARTICLE_SIZE = 0.05
+PARTICLE_RGBA = {"sand": [0.70, 0.56, 0.36, 1.0], "mud": [0.30, 0.21, 0.13, 1.0]}
 
 ROUTE_LABELS = {"mujoco311": "MuJoCo 3.11 CPU", "mujoco4": "MuJoCo 4.0 CPU",
                 "mjwarp4": "MuJoCo-Warp 4.0", "newton": "Newton 1.7",
-                "newton-hydro": "Newton 1.7 hydro", "genesis": "Genesis 1.4.7",
+                "newton-hydro": "Newton 1.7 hydro", "newton-steel": "Newton Steel",
+                "newton-steel-compliant": "Newton Steel compliant hydro",
+                "newton-mujoco": "Newton MuJoCo solver (Skild fork)",
+                "genesis": "Genesis 1.4.7",
                 **{f"article:{k}": v for k, v in ENGINE_LABELS.items()},
                 **{f"article:{k}#2": v.replace("(article)", "(article, repeat 2)")
                    for k, v in ENGINE_LABELS.items()}}
@@ -59,16 +67,15 @@ EXTRA_VARIANTS = {"stack": ["dt1ms-offset24mm"], "push": ["dt1ms-w80mm"],
                   # hard cases; mujoco4 runs each with SPECULATIVE baked into that route.
                   "card-catch": ["dt1ms-v3", "dt1ms-v10", "dt8ms-v2"],
                   "tumble": ["dt10ms-rk4", "dt2ms-euler"], "sheet": ["dt0.1ms-elastic"],
-                  "twist": ["dt1ms-disc-iw", "dt1ms-disc-hydro-iw", "dt1ms-square"],
                   "g1-walk": [f"dt2ms-{t}-basketball"
-                              for t in ("glass", "sand", "mud", "sponge")]}
+                              for t in ("glass", "sand", "mud", "sponge", "sand-mpm",
+                                        "mud-mpm")]}
 # Scenes from contact-free to contact-rich; the site's replay list and scenario ladder.
 LADDER = [("No contact", ["hinge", "tumble", "panda-effort", "panda-tracking"]),
           ("One body on a surface", ["slide", "drop", "card-catch"]),
           ("Multi-body impacts", ["collision-chain"]),
           ("Grasping and stacking", ["grasp", "stack"]),
           ("Multi-object manipulation", ["push", "insertion"]),
-          ("Patch contact", ["twist"]),
           ("Crowded", ["sweep"]),
           ("Deformable", ["ball-compress", "ball-grasp", "soft-insertion", "cloth-fold"]),
           ("Elasto-plastic (new in 4.0)", ["hinge-plastic", "sheet"]),
@@ -83,8 +90,13 @@ TITLES = {"slide": "Sliding block", "drop": "Drop and settle", "hinge": "Hinged 
           "ball-compress": "Ball compression",
           "ball-grasp": "Soft-ball grasp", "card-catch": "Thin card catch",
           "tumble": "Tumbling T-handle", "sheet": "Plastic sheet bend",
-          "twist": "Pinch and twist",
-          "g1-walk": "Cartwheel G1 basketball_shot"}
+          "g1-walk": "Cartwheel G1 basketball_shot",
+          "pen-cup": "Pen into cup (Skild Steel demo)",
+          "cloth-hammock": "Block off a cloth hammock (Skild Steel demo)"}
+# Skild's demos: each preset is an engine in one replay. Both run on Skild's Newton fork.
+SHELF_VARIANT = "steel-demo"
+SHELF_ROUTE = {"steel": "newton-steel", "steel_vbd": "newton-steel",
+               "mujoco": "newton-mujoco", "mujoco_vbd": "newton-mujoco"}
 
 
 def _b64(a: np.ndarray, scale: float) -> str:
@@ -130,7 +142,11 @@ def _mesh(m, mid: int, meshes: dict) -> str:
     """Content-addressed mesh entry in `meshes` (shared by all replays); returns its key."""
     va, vn = m.mesh_vertadr[mid], m.mesh_vertnum[mid]
     fa, fn = m.mesh_faceadr[mid], m.mesh_facenum[mid]
-    vert, face = decimate(m.mesh_vert[va:va + vn], m.mesh_face[fa:fa + fn])
+    return _mesh_entry(m.mesh_vert[va:va + vn], m.mesh_face[fa:fa + fn], meshes)
+
+
+def _mesh_entry(vert: np.ndarray, face: np.ndarray, meshes: dict) -> str:
+    vert, face = decimate(np.asarray(vert, float), np.asarray(face))
     vert, face = vert.ravel(), face.ravel()
     face = face.astype("<u2" if len(vert) // 3 < 65536 else "<u4")
     key = hashlib.sha1(vert.tobytes() + face.tobytes()).hexdigest()[:12]
@@ -224,6 +240,22 @@ def replay(tr: Trace, bodies: list[str], stride: int) -> dict:
         out["contacts"] = {"count": np.bincount(frame, minlength=len(k)).tolist(),
                            "pos": _b64(tr.c_pos[sel][keep], POS_SCALE),
                            "force": _b64(tr.c_force[sel][keep], CONTACT_FORCE_SCALE)}
+    if "p_pos_mm" in tr.arrays:  # MPM terrain: surface-particle snapshots, int16 mm
+        n = tr.p_pos_mm.shape[1]
+        snaps = tr.p_pos_mm[:, np.linspace(0, n - 1, min(n, MAX_PARTICLES)).astype(int)]
+        material = (tr.meta.get("settings") or {}).get("granular")
+        out["particles"] = {"t": _b64f(tr.p_time), "count": int(snaps.shape[1]),
+                            "pos": base64.b64encode(snaps.astype("<i2").tobytes()).decode(),
+                            "rgba": PARTICLE_RGBA.get(material, [0.8, 0.7, 0.5, 1.0]),
+                            "size": PARTICLE_SIZE}
+        if "p_height_mm" in tr.arrays:  # bed surface: frames x nx x ny cells, int16 mm
+            from simbench import granular
+
+            h = tr.p_height_mm
+            out["particles"]["surface"] = {
+                "nx": int(h.shape[1]), "ny": int(h.shape[2]), "cell": granular.CELL,
+                "lo": list(granular.BED_LO[:2]),
+                "h": base64.b64encode(h.astype("<i2").tobytes()).decode()}
     # Per-route solver / cloth stack (replay page fair-comparison notes).
     if tr.meta.get("settings"):
         out["settings"] = _jsonable(tr.meta["settings"])
@@ -238,15 +270,18 @@ def export_scene(scene: str, variant: str, meshes: dict, article: bool = True) -
     routes = {}
     for route in ROUTE_ORDER:
         tr = _load(scene, variant, route)
-        if tr is not None and tr.meta["status"] == "ok":
+        # An overload stop is a task outcome (insertion), so its trace up to the stop is shown.
+        if tr is not None and tr.meta["status"] in ("ok", "overload_stop") and len(tr.t):
             stride = max(1, int(np.ceil(len(tr.t) / MAX_FRAMES)))
             routes[route] = replay(tr, geo["bodies"], stride)
-        # Companion Newton hydroelastic trace (same MJCF, SDF patches) as a sixth panel.
-        if route == "newton":
-            hydro = _load(scene, f"{variant}-hydro", "newton")
+        # Companion hydroelastic traces (same MJCF, SDF patches) as extra panels: Newton's
+        # MuJoCo solver, and Steel with Skild's compliant-contact preset.
+        if route in ("newton", "newton-steel"):
+            hydro = _load(scene, f"{variant}-hydro", route)
             if hydro is not None and hydro.meta["status"] == "ok":
                 stride = max(1, int(np.ceil(len(hydro.t) / MAX_FRAMES)))
-                routes["newton-hydro"] = replay(hydro, geo["bodies"], stride)
+                name = "newton-hydro" if route == "newton" else "newton-steel-compliant"
+                routes[name] = replay(hydro, geo["bodies"], stride)
     bundle = (BUNDLES.get(scene) if PRIMARY.get(scene) == variant
               else ARTICLE_VARIANTS.get(f"{scene}/{variant}"))
     if bundle and article:
@@ -278,6 +313,38 @@ def export_scene(scene: str, variant: str, meshes: dict, article: bool = True) -
             settings.setdefault("cloth_stack", engines[key])
         blob["settings"] = settings
     return {"scene": scene, "variant": variant, "title": TITLES[scene], **geo,
+            "routes": routes, "scales": {
+                "pos": POS_SCALE, "quat": QUAT_SCALE, "force": FORCE_SCALE,
+                "contact_force": CONTACT_FORCE_SCALE}}
+
+
+def export_shelf(scene: str, meshes: dict) -> dict | None:
+    """One replay of a Skild Steel demo: its presets as engines, geometry from the Newton model."""
+    routes, geo = {}, None
+    for r in (r for r in SHELF if r.scene == scene):
+        if not r.stem.with_suffix(".npz").exists():
+            continue
+        tr = Trace.load(r.stem)
+        if tr.meta.get("status") != "ok" or "geometry" not in tr.meta:
+            continue
+        if geo is None:
+            g = tr.meta["geometry"]
+            geoms = [{**x, "mesh": _mesh_entry(tr.arrays[f"mesh_{x['mesh']}_v"],
+                                               tr.arrays[f"mesh_{x['mesh']}_f"], meshes)}
+                     if "mesh" in x else x for x in g["geoms"]]
+            geo = {"bodies": tr.bodies, "joints": [], "geoms": geoms, "dt": tr.meta["frame_dt"],
+                   "duration": float(tr.t[-1]), "params": {"example": r.example}}
+            if "flex" in g:
+                geo["flex"] = g["flex"]
+        stride = max(1, int(np.ceil(len(tr.t) / MAX_FRAMES)))
+        blob = replay(tr, geo["bodies"], stride)
+        blob["settings"] = {"example": r.example, "preset": r.preset, "solver": tr.meta["solver"],
+                            "contact_forces": tr.meta.get("contact_forces"),
+                            **_jsonable(tr.meta.get("preset_settings") or {})}
+        routes[SHELF_ROUTE[r.preset]] = blob
+    if not routes:
+        return None
+    return {"scene": scene, "variant": SHELF_VARIANT, "title": TITLES[scene], **geo,
             "routes": routes, "scales": {
                 "pos": POS_SCALE, "quat": QUAT_SCALE, "force": FORCE_SCALE,
                 "contact_force": CONTACT_FORCE_SCALE}}
@@ -317,7 +384,19 @@ def export(public: bool = False) -> None:
                           "primary": variant == primary})
             size = (DATA / "replays" / name).stat().st_size / 1e6
             print(f"replays/{name}: {len(data['routes'])} routes, {size:.2f} MB", flush=True)
+    for scene in dict.fromkeys(r.scene for r in SHELF):
+        data = export_shelf(scene, meshes)
+        if data is None:
+            continue
+        name = f"{scene}--{SHELF_VARIANT}.json"
+        (DATA / "replays" / name).write_text(json.dumps(data, separators=(",", ":")))
+        index.append({"file": name, "scene": scene, "variant": SHELF_VARIANT,
+                      "title": TITLES[scene], "routes": list(data["routes"]), "primary": True})
+        size = (DATA / "replays" / name).stat().st_size / 1e6
+        print(f"replays/{name}: {len(data['routes'])} routes, {size:.2f} MB", flush=True)
     (DATA / "meshes.json").write_text(json.dumps(meshes, separators=(",", ":")))
+    if (DATA / "steel").exists():
+        shutil.rmtree(DATA / "steel")
     summaries = {}
     for path in sorted(SUMMARY.rglob("*.json")):
         key = path.relative_to(SUMMARY).with_suffix("").as_posix()
@@ -330,8 +409,12 @@ def export(public: bool = False) -> None:
     (DATA / "index.json").write_text(json.dumps(
         {"replays": index, "routes": ROUTE_LABELS,
          "route_order": [*ROUTE_ORDER[:ROUTE_ORDER.index("newton") + 1], "newton-hydro",
-                         *ROUTE_ORDER[ROUTE_ORDER.index("newton") + 1:]],
-         "headline": HEADLINE, "ladder_groups": LADDER, "ladder": ladder(),
+                         "newton-steel", "newton-steel-compliant", "newton-mujoco",
+                         *[r for r in ROUTE_ORDER[ROUTE_ORDER.index("newton") + 1:]
+                           if r != "newton-steel"]],
+         "headline": HEADLINE, "ladder": ladder(),
+         "ladder_groups": [*LADDER, ("Newton Steel demos (Skild)",
+                                     list(dict.fromkeys(r.scene for r in SHELF)))],
          "public": public, "build": int(time.time())}, indent=1))
     for licence, name in ((REPO / "assets" / "menagerie" / "franka_emika_panda" / "LICENSE",
                            "PANDA-LICENSE"),

@@ -293,11 +293,63 @@ export class Viewer {
         group.add(mesh);
         flex = { geo, idx };
       }
+      let particles = null;
+      const pd = replay.routes[name].particles;
+      if (pd) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pd.count * 3), 3));
+        const base = new THREE.Color(...pd.rgba.slice(0, 3));
+        const mat = new THREE.PointsMaterial({ color: base, size: pd.size, sizeAttenuation: true });
+        mat.userData = { base, tint };
+        const points = new THREE.Points(geo, mat);
+        points.frustumCulled = false;
+        group.add(points);
+        particles = { geo, data: pd, surface: null };
+        const s = pd.surface;
+        if (s) {
+          // Bed surface on the cell grid; grains poke through it by one particle radius.
+          points.position.z = 0.005;
+          const n = s.nx * s.ny;
+          const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+          let seed = 7;
+          const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+          for (let i = 0; i < s.nx; i++) {
+            for (let j = 0; j < s.ny; j++) {
+              const v = i * s.ny + j;
+              pos[3 * v] = s.lo[0] + (i + 0.5) * s.cell;
+              pos[3 * v + 1] = s.lo[1] + (j + 0.5) * s.cell;
+              const shade = 0.5 + 0.25 * rand();  // lit surface reads brighter than the grains
+              col[3 * v] = base.r * shade; col[3 * v + 1] = base.g * shade;
+              col[3 * v + 2] = base.b * shade;
+            }
+          }
+          const index = [];
+          for (let i = 0; i + 1 < s.nx; i++) {
+            for (let j = 0; j + 1 < s.ny; j++) {
+              const a = i * s.ny + j, b = a + s.ny;
+              index.push(a, b, a + 1, b, b + 1, a + 1);
+            }
+          }
+          const sgeo = new THREE.BufferGeometry();
+          sgeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+          sgeo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+          sgeo.setIndex(index);
+          const smat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95,
+                                                        metalness: 0 });
+          smat.userData = { base: new THREE.Color(1, 1, 1), tint };
+          const mesh = new THREE.Mesh(sgeo, smat);
+          mesh.receiveShadow = true;
+          mesh.frustumCulled = false;
+          group.add(mesh);
+          particles.surface = { geo: sgeo, data: s };
+        }
+      }
       const arrows = new THREE.Group();
       const skip = new Set(replay.flex?.bodies ?? []);
       const trail = this.makeTrails(replay.routes[name], tint, skip);
       this.root.add(group, arrows, trail);
-      this.routes[name] = { name, group, bodies, arrows, trail, flex, data: replay.routes[name] };
+      this.routes[name] = { name, group, bodies, arrows, trail, flex, particles,
+                            data: replay.routes[name] };
     }
     this.seek(0);
     if (!replay.geoms.some((g) => g.type === "plane")) this.addFloor();
@@ -460,6 +512,21 @@ export class Viewer {
         geo.attributes.position.needsUpdate = true;
         geo.computeVertexNormals();
         geo.computeBoundingSphere();
+      }
+      if (r.particles) {
+        const { geo, data: pd, surface } = r.particles;
+        const f = frameAt(pd.t, t);
+        const n = pd.count * 3, o = f * n;
+        geo.attributes.position.array.set(pd.pos.subarray(o, o + n));
+        geo.attributes.position.needsUpdate = true;
+        if (surface && surface.frame !== f) {
+          const { geo: sgeo, data: s } = surface;
+          const p = sgeo.attributes.position.array, m = s.nx * s.ny, h0 = f * m;
+          for (let v = 0; v < m; v++) p[3 * v + 2] = s.h[h0 + v];
+          sgeo.attributes.position.needsUpdate = true;
+          sgeo.computeVertexNormals();
+          surface.frame = f;
+        }
       }
       this.drawArrows(r, k);
     }

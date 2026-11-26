@@ -1461,6 +1461,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 0.0,
+        "path_diff_vs_mujoco4_m": 3.3659e-06,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.018,
+          "final_lateral_mm": 0.000269417,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -1545,6 +1604,40 @@
           "final_depth_mm": 19.9997,
           "max_depth_mm": 20.018,
           "final_lateral_mm": 0.000277335,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        }
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.018,
+          "final_lateral_mm": 0.000269417,
           "stop_time_s": null,
           "peak_contact_N": 0.0,
           "peak_hand_force_N": 0.0,
@@ -1777,6 +1870,65 @@
             "final_depth_mm": 19.9864,
             "peak_contact_N": 8.05122,
             "peak_penetration_um": 11.2963
+          }
+        ]
+      },
+      "newton-steel": {
+        "status": "overload_stop",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 5.187625197840806e-05,
+        "path_diff_vs_mujoco4_m": 6.8838e-05,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": "peg contact 44.2 N / 1.72 N m at t=1.429s",
+        "metrics": {
+          "frames": 1430,
+          "completed": false,
+          "depth_reached": false,
+          "final_depth_mm": 4.48771,
+          "max_depth_mm": 4.48771,
+          "final_lateral_mm": 0.100934,
+          "stop_time_s": 1.429,
+          "peak_contact_N": 44.2455,
+          "peak_hand_force_N": 44.2455,
+          "peak_hand_force_xy_N": 13.2335,
+          "peak_hand_force_z_N": 42.2202,
+          "peak_hand_moment_Nm": 1.7231,
+          "peak_penetration_um": 1.21747,
+          "contact_frames": 1430
+        },
+        "seed_metrics": [
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 4.48771,
+            "peak_contact_N": 44.2455,
+            "peak_penetration_um": 1.21747
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 4.8997,
+            "peak_contact_N": 61.968,
+            "peak_penetration_um": 1.63235
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 2.65831,
+            "peak_contact_N": 65.8194,
+            "peak_penetration_um": 1.39983
           }
         ]
       },
@@ -2065,6 +2217,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "overload_stop",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 0.0002169647463358445,
+        "path_diff_vs_mujoco4_m": 0.000116158,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": "peg contact 64.3 N / 1.30 N m at t=1.487s",
+        "metrics": {
+          "frames": 1488,
+          "completed": false,
+          "depth_reached": false,
+          "final_depth_mm": 5.27135,
+          "max_depth_mm": 5.27135,
+          "final_lateral_mm": 0.0992112,
+          "stop_time_s": 1.487,
+          "peak_contact_N": 64.291,
+          "peak_hand_force_N": 64.291,
+          "peak_hand_force_xy_N": 11.7063,
+          "peak_hand_force_z_N": 63.2163,
+          "peak_hand_moment_Nm": 1.33739,
+          "peak_penetration_um": 1.81924,
+          "contact_frames": 1488
+        },
+        "seed_metrics": [
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 5.27135,
+            "peak_contact_N": 64.291,
+            "peak_penetration_um": 1.81924
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 10.5861,
+            "peak_contact_N": 54.7625,
+            "peak_penetration_um": 1.81924
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 5.27135,
+            "peak_contact_N": 64.4266,
+            "peak_penetration_um": 1.81924
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -2158,6 +2369,40 @@
           "peak_penetration_um": 0.399802,
           "contact_frames": 4000
         }
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9998,
+          "max_depth_mm": 20.0174,
+          "final_lateral_mm": 0.241954,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0494748,
+          "peak_hand_force_N": 0.0494748,
+          "peak_hand_force_xy_N": 0.0443046,
+          "peak_hand_force_z_N": 0.0220389,
+          "peak_hand_moment_Nm": 0.00674785,
+          "peak_penetration_um": 2.43146,
+          "contact_frames": 4000
+        }
       }
     },
     "dt1ms-c100-offset-hydro": {
@@ -2190,6 +2435,40 @@
           "peak_hand_force_z_N": 1.18085,
           "peak_hand_moment_Nm": 0.361481,
           "peak_penetration_um": 4.3711,
+          "contact_frames": 4000
+        }
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 20.0012,
+          "max_depth_mm": 20.0152,
+          "final_lateral_mm": 0.243431,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0927248,
+          "peak_hand_force_N": 0.0927248,
+          "peak_hand_force_xy_N": 0.0831567,
+          "peak_hand_force_z_N": 0.0410227,
+          "peak_hand_moment_Nm": 0.0122072,
+          "peak_penetration_um": 2.43146,
           "contact_frames": 4000
         }
       }
@@ -2415,6 +2694,65 @@
             "final_depth_mm": 13.7545,
             "peak_contact_N": 19.851,
             "peak_penetration_um": 4.35653
+          }
+        ]
+      },
+      "newton-steel": {
+        "status": "overload_stop",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 1.137322044979538e-12,
+        "path_diff_vs_mujoco4_m": 7.88415e-05,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": "peg contact 63.0 N / 1.37 N m at t=1.873s",
+        "metrics": {
+          "frames": 1874,
+          "completed": false,
+          "depth_reached": false,
+          "final_depth_mm": 10.6528,
+          "max_depth_mm": 10.6528,
+          "final_lateral_mm": 0.070818,
+          "stop_time_s": 1.873,
+          "peak_contact_N": 62.9519,
+          "peak_hand_force_N": 62.9519,
+          "peak_hand_force_xy_N": 12.4157,
+          "peak_hand_force_z_N": 61.7154,
+          "peak_hand_moment_Nm": 1.36695,
+          "peak_penetration_um": 1.64421,
+          "contact_frames": 1874
+        },
+        "seed_metrics": [
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 10.6528,
+            "peak_contact_N": 62.9519,
+            "peak_penetration_um": 1.64421
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 10.6528,
+            "peak_contact_N": 62.9519,
+            "peak_penetration_um": 1.64421
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 10.6528,
+            "peak_contact_N": 62.9519,
+            "peak_penetration_um": 1.64421
           }
         ]
       },
@@ -2775,6 +3113,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "overload_stop",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 0.00018308311563120224,
+        "path_diff_vs_mujoco4_m": 0.000215179,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": "peg contact 41.9 N / 0.73 N m at t=2.231s",
+        "metrics": {
+          "frames": 2232,
+          "completed": false,
+          "depth_reached": false,
+          "final_depth_mm": 12.9958,
+          "max_depth_mm": 12.9958,
+          "final_lateral_mm": 0.10074,
+          "stop_time_s": 2.231,
+          "peak_contact_N": 41.9461,
+          "peak_hand_force_N": 41.9461,
+          "peak_hand_force_xy_N": 10.1407,
+          "peak_hand_force_z_N": 41.3275,
+          "peak_hand_moment_Nm": 1.35984,
+          "peak_penetration_um": 3.94639,
+          "contact_frames": 2232
+        },
+        "seed_metrics": [
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 12.9958,
+            "peak_contact_N": 41.9461,
+            "peak_penetration_um": 3.94639
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 12.5977,
+            "peak_contact_N": 44.9207,
+            "peak_penetration_um": 4.20239
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 13.0534,
+            "peak_contact_N": 44.7149,
+            "peak_penetration_um": 3.94639
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -2940,6 +3337,40 @@
           "peak_penetration_um": 0.231529,
           "contact_frames": 4000
         }
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9996,
+          "max_depth_mm": 20.018,
+          "final_lateral_mm": 0.000362433,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0317478,
+          "peak_hand_force_N": 0.0317478,
+          "peak_hand_force_xy_N": 0.027654,
+          "peak_hand_force_z_N": 0.0155943,
+          "peak_hand_moment_Nm": 0.00396102,
+          "peak_penetration_um": 0.192539,
+          "contact_frames": 4000
+        }
       }
     },
     "dt1ms-c100-tilted-hydro": {
@@ -2972,6 +3403,40 @@
           "peak_hand_force_z_N": 0.157099,
           "peak_hand_moment_Nm": 0.0399166,
           "peak_penetration_um": 0.231529,
+          "contact_frames": 4000
+        }
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.0181,
+          "final_lateral_mm": 0.000325237,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0317482,
+          "peak_hand_force_N": 0.0317482,
+          "peak_hand_force_xy_N": 0.0276543,
+          "peak_hand_force_z_N": 0.0155945,
+          "peak_hand_moment_Nm": 0.00396106,
+          "peak_penetration_um": 0.192539,
           "contact_frames": 4000
         }
       }
@@ -3200,6 +3665,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 0.0,
+        "path_diff_vs_mujoco4_m": 3.3659e-06,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.018,
+          "final_lateral_mm": 0.000269417,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -3259,6 +3783,42 @@
             "peak_penetration_um": 0.0
           }
         ]
+      }
+    },
+    "dt1ms-c250-aligned-hydro": {
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.018,
+          "final_lateral_mm": 0.000269417,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        }
       }
     },
     "dt1ms-c250-offset": {
@@ -3485,6 +4045,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "overload_stop",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 4.1146419567491304e-08,
+        "path_diff_vs_mujoco4_m": 2.98366e-05,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": "peg contact 53.5 N / 1.14 N m at t=2.288s",
+        "metrics": {
+          "frames": 2289,
+          "completed": false,
+          "depth_reached": false,
+          "final_depth_mm": 16.0116,
+          "max_depth_mm": 16.0116,
+          "final_lateral_mm": 0.250144,
+          "stop_time_s": 2.288,
+          "peak_contact_N": 53.452,
+          "peak_hand_force_N": 53.452,
+          "peak_hand_force_xy_N": 9.98254,
+          "peak_hand_force_z_N": 52.5116,
+          "peak_hand_moment_Nm": 1.14123,
+          "peak_penetration_um": 0.261621,
+          "contact_frames": 2289
+        },
+        "seed_metrics": [
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 16.0116,
+            "peak_contact_N": 53.452,
+            "peak_penetration_um": 0.261621
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 16.0116,
+            "peak_contact_N": 53.452,
+            "peak_penetration_um": 0.261621
+          },
+          {
+            "status": "overload_stop",
+            "depth_reached": false,
+            "final_depth_mm": 16.0116,
+            "peak_contact_N": 53.452,
+            "peak_penetration_um": 0.261621
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -3544,6 +4163,42 @@
             "peak_penetration_um": 0.083486
           }
         ]
+      }
+    },
+    "dt1ms-c250-offset-hydro": {
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.0178,
+          "final_lateral_mm": 0.250026,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        }
       }
     },
     "dt1ms-c250-tilted": {
@@ -3770,6 +4425,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 3.083109179164376e-06,
+        "path_diff_vs_mujoco4_m": 5.03165e-05,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 20.0032,
+          "max_depth_mm": 20.0032,
+          "final_lateral_mm": 0.0891143,
+          "stop_time_s": null,
+          "peak_contact_N": 7.70257,
+          "peak_hand_force_N": 7.70257,
+          "peak_hand_force_xy_N": 3.43576,
+          "peak_hand_force_z_N": 6.89385,
+          "peak_hand_moment_Nm": 0.458626,
+          "peak_penetration_um": 0.730641,
+          "contact_frames": 4000
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 20.0032,
+            "peak_contact_N": 7.70257,
+            "peak_penetration_um": 0.730641
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 20.0014,
+            "peak_contact_N": 7.70257,
+            "peak_penetration_um": 0.730641
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 20.0014,
+            "peak_contact_N": 7.70257,
+            "peak_penetration_um": 0.730641
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -3829,6 +4543,42 @@
             "peak_penetration_um": 0.816646
           }
         ]
+      }
+    },
+    "dt1ms-c250-tilted-hydro": {
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.0181,
+          "final_lateral_mm": 0.000310276,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        }
       }
     },
     "dt1ms-c500-aligned": {
@@ -4055,6 +4805,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 0.0,
+        "path_diff_vs_mujoco4_m": 3.3659e-06,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.018,
+          "final_lateral_mm": 0.000269417,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -4139,6 +4948,40 @@
           "final_depth_mm": 19.9997,
           "max_depth_mm": 20.018,
           "final_lateral_mm": 0.000277335,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        }
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.018,
+          "final_lateral_mm": 0.000269417,
           "stop_time_s": null,
           "peak_contact_N": 0.0,
           "peak_hand_force_N": 0.0,
@@ -4374,6 +5217,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 0.0,
+        "path_diff_vs_mujoco4_m": 3.30766e-06,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.0178,
+          "final_lateral_mm": 0.250026,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -4433,6 +5335,42 @@
             "peak_penetration_um": 0.0
           }
         ]
+      }
+    },
+    "dt1ms-c500-offset-hydro": {
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.0178,
+          "final_lateral_mm": 0.250026,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        }
       }
     },
     "dt1ms-c500-tilted": {
@@ -4659,6 +5597,65 @@
           }
         ]
       },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 0.0,
+        "path_diff_vs_mujoco4_m": 3.4247e-06,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 7168, 'free_body_constraint_max': 64}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.0181,
+          "final_lateral_mm": 0.000310276,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          },
+          {
+            "status": "ok",
+            "depth_reached": true,
+            "final_depth_mm": 19.9997,
+            "peak_contact_N": 0.0,
+            "peak_penetration_um": 0.0
+          }
+        ]
+      },
       "genesis": {
         "status": "ok",
         "versions": {
@@ -4718,6 +5715,42 @@
             "peak_penetration_um": 0.0
           }
         ]
+      }
+    },
+    "dt1ms-c500-tilted-hydro": {
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0
+        ],
+        "seed_spread_m": null,
+        "path_diff_vs_mujoco4_m": null,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'matrix_free', 'articulated_contact_response': 'propagation_colored', 'iterations': 16, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 1536, 'free_body_constraint_max': 1024, 'contact_compliance': True, 'enable_restitution': False, 'contact_gap_gate': 0.0005}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 4000,
+          "completed": true,
+          "depth_reached": true,
+          "final_depth_mm": 19.9997,
+          "max_depth_mm": 20.0181,
+          "final_lateral_mm": 0.000310276,
+          "stop_time_s": null,
+          "peak_contact_N": 0.0,
+          "peak_hand_force_N": 0.0,
+          "peak_hand_force_xy_N": 0.0,
+          "peak_hand_force_z_N": 0.0,
+          "peak_hand_moment_Nm": 0.0,
+          "peak_penetration_um": 0.0,
+          "contact_frames": 4000
+        }
       }
     }
   },
@@ -5202,6 +6235,66 @@
             "fallen": 3,
             "left_outside": 5,
             "peak_paddle_contact_N": 47.2478
+          }
+        ]
+      },
+      "newton-steel": {
+        "status": "ok",
+        "versions": {
+          "mujoco": "3.17.0",
+          "mujoco-warp": "3.17.0",
+          "warp-lang": "1.18.0",
+          "newton": "1.9.0.dev0"
+        },
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "seed_spread_m": 741.1244336824484,
+        "path_diff_vs_mujoco4_m": 741.126,
+        "notes": [
+          "SolverSteel options: {'solve_mode': 'serial', 'articulated_contact_response': 'immediate', 'iterations': 12, 'enable_joint_limits': True, 'friction_anchor_beta': 0.0, 'row_watermark': True, 'articulation_constraint_max': 384, 'free_body_constraint_max': 3072}"
+        ],
+        "error": null,
+        "metrics": {
+          "frames": 12500,
+          "collected": 6,
+          "collected_ids": [
+            "object_04",
+            "object_06",
+            "object_07",
+            "object_09",
+            "object_10",
+            "object_12"
+          ],
+          "fallen": 7,
+          "left_outside": 2,
+          "max_arm_limit_violation_rad": 0.0,
+          "peak_paddle_contact_N": 191.977,
+          "paddle_static_contact_frames": 0
+        },
+        "seed_metrics": [
+          {
+            "status": "ok",
+            "collected": 6,
+            "fallen": 7,
+            "left_outside": 2,
+            "peak_paddle_contact_N": 191.977
+          },
+          {
+            "status": "ok",
+            "collected": 5,
+            "fallen": 7,
+            "left_outside": 3,
+            "peak_paddle_contact_N": 208.982
+          },
+          {
+            "status": "ok",
+            "collected": 4,
+            "fallen": 9,
+            "left_outside": 2,
+            "peak_paddle_contact_N": 262.066
           }
         ]
       },

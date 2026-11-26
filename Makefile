@@ -4,7 +4,7 @@ RUN = uv run --locked --project envs/$(1) simbench
 PORT ?= 8000
 
 .PHONY: sync fetch env-report audit tapes lint test phase1 phase2 phase3 phase4 phase6 \
-	plastic mj4new patch terrain tuning versions bench web serve site-data \
+	plastic mj4new terrain terrain-mpm steel-demos steel-rows tuning versions bench web serve site-data \
 	publish-data
 
 phase1 phase2:
@@ -42,10 +42,25 @@ mj4new:
 	@for r in $(ROUTES); do $(call RUN,$$r) run-plan --route $$r --plan $@ || exit 1; done
 	uv run --locked simbench report --plan $@
 
-# Pinch-and-twist + Cartwheel G1 basketball_shot on contact terrains (needs `make fetch`).
-patch terrain:
+# Cartwheel G1 basketball_shot on contact terrains (needs `make fetch`).
+terrain:
 	@for r in $(ROUTES); do $(call RUN,$$r) run-plan --route $$r --plan $@ || exit 1; done
 	uv run --locked simbench report --plan $@
+
+# Only the particle-bed terrains (Newton implicit MPM, Genesis MPM), about 3 + 7 min.
+terrain-mpm:
+	@for r in newton genesis; do $(call RUN,$$r) run-plan --route $$r --plan terrain \
+	  --tag sand-mpm-basketball mud-mpm-basketball || exit 1; done
+	uv run --locked simbench report --plan terrain
+
+# Skild's Steel examples (pen->cup, cloth hammock) under their presets on newton-steel.
+steel-demos:
+	$(call RUN,newton-steel) run-shelf
+
+# SolverSteel as another engine on the contact-rich push, sweep and insertion variants.
+steel-rows: tapes
+	$(call RUN,newton-steel) run-plan --route newton-steel --plan phase3 --scene push
+	$(call RUN,newton-steel) run-plan --route newton-steel --plan phase6 --scene sweep insertion
 
 # 27-candidate push grid per route -> results/summary/tuning/<route>.json
 tuning: tapes
